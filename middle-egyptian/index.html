@@ -60,5 +60,13 @@ a{color:var(--fai2)}
   </ul>
   <p class="note">各ページは原書の翻訳・要約ではありません。和訳と解説は独自のものです。ヒエログリフは Egyptian Text、翻字は Gentium Plus、コプト文字は Noto Sans Coptic で表示しています（いずれも SIL Open Font License 1.1。ライセンス文：<a href="fonts/OFL-EgyptianText.txt">Egyptian Text</a>・<a href="fonts/OFL-GentiumPlus.txt">Gentium Plus</a>・<a href="fonts/OFL-NotoSansCoptic.txt">Noto Sans Coptic</a>）。第16課のヒエラティックの字形は、東京大学アジア研究図書館所蔵の Möller『Hieratische Paläographie』の画像を切り抜いて使っています（出典と改変の内容は第16課のページに記しています）。</p>
 </main>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:none}
+</style>
 </body>
 </html>
