@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
+<head><meta name="hsrc" content="1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エジプト語とヒエログリフ 第1課予習</title>
@@ -552,10 +552,13 @@ footer .in{max-width:1080px;margin:0 auto}
 /* hieratic (Moller Hieratic 18): the nav switch puts body.hier */
 .hh,.hrt{display:none}
 .hh{font-family:"Moller Hieratic 18","Egyptian Text";line-height:1.3;white-space:nowrap;color:var(--ink);padding:0 .06em}
-body.hier{--eg:"Moller Hieratic 18","Egyptian Text",serif}
-body.hier .ah .hs{display:none}
-body.hier .ah .hh{display:inline-block}
-body.hier .catx .al .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:right;font-family:"Moller Hieratic 18","Egyptian Text";line-height:1.35;color:var(--ink)}
+body.hier .al.hsrc{--eg:"Moller Hieratic 18","Egyptian Text",serif}
+body.hier .al.hsrc .src::after{content:"・ヒエラティック写本";color:var(--red);font-weight:600}
+body.hier .al:not(.hsrc) .src::after{content:"・ヒエログリフのまま";color:var(--mute)}
+
+body.hier .hsrc .ah .hs{display:none}
+body.hier .hsrc .ah .hh{display:inline-block}
+body.hier .catx .al.hsrc .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:right;font-family:"Moller Hieratic 18","Egyptian Text";line-height:1.35;color:var(--ink)}
 .hrt .rtl{display:inline-block;max-width:100%;transform:scaleX(-1);font-feature-settings:"ss02";white-space:normal}
 .hrt::before{content:"写本の向き（右から左）";display:block;font:12px var(--jp);color:var(--mute);text-align:right}
 .deck .hrt{display:none!important}
@@ -840,7 +843,7 @@ body.hier .catx .al .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:right
 </div></main>
 
 <footer class="band"><div class="in">
-  本ページは、Joshua Aaron Roberson, <i>A Teaching Grammar of Middle Egyptian</i>（Lockwood Press, 2025）第1章の学習範囲に対応させて独自に執筆した解説であり、同書本文の翻訳・要約ではない。ヒエログリフ：Egyptian Text（Microsoft／Andrew Glass、SIL Open Font License 1.1）。ヒエラティック（ナビの「文字」で切り替え）：Moller Hieratic 18（Möller『Hieratische Paläographie』〔東京大学アジア研究図書館所蔵〕の字形から作成した Egyptian Text の派生フォント、SIL Open Font License 1.1）。翻字：Gentium Plus（SIL International、SIL Open Font License 1.1）。
+  本ページは、Joshua Aaron Roberson, <i>A Teaching Grammar of Middle Egyptian</i>（Lockwood Press, 2025）第1章の学習範囲に対応させて独自に執筆した解説であり、同書本文の翻訳・要約ではない。ヒエログリフ：Egyptian Text（Microsoft／Andrew Glass、SIL Open Font License 1.1）。ヒエラティック（ナビの「ヒエラティック」で、出典がヒエラティック写本の例文だけ切り替え）：Moller Hieratic 18（Möller『Hieratische Paläographie』〔東京大学アジア研究図書館所蔵〕の字形から作成した Egyptian Text の派生フォント、SIL Open Font License 1.1）。翻字：Gentium Plus（SIL International、SIL Open Font License 1.1）。
 </div></footer>
 
 <div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="授業スライド">
@@ -913,7 +916,7 @@ body.hier .catx .al .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:right
     <b>操作方法</b><br>
     <kbd>→</kbd><kbd>Space</kbd>次へ（項目を一つずつ表示）　<kbd>←</kbd>前へ　<kbd>Home</kbd><kbd>End</kbd>最初・最後<br>
     <kbd>P</kbd>ペン　<kbd>H</kbd>蛍光ペン　<kbd>L</kbd>レーザー　<kbd>E</kbd>消しゴム　<kbd>C</kbd>全消去　<kbd>Ctrl+Z</kbd>戻す<br>
-    <kbd>F</kbd>全画面　<kbd>M</kbd>表示モード（色分け／色なし／練習）　<kbd>G</kbd>言語学的グロス　<kbd>T</kbd>ヒエラティック／ヒエログリフ　<kbd>Esc</kbd>ツールを解除／閉じる<br>
+    <kbd>F</kbd>全画面　<kbd>M</kbd>表示モード（色分け／色なし／練習）　<kbd>G</kbd>言語学的グロス　<kbd>T</kbd>ヒエラティック（写本の例文のみ）／ヒエログリフ　<kbd>Esc</kbd>ツールを解除／閉じる<br>
     タブレットのペンは「操作」モードのままでも書き込めます。指やマウスで左右にスワイプしても移動できます。書き込みはスライドごとに保持され、ページを閉じると消えます。
   </div>
 </div>
@@ -1028,7 +1031,7 @@ body.hier .catx .al .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:right
   window.setScript=applySc;
   if(nav){
     const g=document.createElement('button'); g.type='button'; g.className='scbtn'; g.setAttribute('aria-pressed','false');
-    g.title='ヒエログリフをヒエラティック（Moller Hieratic 18）で表示する／戻す'; g.textContent='ヒエラティック';
+    g.title='出典がヒエラティック写本の例文だけを、ヒエラティック（Moller Hieratic 18）で表示する／戻す。碑文など元がヒエログリフのものはヒエログリフのまま'; g.textContent='ヒエラティック'; if(!document.querySelector('.al.hsrc')) g.hidden=true;
     nav.insertBefore(g, nav.querySelector('.navdeck')||null);
     g.addEventListener('click', ()=>applySc(sc==='hier'?'hgl':'hier'));
   }
