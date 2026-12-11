@@ -573,12 +573,17 @@ a.lk{color:var(--fai2);text-decoration:underline;text-underline-offset:2px}
 /* vertical view of texts written in columns: groups one under another, the reading beside each */
 .ahv{display:none}
 body:not(.vt-off) main .al.vline .ilx{display:flex!important;flex-direction:column;align-items:stretch;gap:0}
-body:not(.vt-off) main .al.vline .ic{display:grid!important;grid-template-columns:96px minmax(0,1fr);align-items:center;column-gap:18px;padding:5px 0;border-bottom:1px dotted var(--rule)}
+body:not(.vt-off) main .al.vline .ic{display:grid!important;grid-template-columns:96px minmax(0,1fr);align-items:center;column-gap:16px;padding:2px 0;border-bottom:1px dotted var(--rule)}
 body:not(.vt-off) main .al.vline .ic:last-child{border-bottom:0}
 body:not(.vt-off) main .al.vline .ic .ah{display:none}
 body:not(.vt-off) main .al.vline .ic .ahv{display:flex;flex-direction:column;align-items:center;gap:3px;justify-self:center}
+/* a column written right to left: the transcription faces the same way as the original (signs mirrored), the drawing is not flipped */
+body:not(.vt-off) main .al.vline.rtlcol .ahv svg{transform:scaleX(-1)}
 body:not(.vt-off) main .al.vline .tlx{justify-content:flex-start;margin-top:0;flex-wrap:wrap}
-body:not(.vt-off) main .al.vline .w{align-items:flex-start}
+body:not(.vt-off) main .al.vline .w{flex-direction:row;align-items:center;flex-wrap:wrap;gap:0 .7em}
+body:not(.vt-off) main .al.vline .w .wg{margin:0}
+body:not(.vt-off) main .al.vline .w[data-syn]::after{margin:0}
+body:not(.vt-off) main .al.vline .tlx{flex-direction:column;align-items:flex-start;gap:3px;margin:0}
 body:not(.vt-off) main .al.vline .wg{text-align:left}
 .vtbtn{font:inherit;font-size:13px;border:1px solid var(--rule,#ccc);background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;color:inherit;white-space:nowrap}
 .vtbtn[aria-pressed=true]{background:var(--ink,#222);color:var(--bg,#fff);border-color:transparent}
@@ -620,7 +625,7 @@ body:not(.syn-on) .syn{display:none}
   color:var(--sc);border:1px solid color-mix(in srgb,var(--sc) 45%,transparent)}
 body.syn-on .al .w[data-syn]::after{display:block}
 .w[data-syn=S]{--sc:light-dark(#1f5fbf,#86b4ff)}.w[data-syn=P]{--sc:light-dark(#a3241a,#ff8f84)}.w[data-syn=V]{--sc:light-dark(#d0392b,#ffa395)}.w[data-syn=O]{--sc:light-dark(#1e8449,#72d79e)}.w[data-syn=A]{--sc:light-dark(#b9770e,#f2b85e)}
-.w[data-syn=T]{--sc:light-dark(#117a8b,#62d3e3)}.w[data-syn=M]{--sc:light-dark(#8e44ad,#d3a0ea)}.w[data-syn=G]{--sc:light-dark(#7f8c8d,#aab5b9)}.w[data-syn=F]{--sc:light-dark(#5b6b73,#9fb0b8)}
+.w[data-syn=T]{--sc:light-dark(#117a8b,#62d3e3)}.w[data-syn=M]{--sc:light-dark(#8e44ad,#d3a0ea)}.w[data-syn=G]{--sc:light-dark(#5f6b00,#c8d860)}.w[data-syn=F]{--sc:light-dark(#0f5b6e,#7fd0e3)}
 .stage .al .w[data-syn]::after{font-size:15px}
 .al.synfocus .ic:not(.synhl){opacity:.22}
 .ic{transition:opacity .15s}
@@ -721,7 +726,7 @@ body.hier .ah .hh{display:inline-block}.hrt .rtl{display:inline-block;max-width:
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-
+<meta name="tips-own" content="1">
 <style id="cbar-css">
 .cbar{display:flex;align-items:center;gap:10px;padding:7px max(5vw,16px);background:var(--fai,#0d4f55);color:var(--hdink,#f3f1ec);
   font:13px/1.4 var(--jp,serif);border-bottom:1px solid rgba(255,255,255,.18);position:relative;z-index:30}
@@ -1325,9 +1330,9 @@ body.hier .ah .hh{display:inline-block}.hrt .rtl{display:inline-block;max-width:
 html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
 .cbar .cbk,.cbar .cbpn{opacity:1!important}
 .pl{color:var(--ink)!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:invert(.93)}}
-:root[data-theme=dark] :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:invert(.93)}
-:root[data-theme=light] :is(img.hstrip,.hex i,img.hcut,img.hsign){filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
 </style>
 <script>const SIGN_JA={"A1": "座る男", "A13": "縛られた捕虜", "A15": "倒れる男", "A2": "口に手を当てる男", "A21": "杖を持って立つ男（役人）", "A24": "打つ男", "A40": "座る神", "A42": "王笏を持って座る王", "A53": "ミイラの姿の立像", "A55": "寝台に横たわるミイラ", "Aa1": "胎盤（あるいは篩）", "Aa11": "台座", "Aa17": "箱のふた", "Aa2": "腫れもの", "Aa27": "不明の道具（紡錘か）", "B1": "座る女", "B4": "出産する女", "D19": "鼻と目と頬", "D2": "顔", "D21": "口", "D28": "差し上げた両腕（カー）", "D34": "盾と斧を持つ両腕", "D35": "広げた両腕（否定）", "D36": "腕", "D37": "パンを差し出す腕", "D4": "目", "D46": "手", "D52": "男根", "D53": "液を出す男根", "D54": "歩く脚", "D55": "後ろへ歩く脚", "D58": "足", "E1": "雄牛", "F12": "犬の頭と首", "F21": "雄牛の耳", "F22": "ライオンの後半身", "F23": "雄牛の前脚", "F31": "三枚の狐の毛皮", "F32": "動物の腹と乳房", "F34": "心臓", "F7": "雄羊の頭", "G1": "エジプトハゲワシ", "G16": "ハゲワシとコブラ（二女神）", "G17": "フクロウ", "G21": "ホロホロチョウ", "G36": "ツバメ", "G37": "スズメ", "G39": "オナガガモ", "G41": "舞い降りるオナガガモ", "G43": "ウズラのひな", "G5": "ハヤブサ（ホルス）", "G7": "旗竿の上のハヤブサ（神）", "I10": "コブラ", "I3": "ワニ", "I7": "カエル", "I9": "角のある蛇", "L1": "フンコロガシ", "L2": "ミツバチ", "M16": "パピルスの茂み", "M17": "葦の穂", "M23": "スゲ", "M24": "スゲと口", "M3": "枝（木材）", "M36": "亜麻の束", "M4": "ヤシの若枝", "N11": "三日月", "N17": "土地", "N21": "舌の形の土地", "N25": "丘陵（外国）", "N28": "丘に昇る太陽", "N29": "砂丘の斜面", "N31": "木の茂る道", "N35": "水面", "N36": "運河", "N37": "池", "N41": "井戸", "N42": "井戸（異体）", "N5": "太陽", "O1": "家", "O34": "かんぬき", "O39": "石（れんが）", "O50": "打穀場", "P1": "舟", "P6": "帆柱", "P8": "櫂", "Q3": "腰掛け", "Q7": "炎の出る火鉢", "R11": "ジェド柱", "R8": "神の旗", "S12": "首飾り（金）", "S29": "たたんだ布", "S34": "アンク（命）", "S40": "ウアス杖", "S42": "笏", "S43": "杖", "T12": "弓の弦", "T28": "屠殺台", "U1": "鎌", "U10": "穀物の量り", "U15": "そり", "U2": "鎌（異体）", "U30": "窯", "U36": "洗濯人の棒", "U7": "鍬", "V12": "ひも", "V13": "引き綱", "V15": "引き綱と歩く脚", "V20": "足かせ（10）", "V24": "棒に巻いたひも", "V28": "よった亜麻", "V30": "かご", "V31": "取っ手つきのかご", "V4": "投げ縄", "W11": "壺台", "W17": "壺の棚", "W19": "吊り下げた乳壺", "W24": "壺", "W25": "歩く脚と壺", "W9": "取っ手つきの壺", "X1": "パン", "X8": "円錐形のパン", "Y1": "巻物", "Z1": "一画", "Z2": "三本の画", "Z3": "縦の三本の画", "Z4": "二本の斜線", "Z7": "渦巻き", "Z9": "交差した棒"}, SIGN_DET={"A1": "男性・人", "A13": "敵・捕虜", "A15": "倒れる", "A2": "口・話す・食べる・思う", "A21": "高位の人", "A24": "力・打つ", "A40": "神・王", "A42": "王", "A53": "像・ミイラ", "A55": "死・横たわる", "B1": "女性", "B4": "出産", "D19": "鼻・におい・喜び", "D2": "顔", "D21": "口", "D4": "目・見る", "D52": "男性", "D53": "生殖", "D54": "移動", "D55": "後退", "E1": "牛", "F21": "耳・聞く", "F34": "心臓", "G37": "小さい・悪い", "G41": "舞い降りる", "G7": "神・王", "I3": "ワニ", "M3": "木・木材", "N21": "土地", "N25": "外国・砂漠", "N36": "水路", "N41": "井戸・女性", "N5": "太陽・時", "O1": "家・建物", "O39": "石", "P1": "舟", "Q7": "火・熱", "T28": "下の", "V12": "ひも・縛る", "W24": "壺", "Y1": "抽象", "Z9": "交差・壊す"};
 (function(){
