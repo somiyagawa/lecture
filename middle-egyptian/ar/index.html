@@ -65,6 +65,7 @@ ol.toc .tt{min-width:0;overflow-wrap:anywhere}
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 </head>
@@ -105,7 +106,8 @@ html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg)
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
-</body>
+<script>(function(){function f(){document.querySelectorAll(".scroll").forEach(function(s){var t=s.firstElementChild;if(t&&getComputedStyle(t).direction==="rtl"&&getComputedStyle(s).direction==="ltr"&&s.scrollWidth>s.clientWidth+2)s.scrollLeft=s.scrollWidth;});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();window.addEventListener("load",f);})();</script></body>
 </html>

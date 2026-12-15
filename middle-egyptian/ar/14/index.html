@@ -625,6 +625,7 @@ body.hier .catx .al.hsrc .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -671,6 +672,7 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 <style id="signtip-css">
@@ -687,6 +689,7 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style></head>
 <body>
@@ -1484,7 +1487,8 @@ html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg)
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
-</body>
+<script>(function(){function f(){document.querySelectorAll(".scroll").forEach(function(s){var t=s.firstElementChild;if(t&&getComputedStyle(t).direction==="rtl"&&getComputedStyle(s).direction==="ltr"&&s.scrollWidth>s.clientWidth+2)s.scrollLeft=s.scrollWidth;});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();window.addEventListener("load",f);})();</script></body>
 </html>

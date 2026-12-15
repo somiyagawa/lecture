@@ -777,6 +777,7 @@ body.hier .ah .hh{display:inline-block}.hrt .rtl{display:inline-block;max-width:
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -824,6 +825,7 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 </head>
@@ -1398,6 +1400,7 @@ html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg)
 .pts[dir=rtl] li{padding-left:0;padding-right:56px}
 .pts[dir=rtl] li::before{left:auto;right:4px}
 .igl{direction:ltr;text-align:left}
+[dir=rtl] i.t{direction:ltr;unicode-bidi:isolate}
 ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 </style>
 <script>const SIGN_JA={"A1": "رجل جالس", "A21": "رجل واقف يحمل عصا (موظف)", "A40": "إله جالس", "Aa1": "مشيمة (أو منخل)", "Aa11": "قاعدة", "Aa23": "خيوط السدى في النول", "Aa27": "أداة مجهولة (مغزل؟)", "B1": "امرأة جالسة", "D1": "رأس (جانبي)", "D19": "أنف وعين وخد", "D2": "وجه", "D21": "فم", "D33": "ذراعان تجدِّفان بمجداف", "D35": "ذراعان مبسوطتان (نفي)", "D36": "ذراع", "D37": "ذراع تقدِّم خبزًا", "D4": "عين", "D41": "ذراع راحتها إلى أسفل", "D42": "ذراع راحتها إلى أسفل (ذراع للقياس)", "D46": "يد", "D50": "إصبع", "D52": "عضو ذكري", "D54": "ساقان تمشيان", "D56": "ساق", "D58": "قدم", "D9": "عين تذرف الدموع", "E19": "ابن آوى على الراية (وپ-واوت)", "E2": "ثور مهاجم", "E34a": "أرنب برِّي", "E9": "ظبي (بقر الوحش) حديث الولادة", "F13": "قرن", "F20": "لسان ثور", "F21a": "أذن", "F32": "بطن حيوان وضرعه", "F34": "قلب", "F35": "القلب والقصبة الهوائية", "F37": "العمود الفقري والأضلاع", "F39": "العمود الفقري والنخاع", "F40": "العمود الفقري والنخاع (الطرفان)", "F46": "أمعاء", "G1": "النسر المصري", "G17": "بومة", "G2": "نسران مصريان", "G25": "أبو منجل المتوَّج", "G26a": "أبو منجل المقدس (تحوت)", "G29": "لقلق سرجي المنقار", "G36": "سنونو", "G37": "عصفور", "G37a": "عصفور (صورة أخرى)", "G4": "صقر حوَّام", "G43": "فرخ السُّمانى", "G5": "الصقر (حورس)", "H6": "ريشة", "I10": "كوبرا", "I5": "تمساح معقوف الذيل", "I9": "أفعى ذات قرنين", "M1": "شجرة", "M12": "لوتس", "M17": "قصبة مُزهِرة", "M18": "ورقة قصب وساقان تمشيان", "M23": "السَّعد (نبات)", "M36": "حزمة كتان", "M42": "زهرة", "M44": "شوكة", "M8": "بركة لوتس", "N1": "السماء", "N14": "نجمة", "N17": "شريط أرض", "N18": "أرض رملية", "N23": "قناة ري", "N25": "تلال (بلد أجنبي)", "N26": "جبل", "N29": "منحدر تل رملي", "N31": "طريق تحفه الشجيرات", "N35": "سطح الماء", "N5": "الشمس", "N8": "شمس ترسل أشعتها", "O1": "بيت", "O28": "عمود", "O3": "بيت وخبز وإناء جعة (قرابين)", "O34": "مزلاج", "O36": "سور", "O49": "مدينة ذات مفترق طرق", "O50": "جرن", "P7": "سارية وذراع", "P8": "مجداف", "Q1": "عرش", "Q3": "مقعد", "R11": "عمود جد", "R14": "شعار الغرب", "R4": "رغيف على حصير", "S24": "عقدة حزام", "S28": "قماش مهدَّب", "S29": "قماش مطوي", "S43": "عصا", "T22": "رأس سهم", "T3": "دبوس (هراوة)", "T34": "سكين الجزار", "U15": "زحَّافة", "U17": "معول", "U2": "منجل (صيغة أخرى)", "U22": "إزميل", "U23": "إزميل (صورة أخرى)", "U35": "مغزل وأفعى قرناء", "U38": "ميزان", "U7": "معزقة", "V13": "حبل الربط", "V28": "كتان مجدول", "V29": "حبال مربوطة (مكنسة)", "V30": "سلة", "V31": "سلة بمقبض", "V4": "وهق", "W11": "حامل جرة", "W15": "جرة يسيل منها الماء", "W18": "رف الجرار (صورة أخرى)", "W19": "جرة لبن معلَّقة", "W24": "جرة", "W25": "ساقان تمشيان وجرة", "X1": "رغيف خبز", "X4b": "رغيف مستطيل", "Y1": "لفافة بردي", "Y1a": "لفافة بردي (رأسية)", "Y5": "رقعة لعب", "Z1": "شَرطة", "Z2": "ثلاث شرطات", "Z3": "ثلاث شرطات رأسية", "Z4": "شرطتان مائلتان", "Z9": "عصوان متقاطعتان"}, SIGN_DET={"A1": "رجل، إنسان", "A21": "رجل رفيع المقام", "A40": "إله، ملك", "B1": "امرأة", "D19": "أنف، رائحة، فرح", "D2": "وجه", "D21": "فم", "D35": "نفي", "D4": "عين، رؤية", "D41": "ذراع، كفَّ", "D52": "رجل", "D54": "حركة", "D56": "ساق", "D9": "بكى", "E2": "ثور هائج", "F21a": "أذن، سمع", "F34": "قلب", "F37": "ظهر", "F46": "دار", "G37": "صغير، سيئ", "G37a": "صغير، سيئ", "I5": "جمع", "M1": "شجرة", "M44": "حاد", "N1": "السماء", "N14": "نجمة", "N17": "شريط أرض", "N18": "أرض، جزيرة", "N23": "أرض مزروعة", "N25": "بلد أجنبي، صحراء", "N31": "طريق", "N5": "الشمس، الزمن", "N8": "نور", "O1": "بيت، بناء", "O36": "سور", "O49": "مدينة، مكان", "S28": "قماش، ثياب", "U23": "أداة", "W15": "بارد؛ ماء", "W24": "جرة", "X4b": "خبز، طعام", "Y1": "مجرَّد", "Y1a": "مجرَّد", "Z9": "تقاطع، كسر"};
@@ -1501,5 +1504,5 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
   });
 })();
 </script>
-</body>
+<script>(function(){function f(){document.querySelectorAll(".scroll").forEach(function(s){var t=s.firstElementChild;if(t&&getComputedStyle(t).direction==="rtl"&&getComputedStyle(s).direction==="ltr"&&s.scrollWidth>s.clientWidth+2)s.scrollLeft=s.scrollWidth;});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();window.addEventListener("load",f);})();</script></body>
 </html>
