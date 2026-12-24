@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>変異理論の推論</title>
+<meta name="description" content="大学生向けの変異理論の講義ページです。秩序ある異質性と説明責任の原則、一定速度効果、見かけの時間と実時間、年齢・時代・世代の識別問題を動かせる図で示し、文化庁の「来れますか」の1995年・2016年・2026年のデータを信頼区間つきで分析します。演習、Rのコード、文献があります。Variationist sociolinguistics lecture, constant rate effect, apparent time, age-period-cohort.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Shippori+Mincho:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#ffffff);--red:light-dark(#c1121f,#ff7a80);--blu:light-dark(#0b4f8a,#7cc0ff);--fld:light-dark(#0b4f8a,#0a2f52);--tint:light-dark(#e3eefa,#18222f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.95 Literata,"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.35;margin:0;text-wrap:balance;word-break:auto-phrase}h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.85em 0;max-width:44em}b{font-weight:800}
+section,header,footer{padding:clamp(34px,5vw,68px) max(5vw,16px)}.in1{max-width:1160px;margin:auto}.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(22px,4vw,56px);align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%}svg text{fill:var(--ink);font:500 14px Literata,"Shippori Mincho","Hiragino Mincho ProN",serif}
+button{font:inherit;font-weight:700;font-size:16px;line-height:1.4;min-height:46px;padding:7px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}input[type=range]{width:100%;height:40px;accent-color:var(--red)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{border-bottom:1px solid var(--ink);padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}thead th{border-bottom:2.5px solid var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>header{background:var(--fld);color:#fff}header svg text{fill:#fff}</style>
+<header><div class="in1 two" style="align-items:center">
+<div><h1>変異理論の推論</h1>
+<p>ゆれの分布から、文法と共同体の変化について何が言えるか。大学生のための入門講義。</p>
+<p>要点は三つある。変異は条件づけられている。一時点の年齢差だけでは、変化は証明できない。そして、時点を増やしても、年齢・時代・世代の効果は自動的には分かれない。</p></div>
+<svg id="hv" role="img" aria-label="三つの環境のS字曲線"></svg>
+</div></header>
+
+<style>.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr);gap:8px}}.pr h3{margin-top:0;color:var(--red)}</style>
+<section><div class="in1"><h2>前提になる三つの考え</h2><div class="pr" style="margin-top:20px">
+<div><h3>秩序ある異質性</h3><p>言語の構造と均質性を同一視しない。話し手は、ゆれを含んだ体系を能力として持つ。Weinreich, Labov and Herzog (1968) は、変化の研究が答えるべき問題として、制約・移行・埋め込み・評価・始動の五つを立てた。</p></div>
+<div><h3>説明責任の原則</h3><p>ある変異形を論じるなら、それが現れた回数だけでなく、現れえたのに現れなかった回数も報告する。分母にあたる<b>変異の範囲</b>（envelope of variation）の定義が、分析の質を決める。「来られる」なら、尊敬と受動は範囲の外になる。</p></div>
+<div><h3>確率的な制約</h3><p>言語内の要因（語幹の長さ、活用、構文）と言語外の要因（年齢、場面、地域、社会階層）が、変異形の選択確率を動かす。効果は、ロジスティック回帰の係数として推定するのが標準的である。</p></div>
+</div></div></section>
+
+<section class="tint" id="s1"><div class="in1 two">
+<div><h2>一定速度効果</h2>
+<p>同じ変化が、環境によって早く進んだり遅れたりして見える。Kroch (1989) は、環境ごとの差は切片の差であり、<b>適切に測れば置き換わる速度はどの環境でも同じ</b>だと論じた。表面の複数の環境が、一つの文法的な選択肢の競合を反映しているなら、そうなるはずだからである。</p>
+<p>縦軸を対数オッズに変えると、三本の曲線は平行な直線になる。確率の図で「真ん中の環境だけ急に進んでいる」と読むのは誤りである。</p>
+<div class="btns" id="bl"><button data-k="0">確率</button><button data-k="1">対数オッズ</button></div>
+<p>図は模式図。環境A・B・Cは、切片だけが違い、傾きは等しい。</p></div>
+<svg id="cre" role="img" aria-label="確率と対数オッズの切り替え"></svg>
+</div></section>
+
+<style>.sl{display:grid;gap:4px;margin:10px 0}.sl label{display:grid;grid-template-columns:1fr auto;column-gap:10px;font-weight:700;line-height:1.5}.sl input{grid-column:1/-1}.sl output{font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}}.pair h3{margin:0 0 4px;font-size:16px}
+.obs{border:2.5px solid var(--red);padding:12px 16px;margin-top:14px}.obs p{margin:.2em 0}</style>
+<section id="s2"><div class="in1">
+<h2>見かけの時間から、何が推論できるか</h2>
+<p>Labov (1994: 83–84) の四類型は、個人と共同体のそれぞれが安定か不安定かの組み合わせである。これを三つの連続的な成分に置きかえると、類型は両極の場合として現れる。</p>
+<div class="two" style="margin-top:18px"><div>
+<div class="btns" id="pre"><button data-v="0,0,0">安定</button><button data-v="0,0,-.4">age-grading</button><button data-v=".4,0,0">世代変化</button><button data-v="0,.4,0">共同変化</button><button data-v=".25,.2,0">世代＋共同</button></div>
+<div class="sl"><label for="g">世代成分 g<output id="og"></output><input type="range" id="g" min="-.2" max=".8" step=".05"></label>
+<label for="a">時代成分 a（全員が動く）<output id="oa"></output><input type="range" id="a" min="-.4" max=".6" step=".05"></label>
+<label for="k">加齢成分 k<output id="ok"></output><input type="range" id="k" min="-.6" max=".6" step=".05"></label></div>
+<div class="btns"><button id="sw">データを変えずに成分を入れかえる</button></div>
+<p>単位は、10年あたりの対数オッズ。</p></div>
+<div><div class="pair"><div><h3>年齢別の割合（<span style="color:var(--red)">1995年</span>・<span style="color:var(--blu)">2015年</span>）</h3><svg id="p1" role="img" aria-label="二時点の年齢別割合"></svg></div><div><h3>生まれ年別の割合</h3><svg id="p2" role="img" aria-label="二時点の生まれ年別割合"></svg></div></div>
+<div class="obs" id="obs" aria-live="polite"></div></div></div>
+<p><b>識別問題。</b>年齢＝調査年−生まれ年なので、三成分の線形の効果は一意に決まらない。上のボタンを押すと、三つのスライダーは動くが、図は少しも変わらない。二時点の横断調査から決まるのは、一時点の年齢の傾き（k−g）、共同体の実時間の速度（g＋a）、同じ世代の中での変化（a＋k）である。「同じ世代が増えた」は観察だが、それを時代のせいとするか加齢のせいとするかは、解釈であり、別の根拠が要る。</p>
+<p>見かけの時間から出した速度（g−k）は、a＋k が正のとき、つまり成人も変化の方向へ動くとき、実時間の速度（g＋a）より小さい。Sankoff and Blondeau (2007) が lifespan change と呼ぶ場合がこれにあたり、Labov (1994: 111–112) も、年長の話者が周囲の変化に少し加わるため、見かけの時間は速度を過小評価しうると述べている。</p>
+</div></section>
+
+<section class="tint" id="s3"><div class="in1">
+<h2>「来れますか」では、二つの変化が重なっている</h2>
+<p>文化庁の世論調査による「来れますか」の回答率。縦棒は95％信頼区間（単純無作為抽出を仮定した近似）である。</p>
+<div class="btns" id="xs"><button data-k="0">年齢</button><button data-k="1">生まれ年</button></div>
+<div class="btns" id="ys"><button data-k="0">「来れますか」だけ</button><button data-k="1">「どちらも使う」を足す</button><button id="y26" aria-pressed="false">2026年を重ねる</button></div>
+<svg id="dat" role="img" aria-label="調査年ごとの来れますかの割合"></svg>
+<div class="two" style="margin-top:22px"><div>
+<h3 style="margin-top:0">同じ世代の中での変化（1995→2016年）</h3>
+<div class="scroll"><table><thead><tr><th>1995年の年齢層</th><th>1995</th><th>2016</th><th>差</th><th>95％区間</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="tn"></p></div>
+<div><h3 style="margin-top:0">分解して読む</h3>
+<p>40代は29.9％から48.0％へ18.1ポイント上がった。このうち9.8は、40代の成員が1995年の20代（39.7％）に入れかわった分、8.3は、その世代の中での増加である。</p>
+<p>全体は33.8％から44.1％へ上がった。各世代が1995年の値を保ったと仮定すると、2016年の全体は約38〜40％になる。上昇の約半分は入れかわりで説明でき、残りの約半分は世代の中での増加にあたる。</p>
+<p>したがって、世代変化か共同変化かの二者択一で答える問いではない。初期近代英語の its と三人称単数 -s について、Nevalainen and Raumolin-Brunberg (2017: 88–89) も、形態変化では二つの型が同時に働くとしている。</p></div></div>
+<h3>このデータで言えないこと</h3>
+<ul>
+<li><b>使用ではなく申告である。</b>世代の中での増加には、使用が増えた分のほか、ら抜きへの抵抗が弱まり「使う」と答えやすくなった分が含まれうる。</li>
+<li><b>2026年は直接くらべられない。</b>令和2年度から面接調査が郵送調査に変わり、「どちらも使う」の選択肢もなくなった。郵送調査どうしでは、全体は52.2％から53.3％で、ほとんど動いていない。</li>
+<li><b>16〜19歳は人数が少ない。</b>2016年は84人で、区間は約±11ポイントある。平成22年度の調査では73.8％だった。</li>
+<li><b>2016年の70歳以上は混成である。</b>1995年に60歳以上だった人を含むので、50代との対応は近似になる。</li>
+</ul></div></section>
+
+<style>pre{overflow-x:auto;background:light-dark(#10131a,#1b2230);color:#fff;padding:16px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}ol.dq li{margin:.7em 0}</style>
+<section><div class="in1 two">
+<div><h2>討論と演習</h2><ol class="dq">
+<li>世代変化と加齢の成分を区別するために、二時点の横断調査のほかに、どのような証拠を集めればよいか。パネル調査、文献コーパス、書き言葉の規範意識の調査を比べて論じよ。</li>
+<li>Labov (1994: 84) は、世代変化を音変化と形態変化に、共同変化を語彙変化に典型的な型とする。ら抜きは形態変化でありながら、世代の中での増加が大きい。これは反例か。可能形の意味の分化や、学校教育による規範の影響を考慮して論じよ。</li>
+<li>一定速度効果を、ら抜きの「語幹の長さ」の効果（来れる・見れる＞食べれる＞考えれる）で検証するとしたら、必要なデータと統計モデルは何か。</li>
+<li>変異形の選択に、話し手が社会的な意味を作り出す側面（Eckert 2012）を認めると、年齢を説明変数とするモデルの何が問い直されるか。</li></ol></div>
+<div><h2>分析の出発点になるコード</h2>
+<p>発話の用例を1行ずつ並べたデータを想定する。話者と動詞をランダム効果に入れる。</p>
+<div class="btns"><button id="cp">コードをコピー</button></div>
+<pre id="code">library(lme4)
+
+# ranuki : 1 = ら抜き, 0 = 「ら」入り（可能の用例だけ）
+# birth  : 生まれ年, year : 調査年, stem : 語幹の拍数
+d$birth10 &lt;- (d$birth - 1970) / 10
+d$year10  &lt;- (d$year  - 2000) / 10
+
+m &lt;- glmer(ranuki ~ birth10 + year10 + stem + style +
+             (1 | speaker) + (1 | verb),
+           data = d, family = binomial)
+summary(m)
+
+# 一定速度効果の検証：傾きが環境で異なるか
+m2 &lt;- update(m, . ~ . + year10:stem)
+anova(m, m2)</pre>
+<p>age を加えると birth・year と完全に共線になる。線形項は三つのうち二つしか入れられない。どれを落とすかは、データではなく理論で決める。</p></div>
+</div></section>
+
+<style>footer{background:light-dark(#10131a,#07090c);color:#fff;font-size:15px;line-height:1.8}footer li{margin:.45em 0}footer .two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}@media(max-width:860px){footer .two{grid-template-columns:minmax(0,1fr)}}</style>
+<footer><div class="in1 two"><div><h2 style="font-size:23px">文献</h2><ul>
+<li>Eckert, Penelope (2012) “Three Waves of Variation Study: The Emergence of Meaning in the Study of Sociolinguistic Variation,” <i>Annual Review of Anthropology</i> 41, 87–100.</li>
+<li>Kroch, Anthony S. (1989) “Reflexes of Grammar in Patterns of Language Change,” <i>Language Variation and Change</i> 1, 199–244.</li>
+<li>Labov, William (1972) <i>Sociolinguistic Patterns</i>, University of Pennsylvania Press, Philadelphia.</li>
+<li>Labov, William (1994) <i>Principles of Linguistic Change, Volume 1: Internal Factors</i>, Blackwell, Oxford.</li>
+<li>Mason, Karen Oppenheim, William M. Mason, H. H. Winsborough and W. Kenneth Poole (1973) “Some Methodological Issues in Cohort Analysis of Archival Data,” <i>American Sociological Review</i> 38(2), 242–258.</li>
+<li>Nevalainen, Terttu and Helena Raumolin-Brunberg (2017) <i>Historical Sociolinguistics: Language Change in Tudor and Stuart England</i>, 2nd ed., Routledge, London.</li>
+<li>Sankoff, Gillian and Hélène Blondeau (2007) “Language Change across the Lifespan: /r/ in Montreal French,” <i>Language</i> 83(3), 560–588.</li>
+<li>Weinreich, Uriel, William Labov and Marvin I. Herzog (1968) “Empirical Foundations for a Theory of Language Change,” <i>Directions for Historical Linguistics</i>, ed. by Winfred P. Lehmann and Yakov Malkiel, 95–188, University of Texas Press, Austin.</li></ul></div>
+<div><h2 style="font-size:23px">データ</h2><ul>
+<li>1995年：文化庁『国語に関する世論調査（平成7年4月調査）』、面接、2,212人。性・年齢別の表から人数で加重して算出した。60歳以上は一括。</li>
+<li>2016年：文化庁「平成27年度『国語に関する世論調査』の結果の概要」、2016年2〜3月、面接、1,959人。</li>
+<li>2026年：文化庁『令和7年度 国語に関する世論調査』、2026年1〜3月、郵送、3,777人。</li>
+<li>見かけの時間と一定速度効果の図は、説明のためのモデルによる。</li></ul></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ねこ1ぴき。足もとの中心が (0,0)
+const cat=({v='w',old=0,big=0,rib=0,lab='',hat=''}={})=>`<g class="cat ${v} ${old?'old':''}"><ellipse cy="0" rx="34" ry="6" fill="#000" opacity=".18"/><g class="in">
+<path class="drk ${big?'tail':''}" d="M24-16C48-18 50-46 38-54" stroke-width="10"/>
+<path class="fur" d="M0-58C-20-58-29-32-29-15C-29-2-16 0 0 0S29-2 29-15C29-32 20-58 0-58Z"/><ellipse cy="-20" rx="17" ry="18" fill="#fff"/>
+<path class="fur" d="M-27-84L-29-113L-5-100ZM27-84L29-113L5-100Z"/><path fill="#ffb3c1" d="M-22-90L-24-105L-11-98ZM22-90L24-105L11-98Z"/>
+<ellipse class="fur" cy="-78" rx="32" ry="27"/><path class="drk" d="M0-103V-93M-9-101L-7-93M9-101L7-93" stroke-width="4"/>
+<ellipse cy="-68" rx="13" ry="9" fill="#fff"/><g class="${big?'eye':''}" fill="#16213a"><ellipse cx="-13" cy="-80" rx="4.5" ry="6"/><ellipse cx="13" cy="-80" rx="4.5" ry="6"/></g><circle cx="-11.500" cy="-82" r="1.600" fill="#fff"/><circle cx="14.500" cy="-82" r="1.600" fill="#fff"/>
+<path d="M-4-73H4L0-69Z" fill="#e5383b"/><path d="M-6-65Q-3-62 0-66Q3-62 6-65M-22-72L-38-75M-22-68L-38-66M22-72L38-75M22-68L38-66" fill="none" stroke="#16213a" stroke-width="2" stroke-linecap="round"/>
+${old?'<g fill="none" stroke="#16213a" stroke-width="3"><circle cx="-13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><circle cx="13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><path d="M-3-79H3"/></g>':''}${hat}
+${rib?'<path d="M0-50L-20-60V-40ZM0-50L20-60V-40Z" fill="#e5383b" stroke="#fff" stroke-width="2"/><circle cy="-50" r="5" fill="#e5383b" stroke="#fff" stroke-width="2"/>':''}
+${lab?`<text y="-13" style="font-size:19px;fill:#16213a">${lab}</text>`:''}</g></g>`;
+const at=(x,y,s,h,c='',o='')=>`<g class="${c}" ${o} style="transform:translate(${x}px,${y}px) scale(${s})">${h}</g>`;
+const bub=(x,y,t,v='n',o='')=>{const w=Math.max(50,[...t].length*15+8);return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on" ${o}><path d="M${-w}-70H${w}Q${w+16}-70 ${w+16}-54V-30Q${w+16}-14 ${w}-14H12L0 4L-10-14H${-w}Q${-w-16}-14 ${-w-16}-30V-54Q${-w-16}-70 ${-w}-70Z"/><text y="-32">${t}</text></g></g>`};
+const hop=g=>{if(calm||!g)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+const seen=(id,f,th=.4)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:th});o.observe($(id))};
+const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const tween=(ms,f,end)=>{if(calm){f(1);end&&end();return()=>{}}let r,s;const k=n=>{s??=n;const u=Math.min(1,(n-s)/ms);f(ease(u));if(u<1)r=requestAnimationFrame(k);else end&&end()};r=requestAnimationFrame(k);return()=>cancelAnimationFrame(r)};
+// 横幅に合わせて描く図
+const fig=(id,h,draw)=>{const s=$(id);const go=()=>{const w=s.clientWidth||600,H=typeof h=='function'?h(w):h;s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';draw(s,w,H)};new ResizeObserver(go).observe(s);return go};
+const TTS='speechSynthesis' in self;
+const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.15;const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>{if(!TTS)b.style.display='none';b.addEventListener('click',()=>{if(speechSynthesis.speaking)speechSynthesis.cancel();else say(b.dataset.say)})});
+const quiz=(id,Q,no)=>{$(id).innerHTML=Q.map(([q,a],i)=>`<div class="q"><p>${q}</p><div class="btns">${a.map((t,j)=>`<button id="q${i}${j}" data-q="${i}" data-a="${j}">${t}</button>`).join('')}</div><output id="o${i}"></output></div>`).join('');
+$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a==q[2];b.className=ok?'ok':'no';$('o'+b.dataset.q).textContent=ok?q[3]:no;if(ok)hop(b)})};
+const L=x=>1/(1+Math.exp(-x)),path=q=>'M'+q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),rng=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+// 表紙
+const EN=[['A',1.6],['B',0],['C',-1.6]];
+let hv=calm?1:0;const dh=fig('hv',330,(s,w,H)=>{const X=u=>6+(w-60)*u,Y=p=>H-30-(H-60)*p;s.innerHTML=`<path d="M6 ${H-30}H${w-46}" stroke="#fff" stroke-width="2.500"/>`+EN.map(([n,c])=>{const f=u=>L(-5+c+10*u);return `<path d="${path(rng(60,u=>[X(u*hv),Y(f(u*hv))]))}" fill="none" stroke="${n=='B'?'#ffb3b8':'#fff'}" stroke-width="5" stroke-linecap="round"/>`}).join('')+(hv>.98?EN.map(([n,c])=>`<text x="${X(.5-c/10)+14}" y="${Y(.5)+(n=='B'?6:n=='A'?-34:46)}" style="font-size:20px;font-weight:700">環境${n}</text>`).join(''):'')+`<text x="${w-46}" y="${H-8}" text-anchor="end">時間</text>`});
+if(!calm)tween(3200,u=>{hv=u;dh()});
+
+// 一定速度効果
+let cu=0,cs=()=>{};
+const cre=fig('cre',380,(s,w,H)=>{const l=52,b=H-34,X=u=>l+(w-l-46)*u,Yp=p=>b-(b-16)*p,Yl=z=>b-(b-16)*(z+7)/14,Y=z=>lerp(Yp(L(z)),Yl(z),cu);let h=`<path d="M${l} 10V${b}H${w-40}" fill="none" stroke="var(--ink)" stroke-width="2.500"/><g opacity="${1-cu}">${[0,.5,1].map(p=>`<text x="${l-8}" y="${Yp(p)+5}" text-anchor="end">${p*100}％</text>`).join('')}</g><g opacity="${cu}">${[-6,-3,0,3,6].map(z=>`<text x="${l-8}" y="${Yl(z)+5}" text-anchor="end">${z>0?'+':''}${z}</text>`).join('')}</g><text x="${w-40}" y="${H-8}" text-anchor="end">時間</text>`;
+EN.forEach(([n,c])=>{const z=u=>-5+c+10*u;h+=`<path d="${path(rng(70,u=>[X(u),Y(z(u))]))}" fill="none" stroke="${n=='B'?'var(--red)':'var(--blu)'}" stroke-width="5"/><text x="${X(1)+8}" y="${lerp(Yp(.97)+(n=='A'?0:n=='B'?20:40),Yl(z(1))+5,cu)}" style="font-weight:700;font-size:17px">${n}</text>`});s.innerHTML=h});
+const setC=k=>{[...$('bl').children].forEach((x,i)=>x.setAttribute('aria-pressed',i==k));cs();const a=cu;cs=tween(1600,u=>{cu=lerp(a,k,u);cre()})};
+$('bl').onclick=e=>{const x=e.target.closest('button');if(x)setC(+x.dataset.k)};$('bl').children[0].setAttribute('aria-pressed',true);seen('cre',()=>setTimeout(()=>cu||setC(1),1400),.7);
+
+// 三成分
+let v=[.25,.2,0],vs=()=>{};
+const z=(age,y)=>-.3+v[0]*(y-age-1960)/10+v[1]*(y-2005)/10+v[2]*(age-45)/10;
+const gr=(w,H,l,b)=>[0,50,100].map(p=>{const y=b-(b-12)*p/100;return `<path d="M${l} ${y}H${w}" stroke="var(--ink)" stroke-width="${p?.6:2.5}"/><text x="${l-6}" y="${y+5}" text-anchor="end">${p}％</text>`}).join('');
+const Ys=[[1995,'var(--red)'],[2015,'var(--blu)']];
+const mk=(id,xf,x0,x1,tk)=>fig(id,270,(s,w,H)=>{const l=46,b=H-32,X=x=>l+(w-l-10)*(x-x0)/(x1-x0),Y=p=>b-(b-12)*p;s.innerHTML=gr(w,H,l,b)+tk.map(t=>`<text x="${X(t)}" y="${H-10}" text-anchor="middle">${t}</text>`).join('')+Ys.map(([y,c])=>`<path d="${path(rng(40,u=>{const g=20+55*u;return[X(xf(g,y)),Y(L(z(g,y)))]}))}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')});
+const f1=mk('p1',(g)=>g,18,78,[20,40,60]),f2=mk('p2',(g,y)=>y-g,1916,1998,[1930,1950,1970,1990]);
+const fm=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2);
+const dv=()=>{['g','a','k'].forEach((i,n)=>{$(i).value=v[n];$('o'+i).textContent=fm(v[n])});const [g,a,k]=v;f1();f2();
+$('obs').innerHTML=`<p><b>データから決まる量</b></p><p>見かけの時間から出した速度（g−k）：<b>${fm(g-k)}</b></p><p>共同体の実時間の速度（g＋a）：<b>${fm(g+a)}</b></p><p>同じ世代の中での変化（a＋k）：<b>${fm(a+k)}</b></p>`;
+document.querySelectorAll('#pre button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v.split(',').every((n,i)=>Math.abs(n-v[i])<.001)))};
+const to=(t,ms=900)=>{vs();const s=v.slice();vs=tween(ms,u=>{v=s.map((x,i)=>lerp(x,t[i],u));dv()},()=>{v=t.slice();dv()})};
+$('pre').onclick=e=>{const x=e.target.closest('button');if(x)to(x.dataset.v.split(',').map(Number))};
+['g','a','k'].forEach((i,n)=>$(i).oninput=e=>{vs();v[n]=+e.target.value;dv()});
+let dir=1;$('sw').onclick=()=>{const ok=d=>v[0]+d<=.8&&v[0]+d>=-.2&&v[1]-d<=.6&&v[1]-d>=-.4&&v[2]+d<=.6&&v[2]+d>=-.6;let d=.2*dir;if(!ok(d)){dir=-dir;d=.2*dir}if(ok(d))to([v[0]+d,v[1]-d,v[2]+d].map(x=>Math.round(x*100)/100),1500)};dv();
+
+// データ
+const A={95:{y:1995.3,n:[131,277,382,492,410,520],a:[17.5,25,35,45,55,69],r:[57.3,39.7,39.5,29.9,31.9,25.8],b:[4.5,4.3,6.3,6.3,6.8,7.3],c:'var(--red)',t:'1995年'},16:{y:2016.2,n:[84,164,245,329,309,390,438],a:[17.5,25,35,45,55,65,76],r:[57.1,54.9,54.3,48,41.4,40.3,34.2],b:[6,4.9,9,12.5,9.1,12.8,8.7],c:'var(--blu)',t:'2016年'},26:{y:2026.1,n:[112,301,416,596,675,619,1058],a:[17.5,25,35,45,55,65,77],r:[73.2,62.5,57.9,62.2,53.8,50.6,43],b:[0,0,0,0,0,0,0],c:'var(--ink)',t:'2026年（郵送）'}};
+let dx=0,dy=0,s26=0,ds=()=>{};
+const val=(d,i)=>d.r[i]+d.b[i]*dy;
+const dat=fig('dat',w=>w<600?360:450,(s,w,H)=>{const l=50,b=H-36,Y=p=>b-(b-34)*p/90,Xa=a=>l+16+(w-l-40)*(a-15)/65,Xb=y=>l+16+(w-l-40)*(y-1924)/88;let h=[0,20,40,60,80].map(p=>`<path d="M${l} ${Y(p)}H${w}" stroke="var(--ink)" stroke-width="${p?.6:2.5}"/><text x="${l-6}" y="${Y(p)+5}" text-anchor="end">${p}％</text>`).join('');
+h+=`<g opacity="${1-dx}">${[20,40,60,80].map(a=>`<text x="${Xa(a)}" y="${H-12}" text-anchor="middle">${a}歳</text>`).join('')}</g><g opacity="${dx}">${[1930,1950,1970,1990,2010].map(a=>`<text x="${Xb(a)}" y="${H-12}" text-anchor="middle">${a}</text>`).join('')}</g>`;
+[95,16,...(s26?[26]:[])].forEach((k,j)=>{const d=A[k],q=d.a.map((a,i)=>[lerp(Xa(a),Xb(d.y-a),dx),val(d,i),d.n[i]]);h+=`<path d="${path(q.map(p=>[p[0],Y(p[1])]))}" fill="none" stroke="${d.c}" stroke-width="3.500" ${k==26?'stroke-dasharray="8 6"':''}/>`+q.map(([x,p,n])=>{const e=196*Math.sqrt(p/100*(1-p/100)/n);return `<path d="M${x} ${Y(p-e)}V${Y(p+e)}" stroke="${d.c}" stroke-width="2"/><circle cx="${x}" cy="${Y(p)}" r="6.500" fill="${d.c}"/>`}).join('')+`<text x="${l+8+j*(w<600?74:96)}" y="18" style="font-size:16px;font-weight:700;fill:${d.c}">${d.t}</text>`});s.innerHTML=h});
+const tab=()=>{const R=[[1,3,'20代→40代'],[2,4,'30代→50代'],[3,5,'40代→60代'],[4,6,'50代→70歳以上']];let y=dy>.5?1:0;const g=(d,i)=>d.r[i]+d.b[i]*y;
+$('tb').innerHTML=R.map(([i,j,t])=>{const p=g(A[95],i),q=g(A[16],j),e=196*Math.sqrt(p/100*(1-p/100)/A[95].n[i]+q/100*(1-q/100)/A[16].n[j]),d=q-p,f=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);return `<tr><td>${t}</td><td>${p.toFixed(1)}</td><td>${q.toFixed(1)}</td><td>${d-e>0?`<b>${f(d)}</b>`:f(d)}</td><td>${f(d-e)}〜${f(d+e)}</td></tr>`}).join('');
+$('tn').textContent=y?'「どちらも使う」を足すと、世代の中での増加はどの組でも大きくなる。太字は、区間が0を含まない組。':'太字は、区間が0を含まない組。20代と40代だった世代では増加が確かめられ、30代と50代では確かめられない。'};
+const pr=(id,k)=>[...$(id).querySelectorAll('[data-k]')].forEach((x,i)=>x.setAttribute('aria-pressed',i==k));
+let gx=0,gy=0;const mv=()=>{ds();const x0=dx,y0=dy;pr('xs',gx);pr('ys',gy);ds=tween(1300,u=>{dx=lerp(x0,gx,u);dy=lerp(y0,gy,u);dat()},tab)};
+$('xs').onclick=e=>{const x=e.target.closest('button');if(x){gx=+x.dataset.k;mv()}};
+$('ys').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id=='y26'){s26^=1;x.setAttribute('aria-pressed',!!s26);dat();return}gy=+x.dataset.k;mv()};
+pr('xs',0);pr('ys',0);tab();
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('cp').textContent='コピーしました'}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('cp').textContent='選択しました'}};
+}
+</script>
+</body>
+</html>

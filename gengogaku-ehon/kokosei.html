@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ゆれを数えて変化を読む</title>
+<meta name="description" content="高校生向けの変異理論の入門ページです。黒板にチョークで描いた見た目で、変項の範囲を決めて割合を出す練習、ニューヨークのデパート調査、4つの変化の型が動くシミュレーション、1995年と2016年の「来れますか」のデータを年齢と生まれ年で並べかえる図、練習問題と用語集があります。Variation theory for high school, chalkboard lesson, interactive.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c4a3a;--deep:#143a2d;--ink:#fff;--y:#ffe97a;--old:#ffb06a;--new:#8fd4ff;--pk:#ff9db8;--wood:#b9793f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.95 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Klee One","Hiragino Maru Gothic ProN","Yu Kyokasho",sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance;word-break:auto-phrase}h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);color:var(--y)}h3{font-size:21px}
+p{margin:.8em 0;max-width:42em}b{font-weight:900}.ib{display:inline-block}
+section,header,footer{padding:clamp(34px,5vw,66px) max(5vw,16px)}.in1{max-width:1120px;margin:auto}.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,52px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%}svg text{fill:#fff;font:700 15px "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+button{font:inherit;font-weight:700;line-height:1.4;min-height:48px;padding:7px 18px;border:2.5px solid #fff;border-radius:10px;background:none;color:#fff;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--y);border-color:var(--y);color:#143a2d}button:focus-visible{outline:4px solid var(--pk);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--y)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>#hs{height:clamp(230px,38vw,430px)}#hs .c{stroke-dasharray:1400;animation:dw 4s ease-in-out both}@keyframes dw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.led{height:26px;padding:0;background:var(--wood);border-bottom:8px solid #8a5526;position:relative}.led i{position:absolute;bottom:0;height:11px;border-radius:4px}</style>
+<header><div class="in1 two">
+<div><h1><span class="ib">ゆれを数えて</span><span class="ib">変化を読む</span></h1>
+<p>高校生のための変異理論</p>
+<p>「来られる」と「来れる」。「見ている」と「見てる」。言葉には、いつも<b>ゆれ</b>がある。1960年代、言語学者ウィリアム・ラボフは、このゆれを例外として捨てずに<b>数えた</b>。すると、ゆれには規則があり、そこから変化が読めることがわかった。</p></div>
+<svg id="hs" viewBox="0 0 560 400" role="img" aria-label="新しい言い方の割合が、ゆっくり、速く、またゆっくり増えるS字カーブ"><path d="M50 20V350H545" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path class="c" d="M60 338C220 335 235 300 300 190S390 45 540 38" fill="none" stroke="var(--new)" stroke-width="11" stroke-linecap="round"/><text x="62" y="42" style="font-size:20px">新しい言い方の割合</text><text x="540" y="384" text-anchor="end" style="font-size:20px">時間</text><text x="72" y="282" style="font-size:20px;fill:var(--y)">はじめは少数</text><text x="318" y="215" style="font-size:20px;fill:var(--y)">急に広がる</text><text x="548" y="112" text-anchor="end" style="font-size:20px;fill:var(--y)">100％までは遠い</text></svg>
+</div></header>
+<div class="led" aria-hidden="true"><i style="left:12%;width:70px;background:#fff"></i><i style="left:22%;width:54px;background:var(--new)"></i><i style="left:29%;width:48px;background:var(--old)"></i><i style="right:10%;width:110px;height:24px;background:#2b3a55;border-top:8px solid #e8e0cf"></i></div>
+
+<style>#toks{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){#toks{grid-template-columns:1fr}}
+#toks button{width:100%;text-align:left;font-weight:500;font-size:18px}#toks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#143a2d}#toks small{display:block;font-size:15px;font-weight:700}
+#toks .bad{border-color:var(--pk);border-style:dashed}
+.rate{font-family:"Klee One",sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.6;min-height:3.4em}</style>
+<section class="deep" id="s1"><div class="in1">
+<h2>1. まず、何を数えるかを決める</h2>
+<p>同じ意味で入れかえられる形の組を<b>変項</b>（variable）、一つひとつの形を<b>変異形</b>（variant）という。割合を出すには、「入れかえが起きうる場所」だけを集め、<b>新しい形も古い形も全部数える</b>。</p>
+<p>「〜できる」の意味で、ら抜きと「ら」入りのどちらも言える文を、すべて選んでみよう。</p>
+<ul id="toks"></ul>
+<div class="btns"><button class="main" id="chk">答え合わせ</button><button id="rst">やり直す</button></div>
+<p class="rate" id="rate" aria-live="polite"></p>
+</div></section>
+
+<style>.bars{display:grid;gap:14px}.bars div{display:grid;gap:4px;font-weight:700;line-height:1.4}.bars span{height:42px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden}.bars i{display:flex;align-items:center;justify-content:flex-end;height:100%;background:var(--new);color:#0e2b21;font-style:normal;font-weight:900;font-size:20px;padding-right:8px;border-radius:6px;min-width:3em}.go .bars i{animation:gr 1.3s ease-out}@keyframes gr{from{width:0}}</style>
+<section id="s2"><div class="in1 two">
+<div><h2>2. ゆれは、社会と結びついている</h2>
+<p>1962年、ラボフはニューヨークの3つのデパートで、店員に「婦人靴の売り場はどこですか」のように聞いて回った。答えは、かならず fourth floor（4階）になる。</p>
+<p>調べたのは r の音を発音するかどうか。当時のニューヨークでは、r を発音するほうが改まった感じの言い方だった。結果は、<b>高級な店の店員ほど r を発音した</b>。同じ町の同じ仕事でも、場面や立場で割合が変わる。</p>
+<p>一人の中でも割合は動く。聞き返されて、ていねいに言い直すと、r は増えた。</p></div>
+<div><h3>r を一度でも発音した店員の割合</h3><div class="bars" style="margin-top:14px"><div>高級店 Saks（68人）<span><i style="width:62%">62％</i></span></div><div>中級店 Macy’s（125人）<span><i style="width:51%">51％</i></span></div><div>安売り店 S. Klein（71人）<span><i style="width:20%">20％</i></span></div></div></div>
+</div></section>
+
+<style>.ch{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}@media(max-width:700px){.ch{grid-template-columns:minmax(0,1fr)}}.ch h3{font-size:18px}
+#t3{min-height:4.2em}.ctl{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}</style>
+<section class="deep" id="s3"><div class="in1">
+<h2>3. 時間がたつと、どう見えるか</h2>
+<p>変化の型は4つに分けられる。<b>個人が変わるか、社会全体が変わるか</b>の組み合わせだ。型を選んで時間を進め、左右のグラフを見くらべよう。黄色い丸は、0年に15歳だったアキさん。</p>
+<div class="btns" id="ty"></div><p id="t3" aria-live="polite"></p>
+<div class="ch"><div><h3>社会全体の割合</h3><svg id="c1" role="img" aria-label="時間とともに変わる社会全体の割合"></svg></div><div><h3>年齢別の割合（白い点線は0年）</h3><svg id="c2" role="img" aria-label="その年の年齢別の割合"></svg></div></div>
+<div class="ctl"><button class="main" id="play">再生</button><label for="yr"><b id="yl">0年</b><input type="range" id="yr" min="0" max="60" step="1" value="0"></label></div>
+<p>右のグラフを見ると、<b>「年齢による変化」と「世代変化」は、1回の調査では同じ右下がりに見える</b>。「安定」と「共同変化」も、同じ横ばいに見える。だから、時間をおいた2回目の調査が必要になる。</p>
+</div></section>
+
+<style>.dec{display:grid;gap:10px;margin:18px 0}.dec>div{display:flex;height:58px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.14)}.dec i{display:grid;place-content:center;text-align:center;font-style:normal;font-weight:900;color:#0e2b21;line-height:1.25;font-size:clamp(13px,1.7vw,17px)}</style>
+<section id="s4"><div class="in1">
+<h2>4. 本物のデータで確かめる</h2>
+<p>文化庁の調査で「来れますか」を使うと答えた人の割合。1995年と2016年の2回分がある。横軸を「年齢」から「生まれ年」に変えると、同じ世代どうしを縦に比べられる。</p>
+<div class="btns" id="ax"><button data-u="0">年齢でそろえる</button><button data-u="1">生まれ年でそろえる</button></div>
+<svg id="c4" role="img" aria-label="1995年と2016年の来れますかの割合"></svg>
+<p id="t4" aria-live="polite" style="min-height:6em"></p>
+<h3>40代の18.1ポイント増を分けてみる</h3>
+<p>1995年の40代は29.9％、2016年の40代は48.0％。増えた分は二つに分けられる。</p>
+<div class="dec"><div><i style="width:59.8%;background:#fff">1995年の40代<br>29.9％</i><i style="width:19.6%;background:var(--old)">入れかわり<br>+9.8</i><i style="width:16.6%;background:var(--new)">世代内<br>+8.3</i></div></div>
+<p><b>入れかわり</b>は、40代の顔ぶれが、割合の高い世代（1995年の20代、39.7％）に代わった分。<b>世代内</b>は、その同じ人たちが20年で39.7％から48.0％に増えた分。ら抜きでは、世代変化と共同変化の両方が起きている。</p>
+</div></section>
+
+<style>details{border:2.5px solid #fff;border-radius:12px;padding:12px 18px;margin:14px 0}summary{cursor:pointer;font-weight:700;min-height:32px}details p{margin:.6em 0}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:10px 22px;margin:14px 0}dt{font-weight:900;color:var(--y)}dd{margin:0}@media(max-width:620px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:12px}}
+footer{font-size:15px;line-height:1.85}footer li{margin:.4em 0}</style>
+<section class="deep"><div class="in1 two" style="align-items:start">
+<div><h2>練習問題</h2>
+<details><summary>問1　ある会話に「見れた（可能）」12回、「見られた（可能）」8回、「人に見られた（受け身）」5回があった。ら抜き率は？</summary><p>受け身は入れかえが起きない場所なので除く。12 ÷（12＋8）＝ <b>60％</b>。</p></details>
+<details><summary>問2　1回の調査で、若い人ほど新しい形が多かった。考えられる型を二つ挙げよう。</summary><p><b>世代変化</b>と<b>年齢による変化</b>。区別するには、20年後などにもう一度調べ、同じ世代の割合が保たれているか、前の年上の人の水準まで動いたかを見る。</p></details>
+<details><summary>問3　1995年の30代（382人）は39.5％、2016年の50代（309人）は41.4％。同じ世代の中で増えたと言える？</summary><p>差は1.9ポイント。この人数だと、差の95％の誤差の幅は約±7ポイントあるので、<b>増えたとは言い切れない</b>。</p></details></div>
+<div><h2>用語</h2><dl><dt>変項・変異形</dt><dd>同じ意味で入れかわる形の組と、その一つひとつ。</dd><dt>見かけの時間</dt><dd>1回の調査の年齢差を、時間の流れに読みかえる方法（apparent time）。</dd><dt>実時間</dt><dd>時間をおいて調査をくり返し、変化を直接見る方法（real time）。</dd><dt>age-grading</dt><dd>年齢による変化。個人は変わるが、社会は変わらない。</dd><dt>世代変化</dt><dd>個人は変わらず、新しい世代が社会を変える。</dd><dt>共同変化</dt><dd>みんなが一緒に変わる。</dd></dl></div>
+</div></section>
+<footer><div class="in1"><h2 style="font-size:22px">出典と注意</h2><ul>
+<li>デパート調査：Labov, William (1972) <i>Sociolinguistic Patterns</i>, University of Pennsylvania Press, Philadelphia, ch. 2。調査は1962年11月。</li>
+<li>4つの型：Labov, William (1994) <i>Principles of Linguistic Change, Volume 1: Internal Factors</i>, Blackwell, Oxford, p. 83。グラフの動きは説明用の模式図で、実測値ではない。</li>
+<li>「来れますか」：文化庁『国語に関する世論調査（平成7年4月調査）』の性・年齢別の表から年齢別に計算したものと、「平成27年度『国語に関する世論調査』の結果の概要」（2016年2〜3月）。「どちらも使う」は含めていない。調査は「どちらを使うか」を本人に聞いたもので、実際の会話を数えたものではない。</li>
+<li>生まれ年は、年齢層のまん中の年齢から計算したおよその値。1995年の点の右下（いちばん年上）は60歳以上をまとめたもの。</li></ul></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ねこ1ぴき。足もとの中心が (0,0)
+const cat=({v='w',old=0,big=0,rib=0,lab='',hat=''}={})=>`<g class="cat ${v} ${old?'old':''}"><ellipse cy="0" rx="34" ry="6" fill="#000" opacity=".18"/><g class="in">
+<path class="drk ${big?'tail':''}" d="M24-16C48-18 50-46 38-54" stroke-width="10"/>
+<path class="fur" d="M0-58C-20-58-29-32-29-15C-29-2-16 0 0 0S29-2 29-15C29-32 20-58 0-58Z"/><ellipse cy="-20" rx="17" ry="18" fill="#fff"/>
+<path class="fur" d="M-27-84L-29-113L-5-100ZM27-84L29-113L5-100Z"/><path fill="#ffb3c1" d="M-22-90L-24-105L-11-98ZM22-90L24-105L11-98Z"/>
+<ellipse class="fur" cy="-78" rx="32" ry="27"/><path class="drk" d="M0-103V-93M-9-101L-7-93M9-101L7-93" stroke-width="4"/>
+<ellipse cy="-68" rx="13" ry="9" fill="#fff"/><g class="${big?'eye':''}" fill="#16213a"><ellipse cx="-13" cy="-80" rx="4.5" ry="6"/><ellipse cx="13" cy="-80" rx="4.5" ry="6"/></g><circle cx="-11.500" cy="-82" r="1.600" fill="#fff"/><circle cx="14.500" cy="-82" r="1.600" fill="#fff"/>
+<path d="M-4-73H4L0-69Z" fill="#e5383b"/><path d="M-6-65Q-3-62 0-66Q3-62 6-65M-22-72L-38-75M-22-68L-38-66M22-72L38-75M22-68L38-66" fill="none" stroke="#16213a" stroke-width="2" stroke-linecap="round"/>
+${old?'<g fill="none" stroke="#16213a" stroke-width="3"><circle cx="-13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><circle cx="13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><path d="M-3-79H3"/></g>':''}${hat}
+${rib?'<path d="M0-50L-20-60V-40ZM0-50L20-60V-40Z" fill="#e5383b" stroke="#fff" stroke-width="2"/><circle cy="-50" r="5" fill="#e5383b" stroke="#fff" stroke-width="2"/>':''}
+${lab?`<text y="-13" style="font-size:19px;fill:#16213a">${lab}</text>`:''}</g></g>`;
+const at=(x,y,s,h,c='',o='')=>`<g class="${c}" ${o} style="transform:translate(${x}px,${y}px) scale(${s})">${h}</g>`;
+const bub=(x,y,t,v='n',o='')=>{const w=Math.max(50,[...t].length*15+8);return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on" ${o}><path d="M${-w}-70H${w}Q${w+16}-70 ${w+16}-54V-30Q${w+16}-14 ${w}-14H12L0 4L-10-14H${-w}Q${-w-16}-14 ${-w-16}-30V-54Q${-w-16}-70 ${-w}-70Z"/><text y="-32">${t}</text></g></g>`};
+const hop=g=>{if(calm||!g)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+const seen=(id,f,th=.4)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:th});o.observe($(id))};
+const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const tween=(ms,f,end)=>{if(calm){f(1);end&&end();return()=>{}}let r,s;const k=n=>{s??=n;const u=Math.min(1,(n-s)/ms);f(ease(u));if(u<1)r=requestAnimationFrame(k);else end&&end()};r=requestAnimationFrame(k);return()=>cancelAnimationFrame(r)};
+// 横幅に合わせて描く図
+const fig=(id,h,draw)=>{const s=$(id);const go=()=>{const w=s.clientWidth||600,H=typeof h=='function'?h(w):h;s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';draw(s,w,H)};new ResizeObserver(go).observe(s);return go};
+const TTS='speechSynthesis' in self;
+const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.15;const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>{if(!TTS)b.style.display='none';b.addEventListener('click',()=>{if(speechSynthesis.speaking)speechSynthesis.cancel();else say(b.dataset.say)})});
+const quiz=(id,Q,no)=>{$(id).innerHTML=Q.map(([q,a],i)=>`<div class="q"><p>${q}</p><div class="btns">${a.map((t,j)=>`<button id="q${i}${j}" data-q="${i}" data-a="${j}">${t}</button>`).join('')}</div><output id="o${i}"></output></div>`).join('');
+$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a==q[2];b.className=ok?'ok':'no';$('o'+b.dataset.q).textContent=ok?q[3]:no;if(ok)hop(b)})};
+// 1 数える
+const S=[['明日の会、来れる？','来',1,1,'可能・ら抜き'],['先生が教室に来られました。','',0,0,'尊敬なので入れかわらない'],['ここから海が見られるよ。','',1,0,'可能・「ら」入り'],['犬に靴下を食べられた。','',0,0,'受け身なので入れかわらない'],['もう食べれないよ。','',1,1,'可能・ら抜き'],['この漢字、もう書けるよ。','',0,0,'「書く」には、ら抜きのゆれがない'],['もう一人で起きられるよ。','',1,0,'可能・「ら」入り'],['やっと答えが決めれた。','',1,1,'可能・ら抜き']];
+let done=0;const sel=S.map(()=>0);
+const tk=()=>{$('toks').innerHTML=S.map((s,i)=>`<li><button id="k${i}" data-i="${i}" aria-pressed="${!!sel[i]}" class="${done&&sel[i]!=s[2]?'bad':''}">${s[0]}${done?`<small>${s[2]?'数える':'数えない'}：${s[4]}</small>`:''}</button></li>`).join('');
+$('rate').innerHTML=done?`${sel.every((x,i)=>x==S[i][2])?'全問正解。':'点線の文を見直そう。'}<br>ら抜き 3 ÷（ら抜き 3 ＋「ら」入り 2）＝ 60％`:''};
+$('toks').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;sel[b.dataset.i]^=1;tk();$('k'+b.dataset.i).focus()};
+$('chk').onclick=()=>{done=1;tk()};$('rst').onclick=()=>{done=0;sel.fill(0);tk()};tk();
+seen('s2',()=>$('s2').classList.add('go'),.3);
+
+// 3 型
+const L=x=>1/(1+Math.exp(-x)),TY=[['安定',()=>.4,'個人は変わらない。社会も変わらない。'],['年齢による変化（age-grading）',a=>L((42-a)/13),'個人は変わる。社会は変わらない。アキさんは、年をとるにつれて曲線の上を下りていく。曲線そのものは動かない。'],['世代変化',(a,t)=>L((t-a)/14+.6),'個人は変わらない。社会は変わる。アキさんの高さは、ずっと同じ。下の世代ほど高い割合で育つので、曲線全体が上がる。'],['共同変化',(a,t)=>L((t-30)/8),'個人も社会も変わる。どの年齢の人も一緒に上がるので、いつ調べても年齢差は見えない。']];
+let ty=2,yr=0,stop=()=>{};
+const avg=t=>{let s=0;for(let a=15;a<=80;a+=5)s+=TY[ty][1](a,t);return s/14};
+const ax=(w,H,l,b,xs)=>[0,50,100].map(p=>{const y=b-(b-14)*p/100;return `<path d="M${l} ${y}H${w}" stroke="#fff" stroke-width="${p?1:3}" ${p?'stroke-dasharray="3 6"':''}/><text x="${l-6}" y="${y+5}" text-anchor="end">${p}％</text>`}).join('')+xs.map(([x,t,k])=>`<text x="${x}" y="${H-10}" text-anchor="${k||'middle'}">${t}</text>`).join('');
+const cv=(f,n=40)=>Array.from({length:n+1},(_,i)=>f(i/n)).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const d1=fig('c1',270,(s,w,H)=>{const l=50,b=H-34,X=t=>l+(w-l-12)*t/60,Y=p=>b-(b-14)*p;s.innerHTML=ax(w,H,l,b,[[X(0),'0年','start'],[X(30),'30年'],[X(60),'60年','end']])+`<path d="${cv(u=>[X(u*yr),Y(avg(u*yr))])}" fill="none" stroke="var(--new)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(yr)}" cy="${Y(avg(yr))}" r="9" fill="var(--new)" stroke="#143a2d" stroke-width="3"/>`});
+const d2=fig('c2',270,(s,w,H)=>{const l=50,b=H-34,X=a=>l+(w-l-14)*(a-15)/65,Y=p=>b-(b-14)*p,f=TY[ty][1],a=15+yr;s.innerHTML=ax(w,H,l,b,[[X(15),'15歳','start'],[X(45),'45歳'],[X(80),'80歳','end']])+`<path d="${cv(u=>[X(15+65*u),Y(f(15+65*u,0))])}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/><path d="${cv(u=>[X(15+65*u),Y(f(15+65*u,yr))])}" fill="none" stroke="var(--new)" stroke-width="7" stroke-linecap="round"/>${`<path d="${cv(u=>[X(15+yr*u),Y(f(15+yr*u,yr*u))])}" fill="none" stroke="var(--y)" stroke-width="3"/>`}<circle cx="${X(a)}" cy="${Y(f(a,yr))}" r="12" fill="var(--y)" stroke="#143a2d" stroke-width="3"/><text x="${X(a)}" y="${Y(f(a,yr))-20}" text-anchor="middle" style="fill:var(--y);font-weight:900;font-size:16px">${a.toFixed(0)}歳</text>`});
+const d3=()=>{$('yl').textContent=yr.toFixed(0)+'年';$('yr').value=yr;d1();d2()};
+const pl=()=>{stop();stop=tween(5200,u=>{yr=60*u;d3()})};
+$('ty').innerHTML=TY.map((t,i)=>`<button id="ty${i}" data-i="${i}">${t[0]}</button>`).join('');
+const pick=(i,p)=>{ty=i;[...$('ty').children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));$('t3').textContent=TY[i][2];yr=0;d3();if(p)pl()};
+$('ty').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,1)};$('play').onclick=pl;$('yr').oninput=e=>{stop();yr=+e.target.value;d3()};pick(2);seen('c2',pl,.6);
+
+// 4 データ
+const P=[[1995.3,[17.5,25,35,45,55,69],[57.3,39.7,39.5,29.9,31.9,25.8],'var(--old)','1995年'],[2016.2,[17.5,25,35,45,55,65,76],[57.1,54.9,54.3,48,41.4,40.3,34.2],'var(--new)','2016年']];
+let u4=0,st4=()=>{};
+const TT=['<b>年齢でそろえた図。</b>どちらの年も若い人ほど高く、16〜19歳以外は2016年の線が上にある。社会全体で「来れますか」が増えたことがわかる（33.8％→44.1％）。','<b>生まれ年でそろえた図。</b>縦に並んだ2点は、同じ世代の1995年と2016年。世代変化だけなら2本の線は重なるはずだが、1970年ごろと1950年ごろに生まれた人では、2016年の点が8〜10ポイント上にある。そして線そのものは右上がり。世代の差も、世代の中での増加も、両方ある。'];
+const d4=fig('c4',w=>w<560?340:420,(s,w,H)=>{const l=50,b=H-36,Y=p=>b-(b-20)*p/70,Xa=a=>l+20+(w-l-50)*(a-15)/65,Xb=y=>l+20+(w-l-50)*(y-1924)/78;let h=[0,20,40,60].map(p=>`<path d="M${l} ${Y(p)}H${w}" stroke="#fff" stroke-width="${p?1:3}" ${p?'stroke-dasharray="3 6"':''}/><text x="${l-6}" y="${Y(p)+5}" text-anchor="end">${p}％</text>`).join('');
+h+=`<g opacity="${1-u4}">${[20,40,60,80].map(a=>`<text x="${Xa(a)}" y="${H-10}" text-anchor="middle">${a}歳</text>`).join('')}</g><g opacity="${u4}">${(w<560?[1930,1960,1990]:[1930,1950,1970,1990]).map(a=>`<text x="${Xb(a)}" y="${H-10}" text-anchor="middle">${a}年生</text>`).join('')}</g>`;
+P.forEach(([y,A,D,c,n])=>{const q=A.map((a,i)=>[lerp(Xa(a),Xb(y-a),u4),Y(D[i])]);h+=`<path d="M${q.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`+q.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${c}" stroke="#1c4a3a" stroke-width="3"/>`+(w>620?`<text x="${p[0]}" y="${p[1]+(n=='1995年'?27:-15)}" text-anchor="middle" style="fill:${c}">${D[i].toFixed(1)}</text>`:'')).join('')});
+h+=`<text x="${w-6}" y="24" text-anchor="end" style="font-size:18px;font-weight:900"><tspan fill="var(--old)">1995年</tspan>　<tspan fill="var(--new)">2016年</tspan></text>`;s.innerHTML=h});
+const mode=(k,an=1)=>{[...$('ax').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));$('t4').innerHTML=TT[k];st4();const a=u4;if(!an){u4=k;d4();return}st4=tween(1500,u=>{u4=lerp(a,k,u);d4()})};
+$('ax').onclick=e=>{const b=e.target.closest('button');if(b)mode(+b.dataset.u)};mode(0,0);seen('c4',()=>setTimeout(()=>{if(!u4)mode(1)},2600),.7);
+}
+</script>
+</body>
+</html>

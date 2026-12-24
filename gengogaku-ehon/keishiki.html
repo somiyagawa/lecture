@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ほんとう？ うそ？</title>
+<meta name="description" content="形式意味論を幼稚園児と小学生に説明する動く絵本です。絵を見て本当かうそか決める、「くろい ねこ」は二つの輪の重なり、「ぜんぶ」「いる」「1ぴきも いない」の調べ方、意味の計算機とクイズがあります。Formal Semantics for kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141a2e);--ink:light-dark(#16213a,#ffffff);--st:light-dark(#d2efd0,#1d4f24);--st2:light-dark(#dbe0ff,#2a3273);--gd:light-dark(#93c98f,#12321a);--pn:light-dark(#ffffff,#141a2e);--sun:#ffd43b;--red:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans Coptic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}
+p{margin:.7em 0}b{font-weight:900}
+svg{display:block;width:100%}svg text{font:900 28px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans Coptic",sans-serif;fill:var(--ink);text-anchor:middle}
+button{font:inherit;font-weight:900;min-height:56px;padding:6px 22px;border:0;border-radius:28px;background:var(--sun);color:#16213a;box-shadow:0 5px 0 #c99a00;cursor:pointer;line-height:1.35}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 5px 0 var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 10px}
+.say{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);font-size:17px;min-height:46px;padding:4px 18px;margin-top:8px}
+.say:active{box-shadow:inset 0 0 0 3px var(--ink)}
+.hero{background:var(--st);text-align:center;padding-top:clamp(26px,4vw,48px);overflow:hidden}
+.hero p{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:.4em 16px 0}.hero h1{margin:0 16px}
+.hero svg{height:clamp(300px,52vh,520px)}
+.sc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+.st{background:var(--st);display:flex;flex-direction:column;justify-content:center;padding:12px;overflow:hidden}.st svg{overflow:visible}
+.sc:nth-of-type(even) .st{background:var(--st2)}
+.tx{padding:clamp(26px,4vw,56px) max(4vw,18px);align-self:center;max-width:620px}
+@media(max-width:820px){.sc{grid-template-columns:minmax(0,1fr)}.tx{padding-block:24px 40px;max-width:none}}
+.quiz{padding:clamp(32px,5vw,64px) max(5vw,16px);max-width:900px;margin:auto}
+.quiz h2{text-align:center}.q{margin:26px 0}.q>p{font-weight:900;font-size:22px;margin:0 0 10px}
+.q .btns{margin:0}.q .ok{background:#2467b3;color:#fff;box-shadow:0 5px 0 #0f3d73}.q .no{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);text-decoration:line-through}
+.q output{display:block;min-height:1.9em;font-weight:700}
+.ad{background:light-dark(#16213a,#070d1c);color:#fff;font-size:16px;line-height:1.8;word-break:normal;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.ad>*{max-width:1000px;margin-inline:auto}.ad h2{font-size:26px;margin-bottom:12px}.ad h3{font-size:19px;margin:28px auto 6px}
+.ad dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 24px;margin-block:14px}.ad dt{font-weight:900;color:var(--sun)}.ad dd{margin:0}
+.ad ul{padding-left:1.2em}.ad li{margin:.4em 0}
+@media(max-width:620px){.ad dl{grid-template-columns:1fr;gap:2px}.ad dd{margin-bottom:14px}}
+
+svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.n{--f:#f5822a;--d:#b8540b}.m{--f:#2f86de;--d:#15559c}.w{--f:#fff;--d:#b9a58f}.k{--f:#3b4263;--d:#1d2238}
+.fur{fill:var(--f);transition:fill .7s}.drk{stroke:var(--d);transition:stroke .7s;fill:none;stroke-linecap:round}
+.mv{transition:transform 1.2s cubic-bezier(.5,.05,.3,1),opacity .8s}
+.hop{animation:hop .55s ease-out}
+@keyframes hop{40%{transform:translateY(-22px)}70%{transform:translateY(0)}85%{transform:translateY(-6px)}}
+.tail{transform-origin:24px -16px;animation:wag 1.6s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bub path{fill:#fff;stroke:var(--f);stroke-width:6}.bub text{fill:#16213a}
+.pop{transform-box:fill-box;transform-origin:50% 100%}.pop.on{animation:pop .4s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="hero"><h1>ほんとう？ うそ？</h1><p>「けいしき いみろん」の おはなし</p>
+<svg id="hero" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ほんとう？ うそ？の表紙の絵"></svg></header>
+<section class="sc" id="k1"><div class="st"><svg id="vk1" viewBox="0 0 600 450" role="img" aria-label="えを みて きめよう"></svg></div>
+<div class="tx"><h2>えを みて きめよう</h2>
+<p>「<b>シロは はこの なかに いる</b>」。ほんとう？ うそ？</p>
+<div class="btns"><button id="k1b0">え その1</button><button id="k1b1">え その2</button><button id="k1b2">え その3</button></div>
+<p id="k1t" aria-live="polite" style="min-height:1.9em"></p><p>ぶんの いみが わかる、というのは、<b>どんな ときに「ほんとう」に なるか</b>が わかる ことなんだ。</p>
+<button class="say" data-say="絵を見て決めよう。シロは箱の中にいる。本当、うそ。文の意味が分かる、というのは、どんなときに本当になるかが分かることなんだ。">こえで きく</button></div></section>
+<section class="sc" id="k2"><div class="st"><svg id="vk2" viewBox="0 0 600 470" role="img" aria-label="なかまの わ"></svg></div>
+<div class="tx"><h2>なかまの わ</h2>
+<p>「くろい ねこ」の いみを、<b>わ</b>で かんがえよう。</p>
+<div class="btns"><button id="k2b0">わを かく</button></div>
+<p id="k2t" aria-live="polite" style="min-height:3.8em"></p>
+<button class="say" data-say="仲間の輪。猫の輪。黒いものの輪。二つの輪が重なったところが、黒い猫。">こえで きく</button></div></section>
+<section class="sc" id="k3"><div class="st"><svg id="vk3" viewBox="0 0 600 450" role="img" aria-label="「ぜんぶ」「いる」「1ぴきも いない」"></svg></div>
+<div class="tx"><h2>「ぜんぶ」「いる」「1ぴきも いない」</h2>
+<p>ぼうしを かぶっているのは だれかな？</p>
+<div class="btns"><button id="k3b0">ぜんぶ</button><button id="k3b1">いる</button><button id="k3b2">1ぴきも いない</button></div>
+<p id="k3t" aria-live="polite" style="min-height:5.7em"></p>
+<button class="say" data-say="全部、いる、一匹もいない。全部の猫が帽子をかぶっている。うそ。一匹、かぶっていない。帽子をかぶっている猫がいる。本当。帽子をかぶっている猫は一匹もいない。うそ。">こえで きく</button></div></section>
+<section class="sc" id="k4"><div class="st"><svg id="vk4" viewBox="0 0 600 450" role="img" aria-label="いみの けいさんき"></svg></div>
+<div class="tx"><h2>いみの けいさんき</h2>
+<p>「<b>ねている</b>」は きかい。だれかを いれると、「ほんとう」か「うそ」が でてくる。</p>
+<div class="btns"><button id="k4b0">シロを いれる</button><button id="k4b1">クロを いれる</button></div>
+<p id="k4t" aria-live="polite" style="min-height:3.8em"></p>
+<button class="say" data-say="意味の計算機。寝ている、は機械。誰かを入れると、本当か、うそが出てくる。シロを入れると、本当。クロを入れると、うそ。小さい意味をくっつけて、大きい意味を計算するんだ。">こえで きく</button></div></section>
+
+<section class="quiz"><h2>クイズ</h2><div id="quiz"></div></section>
+<footer class="ad"><h2>おとなの かたへ</h2>
+<p>形式意味論（formal semantics）は、自然言語の意味を、論理学と数学の道具で厳密に計算します。</p>
+<dl><dt>えを みて きめよう</dt><dd>真理条件的意味論。文の意味を知ることは、それが真になる条件を知ることだと考えます。</dd>
+<dt>なかまの わ</dt><dd>述語の意味を個体の集合とみて、修飾を集合の共通部分で表します。「にせの」「大きい」のように、単純な共通部分では扱えない形容詞もあります。</dd>
+<dt>「ぜんぶ」「いる」「いない」</dt><dd>一般化量化子（Barwise and Cooper 1981）。集合 A と B の関係として、全部は A ⊆ B、いるは A ∩ B ≠ ∅、いないは A ∩ B = ∅。</dd>
+<dt>いみの けいさんき</dt><dd>関数適用と構成性の原理。述語 ⟦ねている⟧ は、個体を受けとって真理値を返す関数です（Heim and Kratzer 1998）。</dd></dl>
+<h3>文献</h3><ul><li>Barwise, Jon and Robin Cooper (1981) “Generalized Quantifiers and Natural Language,” Linguistics and Philosophy 4, 159–219.</li><li>Heim, Irene and Angelika Kratzer (1998) Semantics in Generative Grammar, Blackwell, Malden, MA.</li><li>Montague, Richard (1973) “The Proper Treatment of Quantification in Ordinary English,” Approaches to Natural Language, ed. by Jaakko Hintikka, Julius Moravcsik and Patrick Suppes, 221–242, Reidel, Dordrecht.</li></ul></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ねこ1ぴき。足もとの中心が (0,0)
+const cat=({v='w',old=0,big=0,rib=0,lab='',hat=''}={})=>`<g class="cat ${v} ${old?'old':''}"><ellipse cy="0" rx="34" ry="6" fill="#000" opacity=".18"/><g class="in">
+<path class="drk ${big?'tail':''}" d="M24-16C48-18 50-46 38-54" stroke-width="10"/>
+<path class="fur" d="M0-58C-20-58-29-32-29-15C-29-2-16 0 0 0S29-2 29-15C29-32 20-58 0-58Z"/><ellipse cy="-20" rx="17" ry="18" fill="#fff"/>
+<path class="fur" d="M-27-84L-29-113L-5-100ZM27-84L29-113L5-100Z"/><path fill="#ffb3c1" d="M-22-90L-24-105L-11-98ZM22-90L24-105L11-98Z"/>
+<ellipse class="fur" cy="-78" rx="32" ry="27"/><path class="drk" d="M0-103V-93M-9-101L-7-93M9-101L7-93" stroke-width="4"/>
+<ellipse cy="-68" rx="13" ry="9" fill="#fff"/><g class="${big?'eye':''}" fill="#16213a"><ellipse cx="-13" cy="-80" rx="4.5" ry="6"/><ellipse cx="13" cy="-80" rx="4.5" ry="6"/></g><circle cx="-11.500" cy="-82" r="1.600" fill="#fff"/><circle cx="14.500" cy="-82" r="1.600" fill="#fff"/>
+<path d="M-4-73H4L0-69Z" fill="#e5383b"/><path d="M-6-65Q-3-62 0-66Q3-62 6-65M-22-72L-38-75M-22-68L-38-66M22-72L38-75M22-68L38-66" fill="none" stroke="#16213a" stroke-width="2" stroke-linecap="round"/>
+${old?'<g fill="none" stroke="#16213a" stroke-width="3"><circle cx="-13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><circle cx="13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><path d="M-3-79H3"/></g>':''}${hat}
+${rib?'<path d="M0-50L-20-60V-40ZM0-50L20-60V-40Z" fill="#e5383b" stroke="#fff" stroke-width="2"/><circle cy="-50" r="5" fill="#e5383b" stroke="#fff" stroke-width="2"/>':''}
+${lab?`<text y="-13" style="font-size:19px;fill:#16213a">${lab}</text>`:''}</g></g>`;
+const at=(x,y,s,h,c='',o='')=>`<g class="${c}" ${o} style="transform:translate(${x}px,${y}px) scale(${s})">${h}</g>`;
+const bub=(x,y,t,v='n',o='')=>{const w=Math.max(50,[...t].length*15+8);return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on" ${o}><path d="M${-w}-70H${w}Q${w+16}-70 ${w+16}-54V-30Q${w+16}-14 ${w}-14H12L0 4L-10-14H${-w}Q${-w-16}-14 ${-w-16}-30V-54Q${-w-16}-70 ${-w}-70Z"/><text y="-32">${t}</text></g></g>`};
+const hop=g=>{if(calm||!g)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+const seen=(id,f,th=.4)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:th});o.observe($(id))};
+const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const tween=(ms,f,end)=>{if(calm){f(1);end&&end();return()=>{}}let r,s;const k=n=>{s??=n;const u=Math.min(1,(n-s)/ms);f(ease(u));if(u<1)r=requestAnimationFrame(k);else end&&end()};r=requestAnimationFrame(k);return()=>cancelAnimationFrame(r)};
+// 横幅に合わせて描く図
+const fig=(id,h,draw)=>{const s=$(id);const go=()=>{const w=s.clientWidth||600,H=typeof h=='function'?h(w):h;s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';draw(s,w,H)};new ResizeObserver(go).observe(s);return go};
+const TTS='speechSynthesis' in self;
+const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.15;const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>{if(!TTS)b.style.display='none';b.addEventListener('click',()=>{if(speechSynthesis.speaking)speechSynthesis.cancel();else say(b.dataset.say)})});
+const quiz=(id,Q,no)=>{$(id).innerHTML=Q.map(([q,a],i)=>`<div class="q"><p>${q}</p><div class="btns">${a.map((t,j)=>`<button id="qz${i}_${j}" data-q="${i}" data-a="${j}">${t}</button>`).join('')}</div><output id="qo${i}"></output></div>`).join('');
+$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a==q[2];b.className=ok?'ok':'no';$('qo'+b.dataset.q).textContent=ok?q[3]:no;if(ok)hop(b)})};
+const RD='#c92a2d',BL='#2467b3',YE='#ffd43b',GR='#2f7d3f',PU='#7a3fb8',OR='#c9570a',INK='#16213a';
+const blk=(t,c,w=0,s=32)=>{w=w||[...t].length*(s+2)+34;const H=Math.max(70,s*1.42);return `<g><rect x="${-w/2}" y="${-H}" width="${w}" height="${H}" rx="12" fill="${c}"/><path d="M${-w/2} -14H${w/2}V-12Q${w/2} 0 ${w/2-12} 0H${12-w/2}Q${-w/2} 0 ${-w/2} -12Z" fill="#000" opacity=".18"/><text y="${-H/2+s*.36}" ${/[Ⲁ-⳿Ϣ-ϯ]/.test(t)?'class="cp"':''} style="font-size:${s}px;fill:${c==YE||c=='#fff'?INK:'#fff'}">${t}</text></g>`};
+const tok=(id,h)=>`<g id="${id}" class="mv">${h}</g>`;
+const put=(id,x,y,s=1,o=1)=>{const e=$(id);e.style.transform=`translate(${x}px,${y}px) scale(${s})`;e.style.opacity=o};
+const tx=(x,y,t,s=28,o='')=>`<text ${/[Ⲁ-⳿Ϣ-ϯ]/.test(t)?'class="cp"':''} x="${x}" y="${y}" style="font-size:${s}px;${o}">${t}</text>`;
+const pop=h=>`<g class="pop on">${h}</g>`;
+const ring=(x,y,r,c,t,s=34)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}"/><circle cx="${-r*.32}" cy="${-r*.36}" r="${r*.18}" fill="#fff" opacity=".55"/><text y="${s*.36}" style="font-size:${s}px;fill:${c==YE||c=='#fff'?INK:'#fff'}">${t}</text></g>`;
+const fish=(c='#2f86de')=>`<path d="M-52-46Q0-96 56-46L88-76V-16L56-46Q0 4-52-46Z" fill="${c}"/><circle cx="-24" cy="-54" r="6" fill="#16213a"/><path d="M-46-40Q-36-32-26-36" stroke="#16213a" stroke-width="4" fill="none"/>`;
+const gnd=y=>`<path d="M-600 ${y}H1200V1100H-600Z" fill="var(--gd)"/>`;
+const chair=`<path d="M72-150V0" stroke="#a8693a" stroke-width="16" stroke-linecap="round"/><path d="M-72-150H80V-128H-72Z" fill="#c47f45"/><path d="M-60-128V-4M68-128V-4" stroke="#a8693a" stroke-width="16" stroke-linecap="round"/>`;
+let TM=[];const later=(f,ms)=>TM.push(setTimeout(f,calm?0:ms)),clr=()=>{TM.forEach(clearTimeout);TM=[]};
+const pick=(sid,f,auto=1,wait=3200)=>{const bs=[...document.querySelectorAll(`#${sid} .btns button`)];let used=0;const g=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k==i));f(i)};bs.forEach((b,i)=>b.addEventListener('click',()=>{used=1;g(i)}));g(0);if(auto!=null)seen(sid,()=>setTimeout(()=>used||g(auto),wait),.3);return g};
+const step=(sid,f,n,labs,auto=2,wait=1800)=>{const b=document.querySelector(`#${sid} .btns button`);let i=0,used=0;const nx=()=>{i=i>=n?0:i+1;f(i);b.textContent=i>=n?labs[1]:labs[0]};b.addEventListener('click',()=>{used=1;nx()});f(0);b.textContent=labs[0];seen(sid,()=>{if(calm)return;let k=0;const T=setInterval(()=>{if(used||k++>=auto){clearInterval(T);return}nx()},wait)},.3)};
+const JA=/[ぁ-んァ-ヶ一-龠ー〜＿]/;
+const bw=(t,s=32)=>[...t].reduce((p,c)=>p+(JA.test(c)||c=='、'||c=='？'||c=='！'?s+2:s*.64),0)+34;
+const rw=(a,y,o={})=>{const s=o.s||32,g=o.g??8,ws=a.map(b=>b[3]||bw(b[0],s)),W=ws.reduce((p,c)=>p+c+g,-g),z=Math.min(o.z||1,(o.max||590)/W);let x=-W/2;return `<g transform="translate(${o.x??300} ${y}) scale(${z})">`+a.map((b,i)=>{const c=x+ws[i]/2;x+=ws[i]+g;return `<g class="${o.d!=null?'pop on':''}" style="animation-delay:${(o.d||0)*i}s;animation-fill-mode:both"><g transform="translate(${c} 0)">${blk(b[0],b[1],ws[i],s)}${b[2]?tx(0,30,b[2],23):''}</g></g>`}).join('')+'</g>'};
+const V=(id,h)=>$('v'+id).innerHTML=h,D=(id,h)=>$(id+'t').innerHTML=h;
+const crd=(x,y,w,h,t='',f='var(--pn)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${f}" stroke="var(--ink)" stroke-width="4"/>${t?tx(x+w/2,y+34,t,24):''}`;
+const dn=(x,y,l=50)=>`<path d="M${x} ${y}V${y+l}M${x-18} ${y+l-18}L${x} ${y+l}L${x+18} ${y+l-18}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rt=(x,y,l=60)=>`<path d="M${x} ${y}H${x+l}M${x+l-16} ${y-16}L${x+l} ${y}L${x+l-16} ${y+16}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const okx=(x,y,o,r=30)=>pop(`<g transform="translate(${x} ${y})">${o?`<circle r="${r}" fill="#fff" stroke="#2f7d3f" stroke-width="${r*.36}"/>`:`<circle r="${r*1.15}" fill="#fff"/><path d="M${-r*.6} ${-r*.6}L${r*.6} ${r*.6}M${r*.6} ${-r*.6}L${-r*.6} ${r*.6}" stroke="#e5383b" stroke-width="${r*.4}" stroke-linecap="round"/>`}</g>`);
+const hro=(c,b,e='')=>gnd(420)+e+b.map(([x,y,t,c,r=0,w=0,s=32])=>`<g transform="translate(${x} ${y}) rotate(${r})">${blk(t,c,w||bw(t,s),s)}</g>`).join('')+c.map(([x,s,v])=>at(x,440,s,cat({v,big:s>1.5?1:0}))).join('');
+const bbl=(x,y,t,v,s=26)=>{const w=t.split('|').reduce((m,l)=>Math.max(m,bw(l,s)/2),30),n=t.split('|').length,h=n*(s+8)+20;return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on"><path d="M${-w}${-h-16}H${w}Q${w+14} ${-h-16} ${w+14} ${-h-2}V-30Q${w+14}-16 ${w}-16H12L0 2L-10-16H${-w}Q${-w-14}-16 ${-w-14}-30V${-h-2}Q${-w-14} ${-h-16} ${-w} ${-h-16}Z"/>${t.split('|').map((l,i)=>`<text y="${-h+12+i*(s+8)+s*.35}" style="font-size:${s}px">${l}</text>`).join('')}</g></g>`};
+
+const sayE=(t,l='en-GB')=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const mark=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff3b0" opacity=".85"/>`;
+const dep=(a,arcs,y,o={})=>{const s=o.s||34,g=16,ws=a.map(b=>Math.max(bw(b[0],s),b[2]?bw(b[2],20)-14:0)),W=ws.reduce((p,c)=>p+c+g,-g),z=Math.min(1,580/W);let x=300-W*z/2;const cx=ws.map(w=>{const c=x+w*z/2;x+=(w+g)*z;return c}),yt=y-78*z;return `<g>${a.map((b,i)=>`<g transform="translate(${cx[i]} ${y}) scale(${z})">${blk(b[0],b[1],ws[i],s)}${b[2]?tx(0,28,b[2],20):''}</g>`).join('')}</g>`+arcs.map(([h,d,l,c='#e5383b'],i)=>{const k=Math.abs(h-d),H=40+k*44,x1=cx[h]+(d>h?12:-12),x2=cx[d];return `<g class="${o.an!=null&&i<o.an?'':'pop on'}" style="animation-delay:${o.an!=null?0:.3+i*.35}s;animation-fill-mode:both;transform-origin:50% 100%"><path d="M${x1} ${yt}C${x1} ${yt-H} ${x2} ${yt-H} ${x2} ${yt-6}M${x2-11} ${yt-20}L${x2} ${yt-3}L${x2+11} ${yt-20}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${l?`<rect x="${(x1+x2)/2-bw(l,21)/2+8}" y="${yt-H*.75-17}" width="${bw(l,21)-16}" height="32" rx="10" fill="var(--pn)"/>`+tx((x1+x2)/2,yt-H*.75+7,l,21):''}</g>`}).join('')};
+
+V('k1',gnd(410)+`<path d="M200 270H400V410H200Z" fill="#b9742f"/>`+tok('kw',cat({v:'w',big:1}))+`<path id="kf" d="M200 320H400V410H200Z" fill="#d99a4e" stroke="#8a5426" stroke-width="5"/><g id="k1g"></g>`);
+pick('k1',k=>{put('kw',[300,300,500][k],[392,268,410][k],1.35);$('kf').setAttribute('d',k==1?'M200 268H400V410H200Z':'M200 320H400V410H200Z');$('k1g').innerHTML=rw([['シロは',BL],['はこの なかに',RD],['いる',YE]],92)+okx(90,250,!k,48);D('k1',k?(k==1?'はこの <b>うえ</b>だから、うそ。':'はこの <b>そと</b>だから、うそ。'):'なかに いるから、<b>ほんとう</b>！')},1,3000);
+const AN=[[260,238,cat({v:'k'}),1,1],[110,200,cat({v:'n'}),1,0],[120,360,cat({v:'w'}),1,0],[470,190,`<g transform="scale(.8)">${fish('#3b4263')}</g>`,0,1],[470,350,'<ellipse cy="-34" rx="50" ry="33" fill="#1d2238"/><path d="M-20-62Q0-92 20-62" fill="none" stroke="#1d2238" stroke-width="10"/><circle cx="-56" cy="-48" r="10" fill="#1d2238"/>',0,1],[300,14,`<g transform="scale(.6)">${fish()}</g>`,0,0]];
+V('k2','<g id="k2g"></g>'+AN.map(([x,y,h,a,b])=>`<g transform="translate(${x} ${y+30}) scale(.95)">${h}</g>`).join('')+'<g id="k2h"></g>');
+const K2=['いろんな ものが いるね。','「<b>ねこ</b>」の わ。','「<b>くろい もの</b>」の わ。','かさなった ところが「<b>くろい ねこ</b>」！'];
+step('k2',i=>{$('k2g').innerHTML=(i>0?`<ellipse cx="190" cy="250" rx="182" ry="196" fill="${BL}" opacity=".42" stroke="${BL}" stroke-width="8"/>`:'')+(i>1?`<ellipse cx="404" cy="250" rx="192" ry="180" fill="${RD}" opacity=".36" stroke="${RD}" stroke-width="8"/>`:'')+(i>2?pop(`<path d="M300 92Q216 160 214 250Q216 344 300 412Q372 340 372 250Q372 160 300 92Z" fill="${YE}"/>`):'');$('k2h').innerHTML=(i>0?tx(80,60,'ねこ',30):'')+(i>1?tx(440,50,'くろい もの',28):'')+(i>2?tx(292,330,'くろい ねこ',25,'fill:'+INK):'');D('k2',K2[i])},3,['わを かく','はじめから'],3,2000);
+const HT='<path d="M-24-100Q-24-134 0-134T24-100Z" fill="#e5383b"/><path d="M-36-98Q0-112 36-98Q0-88-36-98Z" fill="#a31a1d"/><circle cy="-136" r="6" fill="#ffd43b"/>';
+V('k3',gnd(400)+[['w',1],['n',1],['m',0],['k',1]].map(([v,h],i)=>at(85+i*143,398,1.25,cat({v,hat:h?HT:''}))).join('')+'<g id="k3g"></g>');
+pick('k3',k=>{$('k3g').innerHTML=rw([[['ぜんぶの ねこが','ねこが','ねこは'][k],YE],['ぼうしを かぶっている',BL]].concat(k?[[['','（いる）','1ぴきも いない'][k],RD]]:[]).filter(b=>b[0]!='（いる）'),92,{s:28})+(k==1?'':'')+okx(300,170,k==1,40)+(k==0?pop('<circle cx="371" cy="322" r="86" fill="none" stroke="#e5383b" stroke-width="9"/>'):k==1?pop('<circle cx="85" cy="306" r="88" fill="none" stroke="#2f7d3f" stroke-width="9"/>'):pop('<circle cx="85" cy="306" r="88" fill="none" stroke="#e5383b" stroke-width="9"/>'));D('k3',['あおい ねこが かぶっていない。<b>1ぴきでも</b> ちがえば、「ぜんぶ」は うそ。','かぶっている ねこが <b>1ぴきでも</b> いれば、ほんとう。','かぶっている ねこが <b>1ぴきでも</b> いたら、うそ。'][k])},1,3400);
+V('k4',tok('k4c','<g id="k4i"></g>')+`<path d="M180 200H420L396 240H204Z" fill="#8f9bb3"/><rect x="130" y="238" width="340" height="110" rx="22" fill="#5b6786"/>${tx(300,308,'（　）は ねている',34,'fill:#fff')}<path d="M220 348H380V370H220Z" fill="#8f9bb3"/><g id="k4g"></g>`);
+pick('k4',k=>{clr();$('k4g').innerHTML='';$('k4i').innerHTML=cat({v:k?'k':'w',big:0})+(k?'':'<rect x="-22" y="-88" width="44" height="16" fill="#fff"/><path d="M-20-80Q-13-74-6-80M6-80Q13-74 20-80" stroke="#16213a" stroke-width="4" fill="none" stroke-linecap="round"/>'+tx(52,-110,'Zz',28));$('k4c').style.transition='none';put('k4c',300,170,1.2);$('k4c').getBoundingClientRect();$('k4c').style.transition='';D('k4','');later(()=>put('k4c',300,280,.3,0),1100);later(()=>{$('k4g').innerHTML=okx(240,414,!k,28)+pop(tx(340,426,k?'うそ':'ほんとう',40));D('k4',k?'クロは おきている。だから <b>うそ</b>。':'シロは ねている。だから <b>ほんとう</b>。')},2300)},1,4600);
+
+$('hero').innerHTML=gnd(420)+at(480,440,1.8,cat({v:'w',big:1}))+`<g transform="translate(690 330)"><rect x="-52" y="60" width="16" height="70" fill="#8a4b22"/><rect x="-128" y="-62" width="170" height="130" rx="16" fill="#fff" stroke="#16213a" stroke-width="5"/><circle cx="-43" cy="3" r="38" fill="none" stroke="#2f7d3f" stroke-width="15"/><rect x="122" y="60" width="16" height="70" fill="#8a4b22"/><rect x="56" y="-62" width="150" height="130" rx="16" fill="#fff" stroke="#16213a" stroke-width="5"/><path d="M102-26L160 32M160-26L102 32" stroke="#e5383b" stroke-width="16" stroke-linecap="round"/></g>`+at(225,440,1.3,cat({v:'n'}))+at(1010,440,1.3,cat({v:'k'}));
+quiz('quiz',[['「くろい ねこ」は わの どこ？',['かさなった ところ','どちらの わにも いない ところ'],0,'せいかい！'],['ねこが 4ひき。3びきが ぼうし。「ぜんぶの ねこが ぼうし」は？',['ほんとう','うそ'],1,'せいかい！ 1ぴき たりないね。'],['ぶんの いみが わかる、とは？',['いつ「ほんとう」に なるか わかる','はやく よめる'],0,'せいかい！']],'おしい！ もういちど えらんでね。');
+}
+</script>
+</body>
+</html>

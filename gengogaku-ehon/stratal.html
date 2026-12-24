@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>3つの へやの おしろ</title>
+<meta name="description" content="Stratal OT（層別最適性理論）を幼稚園児と小学生に説明する動く絵本です。finger の g は聞こえるのに singer の g は聞こえないわけを、語幹・語・句の三つの部屋で見せます。おそうじの決まりの引っ越しとクイズもあります。Stratal Optimality Theory for kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141a2e);--ink:light-dark(#16213a,#ffffff);--st:light-dark(#dccdf7,#3d2a68);--st2:light-dark(#ffe0b0,#64420f);--gd:light-dark(#a98fdc,#26184a);--pn:light-dark(#ffffff,#141a2e);--sun:#ffd43b;--red:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans Coptic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}
+p{margin:.7em 0}b{font-weight:900}
+svg{display:block;width:100%}svg text{font:900 28px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans Coptic",sans-serif;fill:var(--ink);text-anchor:middle}
+button{font:inherit;font-weight:900;min-height:56px;padding:6px 22px;border:0;border-radius:28px;background:var(--sun);color:#16213a;box-shadow:0 5px 0 #c99a00;cursor:pointer;line-height:1.35}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 5px 0 var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 10px}
+.say{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);font-size:17px;min-height:46px;padding:4px 18px;margin-top:8px}
+.say:active{box-shadow:inset 0 0 0 3px var(--ink)}
+.hero{background:var(--st);text-align:center;padding-top:clamp(26px,4vw,48px);overflow:hidden}
+.hero p{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:.4em 16px 0}.hero h1{margin:0 16px}
+.hero svg{height:clamp(300px,52vh,520px)}
+.sc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+.st{background:var(--st);display:flex;flex-direction:column;justify-content:center;padding:12px;overflow:hidden}.st svg{overflow:visible}
+.sc:nth-of-type(even) .st{background:var(--st2)}
+.tx{padding:clamp(26px,4vw,56px) max(4vw,18px);align-self:center;max-width:620px}
+@media(max-width:820px){.sc{grid-template-columns:minmax(0,1fr)}.tx{padding-block:24px 40px;max-width:none}}
+.quiz{padding:clamp(32px,5vw,64px) max(5vw,16px);max-width:900px;margin:auto}
+.quiz h2{text-align:center}.q{margin:26px 0}.q>p{font-weight:900;font-size:22px;margin:0 0 10px}
+.q .btns{margin:0}.q .ok{background:#2467b3;color:#fff;box-shadow:0 5px 0 #0f3d73}.q .no{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);text-decoration:line-through}
+.q output{display:block;min-height:1.9em;font-weight:700}
+.ad{background:light-dark(#16213a,#070d1c);color:#fff;font-size:16px;line-height:1.8;word-break:normal;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.ad>*{max-width:1000px;margin-inline:auto}.ad h2{font-size:26px;margin-bottom:12px}.ad h3{font-size:19px;margin:28px auto 6px}
+.ad dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 24px;margin-block:14px}.ad dt{font-weight:900;color:var(--sun)}.ad dd{margin:0}
+.ad ul{padding-left:1.2em}.ad li{margin:.4em 0}
+@media(max-width:620px){.ad dl{grid-template-columns:1fr;gap:2px}.ad dd{margin-bottom:14px}}
+
+svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.n{--f:#f5822a;--d:#b8540b}.m{--f:#2f86de;--d:#15559c}.w{--f:#fff;--d:#b9a58f}.k{--f:#3b4263;--d:#1d2238}
+.fur{fill:var(--f);transition:fill .7s}.drk{stroke:var(--d);transition:stroke .7s;fill:none;stroke-linecap:round}
+.mv{transition:transform 1.2s cubic-bezier(.5,.05,.3,1),opacity .8s}
+.hop{animation:hop .55s ease-out}
+@keyframes hop{40%{transform:translateY(-22px)}70%{transform:translateY(0)}85%{transform:translateY(-6px)}}
+.tail{transform-origin:24px -16px;animation:wag 1.6s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bub path{fill:#fff;stroke:var(--f);stroke-width:6}.bub text{fill:#16213a}
+.pop{transform-box:fill-box;transform-origin:50% 100%}.pop.on{animation:pop .4s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="hero"><h1>3つの へやの おしろ</h1><p>「ストラタル オーティー」の おはなし</p>
+<svg id="hero" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="3つの へやの おしろの表紙の絵"></svg></header>
+<section class="sc" id="t1"><div class="st"><svg id="vt1" viewBox="0 0 600 430" role="img" aria-label="fingerと singer"></svg></div>
+<div class="tx"><h2>fingerと singer</h2>
+<p>えいごの ことばを 2つ きいて みよう。どちらにも「<b>g</b>」が かいてあるよ。</p>
+<div class="btns"><button id="t1b0">finger（ゆび）</button><button id="t1b1">singer（うたう ひと）</button></div>
+<p id="t1t" aria-live="polite" style="min-height:7.6em"></p>
+<button class="say" data-say="finger、は、指。グの音が聞こえる。singer、は、歌う人。グの音が聞こえない。同じ形に見えるのに、どうしてだろう。">こえで きく</button></div></section>
+<section class="sc" id="t2"><div class="st"><svg id="vt2" viewBox="0 0 600 560" role="img" aria-label="3つの へやを とおる"></svg></div>
+<div class="tx"><h2>3つの へやを とおる</h2>
+<p>ことばは、<b>3つの へや</b>を じゅんばんに とおって できあがる。</p>
+<div class="btns"><button id="t2b0">つぎの へやへ</button></div>
+<p id="t2t" aria-live="polite" style="min-height:7.6em"></p>
+<button class="say" data-say="三つの部屋を通る。最初は、語幹の部屋。最後の g を消す決まりがある。次は、単語の部屋。er がつく。最後は、句の部屋。singer の g は、er が来る前に、もう消えていたんだ。">こえで きく</button></div></section>
+<section class="sc" id="t3"><div class="st"><svg id="vt3" viewBox="0 0 600 430" role="img" aria-label="へやが 1つだけだったら？"></svg></div>
+<div class="tx"><h2>へやが 1つだけだったら？</h2>
+<p>ふつうの さいてきせい りろんは、へやが <b>1つ</b>。どうなるかな？</p>
+<div class="btns"><button id="t3b0">へやが 1つ</button><button id="t3b1">へやが 3つ</button></div>
+<p id="t3t" aria-live="polite" style="min-height:7.6em"></p>
+<button class="say" data-say="部屋が一つだけだったら。一度に全部見ると、singer の g は、最後じゃない。だから、消えないはず。でも、本当は消えている。三つの部屋なら、うまくいく。">こえで きく</button></div></section>
+<section class="sc" id="t4"><div class="st"><svg id="vt4" viewBox="0 0 600 470" role="img" aria-label="おそうじの きまりの ひっこし"></svg></div>
+<div class="tx"><h2>おそうじの きまりの ひっこし</h2>
+<p>「さいごの gを けす」きまりは、むかしは <b>うえの へや</b>に いた。</p>
+<div class="btns"><button id="t4b0">ねんげつが たつ</button></div>
+<p id="t4t" aria-live="polite" style="min-height:5.7em"></p>
+<button class="say" data-say="お掃除の決まりの引っ越し。最後の g を消す決まりは、昔は上の部屋にいた。だんだん下の部屋に引っ越して、消える g が増えていったんだ。">こえで きく</button></div></section>
+
+<section class="quiz"><h2>クイズ</h2><div id="quiz"></div></section>
+<footer class="ad"><h2>おとなの かたへ</h2>
+<p>Stratal OT（層別最適性理論、Stratal Phonology）は、最適性理論の評価を、語幹・語・句の三つの層で順番に行います。層ごとに制約の序列が違っていてもかまいません。</p>
+<dl><dt>fingerと singer</dt><dd>現代の標準的な英語の発音では、finger [ˈfɪŋɡə]、singer [ˈsɪŋə]。イングランド北西部などには singer の g を発音する方言もあります。</dd>
+<dt>3つの へや</dt><dd>/ɡ/ の削除（ŋɡ → ŋ、音節末）は語幹レベルで働きます。singer の接尾辞 -er は語レベルで付くので、そのときにはもう g がありません。比較級の longer [ˈlɒŋɡə] では -er が語幹レベルで付くため、g が残ります。</dd>
+<dt>へやが 1つ</dt><dd>並列的な OT だけでは、表層の環境に合わない削除（不透明性・循環性）を説明しにくいという議論です。出力どうしの対応制約を使う別の解決案もあります。</dd>
+<dt>ひっこし</dt><dd>音韻過程のライフサイクル（Bermúdez-Otero）。規則は句レベルから語レベル、語幹レベルへと領域を狭めていきます。</dd></dl>
+<h3>文献</h3><ul><li>Bermúdez-Otero, Ricardo (2011) “Cyclicity,” The Blackwell Companion to Phonology 4, ed. by Marc van Oostendorp, Colin J. Ewen, Elizabeth Hume and Keren Rice, 2019–2048, Wiley-Blackwell, Malden, MA.</li><li>Bermúdez-Otero, Ricardo (2018) “Stratal Phonology,” The Routledge Handbook of Phonological Theory, ed. by S. J. Hannahs and Anna R. K. Bosch, 100–134, Routledge, London.</li><li>Kiparsky, Paul (2000) “Opacity and Cyclicity,” The Linguistic Review 17, 351–365.</li></ul></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ねこ1ぴき。足もとの中心が (0,0)
+const cat=({v='w',old=0,big=0,rib=0,lab='',hat=''}={})=>`<g class="cat ${v} ${old?'old':''}"><ellipse cy="0" rx="34" ry="6" fill="#000" opacity=".18"/><g class="in">
+<path class="drk ${big?'tail':''}" d="M24-16C48-18 50-46 38-54" stroke-width="10"/>
+<path class="fur" d="M0-58C-20-58-29-32-29-15C-29-2-16 0 0 0S29-2 29-15C29-32 20-58 0-58Z"/><ellipse cy="-20" rx="17" ry="18" fill="#fff"/>
+<path class="fur" d="M-27-84L-29-113L-5-100ZM27-84L29-113L5-100Z"/><path fill="#ffb3c1" d="M-22-90L-24-105L-11-98ZM22-90L24-105L11-98Z"/>
+<ellipse class="fur" cy="-78" rx="32" ry="27"/><path class="drk" d="M0-103V-93M-9-101L-7-93M9-101L7-93" stroke-width="4"/>
+<ellipse cy="-68" rx="13" ry="9" fill="#fff"/><g class="${big?'eye':''}" fill="#16213a"><ellipse cx="-13" cy="-80" rx="4.5" ry="6"/><ellipse cx="13" cy="-80" rx="4.5" ry="6"/></g><circle cx="-11.500" cy="-82" r="1.600" fill="#fff"/><circle cx="14.500" cy="-82" r="1.600" fill="#fff"/>
+<path d="M-4-73H4L0-69Z" fill="#e5383b"/><path d="M-6-65Q-3-62 0-66Q3-62 6-65M-22-72L-38-75M-22-68L-38-66M22-72L38-75M22-68L38-66" fill="none" stroke="#16213a" stroke-width="2" stroke-linecap="round"/>
+${old?'<g fill="none" stroke="#16213a" stroke-width="3"><circle cx="-13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><circle cx="13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><path d="M-3-79H3"/></g>':''}${hat}
+${rib?'<path d="M0-50L-20-60V-40ZM0-50L20-60V-40Z" fill="#e5383b" stroke="#fff" stroke-width="2"/><circle cy="-50" r="5" fill="#e5383b" stroke="#fff" stroke-width="2"/>':''}
+${lab?`<text y="-13" style="font-size:19px;fill:#16213a">${lab}</text>`:''}</g></g>`;
+const at=(x,y,s,h,c='',o='')=>`<g class="${c}" ${o} style="transform:translate(${x}px,${y}px) scale(${s})">${h}</g>`;
+const bub=(x,y,t,v='n',o='')=>{const w=Math.max(50,[...t].length*15+8);return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on" ${o}><path d="M${-w}-70H${w}Q${w+16}-70 ${w+16}-54V-30Q${w+16}-14 ${w}-14H12L0 4L-10-14H${-w}Q${-w-16}-14 ${-w-16}-30V-54Q${-w-16}-70 ${-w}-70Z"/><text y="-32">${t}</text></g></g>`};
+const hop=g=>{if(calm||!g)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+const seen=(id,f,th=.4)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:th});o.observe($(id))};
+const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const tween=(ms,f,end)=>{if(calm){f(1);end&&end();return()=>{}}let r,s;const k=n=>{s??=n;const u=Math.min(1,(n-s)/ms);f(ease(u));if(u<1)r=requestAnimationFrame(k);else end&&end()};r=requestAnimationFrame(k);return()=>cancelAnimationFrame(r)};
+// 横幅に合わせて描く図
+const fig=(id,h,draw)=>{const s=$(id);const go=()=>{const w=s.clientWidth||600,H=typeof h=='function'?h(w):h;s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';draw(s,w,H)};new ResizeObserver(go).observe(s);return go};
+const TTS='speechSynthesis' in self;
+const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.15;const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>{if(!TTS)b.style.display='none';b.addEventListener('click',()=>{if(speechSynthesis.speaking)speechSynthesis.cancel();else say(b.dataset.say)})});
+const quiz=(id,Q,no)=>{$(id).innerHTML=Q.map(([q,a],i)=>`<div class="q"><p>${q}</p><div class="btns">${a.map((t,j)=>`<button id="qz${i}_${j}" data-q="${i}" data-a="${j}">${t}</button>`).join('')}</div><output id="qo${i}"></output></div>`).join('');
+$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a==q[2];b.className=ok?'ok':'no';$('qo'+b.dataset.q).textContent=ok?q[3]:no;if(ok)hop(b)})};
+const RD='#c92a2d',BL='#2467b3',YE='#ffd43b',GR='#2f7d3f',PU='#7a3fb8',OR='#c9570a',INK='#16213a';
+const blk=(t,c,w=0,s=32)=>{w=w||[...t].length*(s+2)+34;const H=Math.max(70,s*1.42);return `<g><rect x="${-w/2}" y="${-H}" width="${w}" height="${H}" rx="12" fill="${c}"/><path d="M${-w/2} -14H${w/2}V-12Q${w/2} 0 ${w/2-12} 0H${12-w/2}Q${-w/2} 0 ${-w/2} -12Z" fill="#000" opacity=".18"/><text y="${-H/2+s*.36}" ${/[Ⲁ-⳿Ϣ-ϯ]/.test(t)?'class="cp"':''} style="font-size:${s}px;fill:${c==YE||c=='#fff'?INK:'#fff'}">${t}</text></g>`};
+const tok=(id,h)=>`<g id="${id}" class="mv">${h}</g>`;
+const put=(id,x,y,s=1,o=1)=>{const e=$(id);e.style.transform=`translate(${x}px,${y}px) scale(${s})`;e.style.opacity=o};
+const tx=(x,y,t,s=28,o='')=>`<text ${/[Ⲁ-⳿Ϣ-ϯ]/.test(t)?'class="cp"':''} x="${x}" y="${y}" style="font-size:${s}px;${o}">${t}</text>`;
+const pop=h=>`<g class="pop on">${h}</g>`;
+const ring=(x,y,r,c,t,s=34)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}"/><circle cx="${-r*.32}" cy="${-r*.36}" r="${r*.18}" fill="#fff" opacity=".55"/><text y="${s*.36}" style="font-size:${s}px;fill:${c==YE||c=='#fff'?INK:'#fff'}">${t}</text></g>`;
+const fish=(c='#2f86de')=>`<path d="M-52-46Q0-96 56-46L88-76V-16L56-46Q0 4-52-46Z" fill="${c}"/><circle cx="-24" cy="-54" r="6" fill="#16213a"/><path d="M-46-40Q-36-32-26-36" stroke="#16213a" stroke-width="4" fill="none"/>`;
+const gnd=y=>`<path d="M-600 ${y}H1200V1100H-600Z" fill="var(--gd)"/>`;
+const chair=`<path d="M72-150V0" stroke="#a8693a" stroke-width="16" stroke-linecap="round"/><path d="M-72-150H80V-128H-72Z" fill="#c47f45"/><path d="M-60-128V-4M68-128V-4" stroke="#a8693a" stroke-width="16" stroke-linecap="round"/>`;
+let TM=[];const later=(f,ms)=>TM.push(setTimeout(f,calm?0:ms)),clr=()=>{TM.forEach(clearTimeout);TM=[]};
+const pick=(sid,f,auto=1,wait=3200)=>{const bs=[...document.querySelectorAll(`#${sid} .btns button`)];let used=0;const g=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k==i));f(i)};bs.forEach((b,i)=>b.addEventListener('click',()=>{used=1;g(i)}));g(0);if(auto!=null)seen(sid,()=>setTimeout(()=>used||g(auto),wait),.3);return g};
+const step=(sid,f,n,labs,auto=2,wait=1800)=>{const b=document.querySelector(`#${sid} .btns button`);let i=0,used=0;const nx=()=>{i=i>=n?0:i+1;f(i);b.textContent=i>=n?labs[1]:labs[0]};b.addEventListener('click',()=>{used=1;nx()});f(0);b.textContent=labs[0];seen(sid,()=>{if(calm)return;let k=0;const T=setInterval(()=>{if(used||k++>=auto){clearInterval(T);return}nx()},wait)},.3)};
+const JA=/[ぁ-んァ-ヶ一-龠ー〜＿]/;
+const bw=(t,s=32)=>[...t].reduce((p,c)=>p+(JA.test(c)||c=='、'||c=='？'||c=='！'?s+2:s*.64),0)+34;
+const rw=(a,y,o={})=>{const s=o.s||32,g=o.g??8,ws=a.map(b=>b[3]||bw(b[0],s)),W=ws.reduce((p,c)=>p+c+g,-g),z=Math.min(o.z||1,(o.max||590)/W);let x=-W/2;return `<g transform="translate(${o.x??300} ${y}) scale(${z})">`+a.map((b,i)=>{const c=x+ws[i]/2;x+=ws[i]+g;return `<g class="${o.d!=null?'pop on':''}" style="animation-delay:${(o.d||0)*i}s;animation-fill-mode:both"><g transform="translate(${c} 0)">${blk(b[0],b[1],ws[i],s)}${b[2]?tx(0,30,b[2],23):''}</g></g>`}).join('')+'</g>'};
+const V=(id,h)=>$('v'+id).innerHTML=h,D=(id,h)=>$(id+'t').innerHTML=h;
+const crd=(x,y,w,h,t='',f='var(--pn)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${f}" stroke="var(--ink)" stroke-width="4"/>${t?tx(x+w/2,y+34,t,24):''}`;
+const dn=(x,y,l=50)=>`<path d="M${x} ${y}V${y+l}M${x-18} ${y+l-18}L${x} ${y+l}L${x+18} ${y+l-18}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rt=(x,y,l=60)=>`<path d="M${x} ${y}H${x+l}M${x+l-16} ${y-16}L${x+l} ${y}L${x+l-16} ${y+16}" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const okx=(x,y,o,r=30)=>pop(`<g transform="translate(${x} ${y})">${o?`<circle r="${r}" fill="#fff" stroke="#2f7d3f" stroke-width="${r*.36}"/>`:`<circle r="${r*1.15}" fill="#fff"/><path d="M${-r*.6} ${-r*.6}L${r*.6} ${r*.6}M${r*.6} ${-r*.6}L${-r*.6} ${r*.6}" stroke="#e5383b" stroke-width="${r*.4}" stroke-linecap="round"/>`}</g>`);
+const hro=(c,b,e='')=>gnd(420)+e+b.map(([x,y,t,c,r=0,w=0,s=32])=>`<g transform="translate(${x} ${y}) rotate(${r})">${blk(t,c,w||bw(t,s),s)}</g>`).join('')+c.map(([x,s,v])=>at(x,440,s,cat({v,big:s>1.5?1:0}))).join('');
+const bbl=(x,y,t,v,s=26)=>{const w=t.split('|').reduce((m,l)=>Math.max(m,bw(l,s)/2),30),n=t.split('|').length,h=n*(s+8)+20;return `<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on"><path d="M${-w}${-h-16}H${w}Q${w+14} ${-h-16} ${w+14} ${-h-2}V-30Q${w+14}-16 ${w}-16H12L0 2L-10-16H${-w}Q${-w-14}-16 ${-w-14}-30V${-h-2}Q${-w-14} ${-h-16} ${-w} ${-h-16}Z"/>${t.split('|').map((l,i)=>`<text y="${-h+12+i*(s+8)+s*.35}" style="font-size:${s}px">${l}</text>`).join('')}</g></g>`};
+
+const sayE=(t,l='en-GB')=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const mark=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff3b0" opacity=".85"/>`;
+const dep=(a,arcs,y,o={})=>{const s=o.s||34,g=16,ws=a.map(b=>Math.max(bw(b[0],s),b[2]?bw(b[2],20)-14:0)),W=ws.reduce((p,c)=>p+c+g,-g),z=Math.min(1,580/W);let x=300-W*z/2;const cx=ws.map(w=>{const c=x+w*z/2;x+=(w+g)*z;return c}),yt=y-78*z;return `<g>${a.map((b,i)=>`<g transform="translate(${cx[i]} ${y}) scale(${z})">${blk(b[0],b[1],ws[i],s)}${b[2]?tx(0,28,b[2],20):''}</g>`).join('')}</g>`+arcs.map(([h,d,l,c='#e5383b'],i)=>{const k=Math.abs(h-d),H=40+k*44,x1=cx[h]+(d>h?12:-12),x2=cx[d];return `<g class="${o.an!=null&&i<o.an?'':'pop on'}" style="animation-delay:${o.an!=null?0:.3+i*.35}s;animation-fill-mode:both;transform-origin:50% 100%"><path d="M${x1} ${yt}C${x1} ${yt-H} ${x2} ${yt-H} ${x2} ${yt-6}M${x2-11} ${yt-20}L${x2} ${yt-3}L${x2+11} ${yt-20}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${l?`<rect x="${(x1+x2)/2-bw(l,21)/2+8}" y="${yt-H*.75-17}" width="${bw(l,21)-16}" height="32" rx="10" fill="var(--pn)"/>`+tx((x1+x2)/2,yt-H*.75+7,l,21):''}</g>`}).join('')};
+
+const lt=(w,gx,x0,y,s=50,st=0)=>{let x=x0-(w.length-1)*s*.42;return [...w].map((c,i)=>{const r=tx(x,y,c,s,'fill:'+(i==gx?'#e5383b':'var(--ink)')+(i==gx&&st?';opacity:.3':''))+(i==gx&&st?`<path d="M${x-22} ${y-12}H${x+22}" stroke="#e5383b" stroke-width="7"/>`:'');x+=s*.84;return r}).join('')};
+V('t1',at(130,404,1.4,cat({v:'k',big:1}))+'<g id="t1g"></g>');
+pick('t1',k=>{const w=k?'singer':'finger';$('t1g').innerHTML=crd(110,40,380,120)+lt(w,3,300,120,70,k)+bbl(220,262,k?'スィンァー':'フィンガー','k',38)+okx(450,300,!k,40)+tx(450,384,k?'gは きこえない':'gが きこえる',25);D('t1',k?'「singer」は <b>gが きこえない</b>。にている ことばなのに、どうして？':'「finger」は、フィン<b>ガ</b>ー。gが ちゃんと きこえる。')},1,3000);
+document.querySelectorAll('#t1 .btns button').forEach((b,i)=>b.addEventListener('click',()=>sayE(['finger','singer'][i])));
+const RM=[['ごかんの へや',RD],['たんごの へや',GR],['くの へや',BL]];
+V('t2',RM.map(([t,c],i)=>`<g id="rm${i}" style="transition:opacity .5s"><rect x="14" y="${374-i*180}" width="572" height="168" rx="20" fill="${c}"/>${tx(300,408-i*180,t,26,'fill:#fff')}<rect x="34" y="${424-i*180}" width="256" height="100" rx="14" fill="var(--pn)"/><rect x="310" y="${424-i*180}" width="256" height="100" rx="14" fill="var(--pn)"/></g>`).join('')+'<g id="t2g"></g>');
+const T2=['<b>ごかん</b>（ことばの しん）の へや。「finger」と「sing」が はいった。','ここの きまりは「さいごの gを けす」。「sing」の gは さいごだから <b>けされた</b>！「finger」の gは まんなかだから だいじょうぶ。','<b>たんご</b>の へや。「sing」に「er」が ついた。でも、gは <b>もう いない</b>。','<b>く</b>の へや。「a」が ついて、できあがり。'];
+step('t2',i=>{const r=Math.max(0,i-1);RM.forEach((_,j)=>$('rm'+j).style.opacity=j<=r?1:.22);let h=lt('finger',3,162,486,46)+lt('sing',3,438,486,46,i>=1);if(i>=2)h+=lt('finger',3,162,306,46)+lt('singer',3,438,306,46,1);if(i>=3)h+=lt('a finger',5,162,122,33)+lt('a singer',5,438,122,33,1);$('t2g').innerHTML=h;D('t2',T2[i])},3,['つぎの へやへ','はじめから'],3,3000);
+V('t3','<g id="t3g"></g>');
+pick('t3',k=>{const n=k?3:1;$('t3g').innerHTML=Array.from({length:n},(_,i)=>`<rect x="${k?40+i*180:40}" y="50" width="${k?160:520}" height="130" rx="18" fill="${k?RM[i][1]:'#5b6786'}"/>${tx(k?120+i*180:300,k?126:86,k?['ごかん','たんご','く'][i]:'いちどに ぜんぶ みる',k?32:25,'fill:#fff')}`).join('')+(k?'':`<rect x="150" y="100" width="300" height="68" rx="12" fill="#fff"/>`+[...'singer'].map((c,i)=>tx(206+i*38,148,c,46,'fill:'+(i==3?'#e5383b':INK))).join(''))+dn(300,196,56)+crd(120,270,360,110)+tx(270,342,k?'スィンァー':'スィンガー',42)+okx(436,326,!!k,32);D('t3',k?'「er」が くる まえに けすから、<b>スィンァー</b>。ほんとうの えいごと おなじ！':'gは さいごじゃない。だから <b>のこるはず</b>……。でも、ほんとうの えいごと ちがう！')},1,3800);
+const ST=[['むかし むかし','gは いつも きこえた。',-1],['うえの へや（く）','そこで おわる「sing」だけ、gが きえた。',2],['まんなかの へや（たんご）','「sing it」の gも きえた。',1],['したの へや（ごかん）','「singer」の gも きえた。いまの えいごだよ。',0]],WD=[['sing','うたう',[0,1,1,1]],['sing it','それを うたう',[0,0,1,1]],['singer','うたう ひと',[0,0,0,1]],['finger','ゆび',[0,0,0,0]]];
+V('t4',RM.map(([t,c],i)=>`<rect x="20" y="${330-i*120}" width="190" height="112" rx="14" fill="${c}"/>${tx(115,394-i*120,['ごかん','たんご','く'][i],28,'fill:#fff')}`).join('')+tok('br','<path d="M0-46V-4" stroke="#8a4b22" stroke-width="9" stroke-linecap="round"/><path d="M-22-6H22L30 26H-30Z" fill="#ffd43b" stroke="#16213a" stroke-width="3"/>')+'<g id="t4g"></g>');
+step('t4',i=>{const s=ST[i][2];put('br',s<0?115:182,s<0?40:392-s*120,s<0?.8:1);$('t4g').innerHTML=WD.map(([w,m,g],j)=>`<g transform="translate(0 ${92+j*100})">${crd(230,-48,350,86)}${lt(w,3,326,12,27,g[i])}${tx(488,8,m,21)}</g>`).join('');D('t4','<b>'+ST[i][0]+'</b>。'+ST[i][1])},3,['ねんげつが たつ','はじめから'],3,2600);
+
+$('hero').innerHTML=hro([[455,1.7,'k'],[215,1.3,'w'],[990,1.3,'n']],[])+`<g transform="translate(715 440)">${[[BL,'く'],[GR,'たんご'],[RD,'ごかん']].map(([c,t],i)=>`<rect x="${-150+i*14}" y="${-252+i*84}" width="${300-i*28}" height="84" fill="${c}"/>${tx(0,-196+i*84,t,36,'fill:#fff')}`).join('')}${[-150,-90,-30,30,90].map(x=>`<rect x="${x}" y="-280" width="34" height="30" fill="${BL}"/>`).join('')}</g>`;
+quiz('quiz',[['「g」が きこえるのは どっち？',['finger','singer'],0,'せいかい！ フィンガーだね。'],['ことばは、へやを いくつ とおる？',['1つ','3つ'],1,'せいかい！ ごかん、たんご、く の 3つ。'],['「singer」の gは、いつ きえた？',['「er」が つく まえ','「er」が ついた あと'],0,'せいかい！ だから「er」が きても もどらないんだ。']],'おしい！ もういちど えらんでね。');
+}
+</script>
+</body>
+</html>

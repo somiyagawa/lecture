@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ねこむらの ことば</title>
+<meta name="description" content="変異理論（社会言語学）を幼稚園児と小学生に説明する、動く絵本です。ねこの村のあいさつ「にゃあ」と「みゃあ」を使い、言い方のゆれ、数えると見えるきまり、時間がたったときの4つの変わり方をアニメーションで見せます。ボタンを押して試し、クイズに答えます。最後に大人向けの用語の対応と文献があります。Variation theory for kids, animated picture book.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a33);--ink:light-dark(#16213a,#ffffff);--sky:light-dark(#8ed8f8,#1b2c63);--g1:light-dark(#b9e59a,#2f6b49);--g2:light-dark(#9bd873,#255a3d);--g3:light-dark(#74c04e,#1b4730);--sun:#ffd43b;--red:#e5383b;--n:#f5822a;--nd:#b8540b;--m:#2f86de;--md:#15559c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}
+p{margin:.7em 0}b{font-weight:900}
+svg{display:block;width:100%}svg text{font:900 28px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;fill:var(--ink);text-anchor:middle}
+button{font:inherit;font-weight:900;min-height:56px;padding:6px 22px;border:0;border-radius:28px;background:var(--sun);color:#16213a;box-shadow:0 5px 0 #c99a00;cursor:pointer;line-height:1.35}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 10px}
+.say{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);font-size:17px;min-height:46px;padding:4px 18px}
+.say:active{box-shadow:inset 0 0 0 3px var(--ink)}
+.sc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+.st{background:var(--g2);display:flex;flex-direction:column;justify-content:center;padding:12px;overflow:hidden}.st svg{overflow:visible}
+.tx{padding:clamp(26px,4vw,56px) max(4vw,18px);align-self:center;max-width:620px}
+@media(max-width:820px){.sc{grid-template-columns:minmax(0,1fr)}.tx{padding-block:24px 40px;max-width:none}}
+.n{--f:var(--n);--d:var(--nd)}.m{--f:var(--m);--d:var(--md)}.w{--f:#fff;--d:#b9a58f}
+.fur{fill:var(--f);transition:fill .7s}.drk{stroke:var(--d);transition:stroke .7s;fill:none;stroke-linecap:round}
+.mv{transition:transform 1.3s cubic-bezier(.5,.05,.3,1),opacity .8s}
+.gl{opacity:0;transition:opacity .6s}.old .gl{opacity:1}
+.hop{animation:hop .55s ease-out}
+@keyframes hop{40%{transform:translateY(-22px)}70%{transform:translateY(0)}85%{transform:translateY(-6px)}}
+.tail{transform-origin:24px -16px;animation:wag 1.6s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bub path{fill:#fff;stroke:var(--f);stroke-width:6}.bub text{fill:#16213a}
+.pop{transform-box:fill-box;transform-origin:50% 100%}.pop.on{animation:pop .4s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.tap{cursor:pointer}.tap:focus-visible{outline:4px solid var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);text-align:center;padding-top:clamp(26px,4vw,48px)}
+.hero p{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:.4em 16px 0}
+.hero h1{margin:0 16px}
+.hero svg{height:clamp(320px,56vh,560px)}
+.hero .bub .pop{animation:talk 6s infinite both}
+@keyframes talk{0%,4%{transform:scale(0)}9%,46%{transform:scale(1)}52%,100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.hero .bub .pop{transform:none}}
+.far{fill:var(--g1)}.mid{fill:var(--g2)}.near{fill:var(--g3)}
+</style>
+<header class="hero">
+<h1>ねこむらの ことば</h1>
+<p>「へんい りろん」って なあに？ ねこたちと みてみよう</p>
+<svg id="hero" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ねこの村で、ねこたちが「にゃあ」「みゃあ」とあいさつしている"></svg>
+</header>
+
+<style>
+.pairs{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.pairs li{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-weight:900}
+.pairs span{border:4px solid var(--n);border-radius:18px;padding:3px 6px}.pairs span:last-child{border-color:var(--m)}
+.pairs i{font-style:normal;font-size:17px;font-weight:700}
+</style>
+<section class="sc" id="s1">
+<div class="st"><svg id="v1" viewBox="0 0 600 400" aria-label="オレンジのねこは「にゃあ」、青いねこは「みゃあ」と言う"></svg></div>
+<div class="tx">
+<h2>おなじ いみでも、いいかたは ふたつ</h2>
+<p>「にゃあ」も「みゃあ」も、ねこむらの「こんにちは」だよ。<b>どっちも まちがいじゃないよ。</b> ねこを さわってみてね。</p>
+<p>にほんごにも、こんな なかまが いるよ。</p>
+<ul class="pairs"><li><span>たべられる</span><i>おなじ</i><span>たべれる</span></li><li><span>みている</span><i>おなじ</i><span>みてる</span></li><li><span>やはり</span><i>おなじ</i><span>やっぱり</span></li></ul>
+<button class="say" data-say="同じ意味でも、言い方はふたつ。にゃあも、みゃあも、ねこ村の、こんにちはだよ。どっちも、まちがいじゃないよ。日本語にも、こんな仲間がいるよ。食べられると、食べれる。見ていると、見てる。やはりと、やっぱり。">こえで きく</button>
+</div>
+</section>
+
+<style>
+.tal{display:grid;gap:12px;margin:14px 0}.tal div{display:grid;gap:4px}
+.tal b{font-size:18px}.dots{display:flex;gap:5px}
+.dots i{flex:1;aspect-ratio:1;max-width:34px;border-radius:50%;border:3px solid var(--ink)}
+.dots i.n,.dots i.m{background:var(--f);border-color:var(--d);animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+</style>
+<section class="sc" id="s2">
+<div class="st"><svg id="v2" viewBox="0 0 600 400" aria-label="白いねこのシロが、ともだちや先生にあいさつする"></svg></div>
+<div class="tx">
+<h2>あいてが かわると、いいかたも かわる</h2>
+<p>シロは「にゃあ」と「みゃあ」を <b>まぜて</b> つかうよ。10かい あいさつ したら、どうなるかな？</p>
+<div class="btns"><button id="b2f">ともだちに あう</button><button id="b2t">せんせいに あう</button></div>
+<div class="tal"><div><b>ともだちには</b><span class="dots" id="df"></span></div><div><b>せんせいには</b><span class="dots" id="dt"></span></div></div>
+<p>オレンジが「にゃあ」、あおが「みゃあ」。ともだちには「みゃあ」が 8かい。せんせいには「にゃあ」が 7かい。<b>きもちや ばしょで、わりあいが かわるんだね。</b></p>
+<button class="say" data-say="相手が変わると、言い方も変わる。シロは、にゃあと、みゃあを、まぜて使うよ。友だちには、みゃあが8回。先生には、にゃあが7回。気持ちや場所で、割合が変わるんだね。">こえで きく</button>
+</div>
+</section>
+
+<section class="sc" id="s3">
+<div class="st"><svg id="v3" viewBox="0 0 600 420" aria-label="30ぴきのねこを、年ごとに並べて数える"></svg></div>
+<div class="tx">
+<h2>かぞえると、きまりが みえる</h2>
+<p>ねこが 30ぴき。「にゃあ」の ねこは オレンジ、「みゃあ」の ねこは あおに ぬったよ。<b>ばらばらで、めちゃくちゃに みえるね。</b></p>
+<div class="btns"><button id="b3">ならべて かぞえる</button></div>
+<p>こねこ、おとな、おとしよりに わけて ならべると… こねこほど「みゃあ」が おおい！ <b>めちゃくちゃじゃ なかったんだ。</b></p>
+<button class="say" data-say="数えると、きまりが見える。ねこが30匹。ばらばらで、めちゃくちゃに見えるね。でも、子ねこ、大人、お年寄りに分けて並べると、子ねこほど、みゃあが多い。めちゃくちゃじゃ、なかったんだ。">こえで きく</button>
+</div>
+</section>
+
+<style>
+#s4 .tx{align-self:start}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tabs button{font-size:17px;padding:8px 10px;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#16213a;box-shadow:0 5px 0 #c99a00}
+#tx4{min-height:5.6em}
+.his{display:grid;gap:8px;margin:6px 6px 4px}
+.his div{display:grid;grid-template-columns:7.2em 1fr;align-items:center;gap:8px;font-size:17px;font-weight:900;line-height:1.3}
+.his span{display:flex;gap:3px}.his i{flex:1;height:20px;border-radius:5px;border:2px solid var(--ink)}
+.his i.n,.his i.m{background:var(--f);border-color:var(--d)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.res div{border:3px solid var(--ink);border-radius:20px;padding:8px 12px;font-size:17px;line-height:1.5;text-align:center}
+.res b{display:block;font-size:22px}
+</style>
+<section class="sc" id="s4">
+<div class="st"><svg id="v4" viewBox="0 0 600 400" aria-label="子ねこが大人になり、大人がお年寄りになる。新しい子ねこも生まれる"></svg>
+<div class="his" id="his"></div></div>
+<div class="tx">
+<h2>じかんが たつと、どうなる？</h2>
+<p>ねこむらは 4つ あるよ。<b>あかい リボンの ねこ</b>を みていてね。だんだん おおきく なるよ。</p>
+<div class="tabs" id="tabs"></div>
+<p id="tx4" aria-live="polite"></p>
+<div class="btns" style="margin-top:0"><button id="b4">じかんを すすめる</button></div>
+<div class="res"><div>リボンの ねこは<b id="r1">？</b></div><div>むら ぜんぶでは<b id="r2">？</b></div></div>
+<button class="say" id="say4">こえで きく</button>
+</div>
+</section>
+
+<style>
+.real{background:var(--sun);color:#16213a;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.real>*{max-width:1100px;margin-inline:auto}
+.real p{max-width:34em;margin-left:auto;margin-right:auto}
+.real h2{text-align:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin:24px auto}
+.g3 h3{margin:0 0 8px;font-size:clamp(17px,2vw,22px);line-height:1.35;text-align:center}
+.pp{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(1px,.35vw,5px);background:#fff;border-radius:14px;padding:clamp(6px,1vw,14px)}
+.pp i{aspect-ratio:1;border-radius:50%;background:var(--f)}
+.pp i.b{background:linear-gradient(90deg,var(--m) 50%,var(--n) 50%)}.pp i.x{background:#fff;border:2px solid #16213a}
+.go .pp i{animation:pop .4s cubic-bezier(.3,1.6,.6,1) both;animation-delay:calc(var(--i)*18ms)}
+.g3 strong{display:block;text-align:center;font-size:clamp(28px,5vw,54px);line-height:1.2;color:#15559c;font-weight:900}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:17px;font-weight:700}
+.key i{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;margin-right:6px;background:var(--f)}
+.up{display:grid;gap:10px;max-width:760px;margin:22px auto}
+.up div{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:10px;font-weight:900;line-height:1.3}
+.up span{display:block;background:#fff;border-radius:14px;overflow:hidden}.up em{display:block;font-style:normal;background:#2467b3;color:#fff;border-radius:14px;padding:8px 14px;text-align:right;white-space:nowrap}
+.go .up em{animation:grow 1.4s ease-out}@keyframes grow{from{width:0}}
+.real .say{background:#fff;color:#16213a;box-shadow:inset 0 0 0 3px #16213a;display:block;margin:20px auto 0}
+</style>
+<section class="real" id="s5">
+<h2>ほんとうの にほんごで みてみよう</h2>
+<p>「あさ 5じに <b>こられますか</b>」と「あさ 5じに <b>これますか</b>」。どっちを つかう？ と、にほんの ひとに きいたよ。まるが 1つで 1にん。100にん いたら、こうなるよ。</p>
+<div class="g3" id="g3"></div>
+<div class="key"><span class="m"><i></i>これますか</span><span class="n"><i></i>こられますか</span><span><i style="background:linear-gradient(90deg,var(--m) 50%,var(--n) 50%)"></i>どちらも つかう</span></div>
+<p><b>わかい ひとほど「これますか」が おおいね。</b> では、みんなを あわせると？</p>
+<div class="up"><div>1995ねん<span><em style="width:33.8%">34にん</em></span></div><div>2016ねん<span><em style="width:44.1%">44にん</em></span></div></div>
+<p>20ねんくらいで、10にん ふえたよ。ほんとうの ことばでは、「うまれたときに きまる」と「みんな いっしょに かわる」が、<b>いっしょに おきる ことも あるんだ。</b></p>
+<button class="say" data-say="本当の日本語で見てみよう。朝5時に、来られますか。朝5時に、来れますか。どっちを使う？と、日本の人に聞いたよ。若い人ほど、来れますか、が多いね。みんなを合わせると、1995年は100人のうち34人、2016年は44人に増えたよ。本当のことばでは、生まれたときに決まるのと、みんな一緒に変わるのが、一緒に起きることもあるんだ。">こえで きく</button>
+</section>
+
+<style>
+.quiz{padding:clamp(32px,5vw,64px) max(5vw,16px);max-width:900px;margin:auto}
+.quiz h2{text-align:center}.q{margin:26px 0}.q>p{font-weight:900;font-size:22px;margin:0 0 10px}
+.q .btns{margin:0}.q .ok{background:#2467b3;color:#fff;box-shadow:0 5px 0 #0f3d73}.q .no{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);text-decoration:line-through}
+.q output{display:block;min-height:1.9em;font-weight:700}
+</style>
+<section class="quiz"><h2>ねこむら クイズ</h2><div id="quiz"></div></section>
+
+<style>
+.ad{background:light-dark(#16213a,#070d1c);color:#fff;font-size:16px;line-height:1.8;word-break:normal;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.ad>*{max-width:1000px;margin-inline:auto}.ad h2{font-size:26px;margin-bottom:12px}.ad h3{font-size:19px;margin:28px auto 6px}
+.ad dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 24px;margin-block:14px}.ad dt{font-weight:900;color:var(--sun)}.ad dd{margin:0}
+.ad ul{padding-left:1.2em}.ad li{margin:.4em 0}
+@media(max-width:620px){.ad dl{grid-template-columns:1fr;gap:2px}.ad dd{margin-bottom:14px}}
+</style>
+<footer class="ad">
+<h2>おとなの かたへ</h2>
+<p>この絵本は、社会言語学の変異理論（variationist sociolinguistics、Labov の流れ）の考え方を、ねこの村にたとえたものです。</p>
+<dl>
+<dt>おなじ いみ、ふたつの いいかた</dt><dd>変項（variable）と変異形（variant）。同じことを言う複数の言い方のまとまりが変項、その一つひとつが変異形です。</dd>
+<dt>あいてが かわると、かわる</dt><dd>スタイルによる変異。一人の話し手の中でも、二つの形は割合として使い分けられます。</dd>
+<dt>かぞえると、きまりが みえる</dt><dd>秩序ある異質性（orderly heterogeneity）。ゆれは無秩序ではなく、年齢や場面などの条件と結びついています（Weinreich, Labov and Herzog 1968）。</dd>
+<dt>4つの むら</dt><dd>個人が変わるか、共同体が変わるかの組み合わせ（Labov 1994: 83、表4.1）。「ずっと おなじ」は安定、「おおきくなると かわる」は age-grading、「うまれたときに きまる」は世代変化、「みんな いっしょに かわる」は共同変化です。</dd>
+<dt>いっしょに おきる</dt><dd>初期近代英語の形態変化では、世代変化と共同変化が同時に進んだという分析があります（Nevalainen and Raumolin-Brunberg 2017: 88–89）。</dd>
+</dl>
+<h3>数字について</h3>
+<ul>
+<li>ねこの数は、説明のために作ったものです。4つの村では、1ぴきが一つの言い方だけを使うことにして、話を簡単にしてあります。</li>
+<li>「来られますか／来れますか」の数字は、文化庁「国語に関する世論調査」平成27年度（2016年2〜3月、有効回収数1,959人）の「どちらの言い方を使うか」への回答です。「来れますか」は16〜19歳57.1％、40代48.0％、70歳以上34.2％。全体は平成7年度33.8％、平成27年度44.1％です。丸の数は四捨五入し、合計が100になるように整えました。白い丸は「分からない」などです。</li>
+</ul>
+<h3>文献</h3>
+<ul>
+<li>Labov, William (1994) Principles of Linguistic Change, Volume 1: Internal Factors, Blackwell, Oxford.</li>
+<li>Nevalainen, Terttu and Helena Raumolin-Brunberg (2017) Historical Sociolinguistics: Language Change in Tudor and Stuart England, 2nd ed., Routledge, London.</li>
+<li>Weinreich, Uriel, William Labov and Marvin I. Herzog (1968) “Empirical Foundations for a Theory of Language Change,” Directions for Historical Linguistics, ed. by Winfred P. Lehmann and Yakov Malkiel, 95–188, University of Texas Press, Austin.</li>
+<li>文化庁 (2016)「平成27年度『国語に関する世論調査』の結果の概要」</li>
+</ul>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W={n:'にゃあ',m:'みゃあ'};
+// ねこ1ぴき。足もとの中心が (0,0)
+const cat=({v='w',old=0,big=0,rib=0,lab=''}={})=>`<g class="cat ${v} ${old?'old':''}"><ellipse cy="0" rx="34" ry="6" fill="#000" opacity=".18"/><g class="in">
+<path class="drk ${big?'tail':''}" d="M24-16C48-18 50-46 38-54" stroke-width="10"/>
+<path class="fur" d="M0-58C-20-58-29-32-29-15C-29-2-16 0 0 0S29-2 29-15C29-32 20-58 0-58Z"/><ellipse cy="-20" rx="17" ry="18" fill="#fff"/>
+<path class="fur" d="M-27-84L-29-113L-5-100ZM27-84L29-113L5-100Z"/><path fill="#ffb3c1" d="M-22-90L-24-105L-11-98ZM22-90L24-105L11-98Z"/>
+<ellipse class="fur" cy="-78" rx="32" ry="27"/><path class="drk" d="M0-103V-93M-9-101L-7-93M9-101L7-93" stroke-width="4"/>
+<ellipse cy="-68" rx="13" ry="9" fill="#fff"/><g class="${big?'eye':''}" fill="#16213a"><ellipse cx="-13" cy="-80" rx="4.5" ry="6"/><ellipse cx="13" cy="-80" rx="4.5" ry="6"/></g><circle cx="-11.500" cy="-82" r="1.600" fill="#fff"/><circle cx="14.500" cy="-82" r="1.600" fill="#fff"/>
+<path d="M-4-73H4L0-69Z" fill="#e5383b"/><path d="M-6-65Q-3-62 0-66Q3-62 6-65M-22-72L-38-75M-22-68L-38-66M22-72L38-75M22-68L38-66" fill="none" stroke="#16213a" stroke-width="2" stroke-linecap="round"/>
+<g class="gl" fill="none" stroke="#16213a" stroke-width="3"><circle cx="-13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><circle cx="13" cy="-79" r="10" fill="#fff" fill-opacity=".35"/><path d="M-3-79H3"/><path d="M-8-60L0-46L8-60Z" fill="#fff" stroke="none"/></g>
+${rib?'<path d="M0-50L-20-60V-40ZM0-50L20-60V-40Z" fill="#e5383b" stroke="#fff" stroke-width="2"/><circle cy="-50" r="5" fill="#e5383b" stroke="#fff" stroke-width="2"/>':''}
+${lab?`<text y="-13" style="font-size:19px;fill:#16213a">${lab}</text>`:''}</g></g>`;
+const at=(x,y,s,h,c='')=>`<g class="${c}" style="transform:translate(${x}px,${y}px) scale(${s})">${h}</g>`;
+const bub=(x,y,v,o='')=>`<g class="bub ${v}" style="transform:translate(${x}px,${y}px)"><g class="pop on" ${o}><path d="M-50-70H50Q66-70 66-54V-30Q66-14 50-14H12L0 4L-10-14H-50Q-66-14-66-30V-54Q-66-70-50-70Z"/><text y="-32">${W[v]}</text></g></g>`;
+const hop=g=>{if(calm)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+const seen=(id,f,th=.45)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:th});o.observe($(id))};
+
+// こえ
+const TTS='speechSynthesis' in self;
+const say=t=>{if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.15;const v=speechSynthesis.getVoices().find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>{b.hidden=!TTS;if(!TTS)b.style.display='none';b.addEventListener('click',()=>{if(speechSynthesis.speaking)speechSynthesis.cancel();else say(b.dataset.say)})});
+
+// ひょうし
+const house=(x,y,s,c)=>at(x,y,s,`<rect x="-60" y="-80" width="120" height="80" fill="#fff"/><rect x="20" y="-80" width="40" height="80" fill="#000" opacity=".1"/><path d="M-76-76L-66-150L-30-112H30L66-150L76-76Z" fill="${c}"/><path d="M30-112L66-150L76-76H22Z" fill="#000" opacity=".12"/><path d="M-18 0V-34Q-18-54 0-54T18-34V0Z" fill="#8a4b22"/><circle cx="-38" cy="-46" r="11" fill="#ffd43b"/><circle cx="40" cy="-46" r="11" fill="#ffd43b"/>`);
+const cl=(x,y,s)=>at(x,y,s,'<path d="M-70 0Q-90 0-90-18T-66-38Q-58-68-28-64Q-6-92 26-70Q58-74 62-42Q92-40 90-18T66 0Z" fill="#fff" opacity=".9"/>');
+const hc=[[330,520,1.25,'n',0,0],[480,500,.85,'m',0,1.5],[610,530,1.5,'w',0,3],[760,505,.85,'m',0,.8],[880,525,1.25,'n',1,2.3],[150,515,1.1,'m',0,2],[1050,515,1.1,'n',1,3.4]];
+$('hero').innerHTML=`<circle cx="735" cy="180" r="46" fill="#ffd43b"/>${cl(420,192,.75)}${cl(1050,200,.75)}${cl(140,200,.75)}<path class="far" d="M0 330Q180 200 420 300T820 270T1200 320V560H0Z"/>${house(300,335,.8,'#e5383b')}${house(560,320,.7,'#2f86de')}${house(930,325,.85,'#e5383b')}${house(80,345,.8,'#f5822a')}<path class="mid" d="M0 400Q260 320 600 390T1200 380V560H0Z"/><path class="near" d="M0 480Q300 440 640 475T1200 460V560H0Z"/>`
++hc.map(([x,y,s,v,o])=>at(x,y,s,cat({v,old:o,big:1}))).join('')
++hc.map(([x,y,s,v,o,d],i)=>bub(x,y-s*116-6,v=='w'?'m':v,`style="animation-delay:${d-3}s"`)).join('');
+
+// 1
+$('v1').innerHTML=`<circle cx="300" cy="640" r="330" fill="var(--g3)"/>`+[[165,'n'],[435,'m']].map(([x,v])=>`<g class="tap" tabindex="0" role="button" aria-label="${W[v]}" data-v="${v}">${at(x,372,2,cat({v,big:1}))}${bub(x,128,v)}</g>`).join('');
+const talk=g=>{const v=g.dataset.v,p=g.querySelector('.pop');hop(g.querySelector('.in'));p.classList.remove('on');p.getBoundingClientRect();p.classList.add('on');return v};
+$('v1').querySelectorAll('.tap').forEach(g=>{const f=()=>say(W[talk(g)]);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}})});
+seen('v1',()=>{const g=[...$('v1').querySelectorAll('.tap')];g.forEach((x,i)=>setTimeout(()=>talk(x),500+i*800))});
+
+// 2
+const SEQ={f:'mmnmmmmnmm',t:'nnmnnmnnmn'};
+const dots=(k,n)=>[...SEQ[k]].map((c,i)=>`<i class="${i<n?c:''}"></i>`).join('');
+$('v2').innerHTML=`<circle cx="300" cy="640" r="330" fill="var(--g3)"/>${at(175,356,1.95,cat({big:1}))}<g id="who"></g><g id="b2"></g><text x="175" y="396">シロ</text><text x="440" y="396" id="wn"></text>`;
+let T2=0;const shiro=$('v2').querySelector('.in');
+const who=k=>{$('who').innerHTML=k=='f'?at(440,356,1.5,cat({v:'m',big:1})):at(440,356,2.05,cat({v:'n',old:1,big:1}));$('wn').textContent=k=='f'?'ともだち':'せんせい'};
+const run2=(k,end)=>{clearInterval(T2);who(k);const el=$(k=='f'?'df':'dt');let i=0;el.innerHTML=dots(k,0);if(calm){el.innerHTML=dots(k,10);$('b2').innerHTML=bub(175,128,SEQ[k][9]);end&&end();return}
+T2=setInterval(()=>{const c=SEQ[k][i];$('b2').innerHTML=bub(175,128,c);hop(shiro);el.children[i].className=c;if(++i==10){clearInterval(T2);end&&setTimeout(end,1100)}},620)};
+who('f');$('b2').innerHTML=bub(175,128,'m');$('df').innerHTML=dots('f',0);$('dt').innerHTML=dots('t',0);
+let used2=0;$('b2f').onclick=()=>{used2=1;run2('f')};$('b2t').onclick=()=>{used2=1;run2('t')};
+seen('v2',()=>run2('f',()=>used2||run2('t')));
+
+// 3
+const C3=[];[[8,'こねこ'],[5,'おとな'],[2,'おとしより']].forEach(([n],r)=>{for(let i=0;i<10;i++)C3.push({r,i,v:i<n?'m':'n'})});
+const ord=C3.map((_,i)=>(i*11+4)%30);
+$('v3').innerHTML=`<g id="l3" class="mv">${['こねこ','おとな','おとしより'].map((t,r)=>`<text x="16" y="${62+r*132}" style="text-anchor:start;font-size:26px">${t}：みゃあ ${[8,5,2][r]}ひき</text>`).join('')}</g>`+C3.map(c=>`<g class="mv c3">${cat({v:c.v,old:c.r==2})}</g>`).join('');
+const g3=[...$('v3').querySelectorAll('.c3')];let s3=0;
+const lay3=()=>{$('l3').style.opacity=s3;g3.forEach((g,k)=>{const c=C3[k],o=ord[k],sc=[.4,.56,.54][c.r];const x=s3?42+c.i*57:50+(o%6)*98+((o*7)%5)*7-14,y=s3?142+c.r*132:92+Math.floor(o/6)*76+((o*5)%4)*6;g.style.transitionDelay=calm?'0s':(k%10)*45+'ms';g.style.transform=`translate(${x}px,${y}px) scale(${sc})`});$('b3').textContent=s3?'ばらばらに もどす':'ならべて かぞえる'};
+lay3();let used3=0;$('b3').onclick=()=>{used3=1;s3=s3?0:1;lay3()};seen('v3',()=>setTimeout(()=>{if(!used3){s3=1;lay3()}},2200));
+
+// 4
+const V=[
+{n:'ずっと おなじ',f:(c,s)=>s==2||s==4,r:[0,0],t:'「にゃあ」の ねこも「みゃあ」の ねこも、ずっと おなじくらい いるよ。',y:'ずっと同じ村。にゃあのねこも、みゃあのねこも、ずっと同じくらいいるよ。リボンのねこも、村も、変わらない。'},
+{n:'おおきくなると かわる',f:(c,s,t)=>[[0,2,3,4],[0,3],[3]][Math.min(2,Math.max(0,t-c))].includes(s),r:[1,0],t:'こねこは「みゃあ」が すき。おおきくなると「にゃあ」に かわるよ。でも、つぎの こねこが また「みゃあ」と いうから、むらは かわらない。',y:'大きくなると変わる村。子ねこは、みゃあが好き。大きくなると、にゃあに変わるよ。でも、次の子ねこがまた、みゃあと言うから、村は変わらない。'},
+{n:'うまれたときに きまる',f:(c,s)=>({'-2':[],'-1':[1],0:[0,2,4],1:[0,1,2,4],2:[0,1,2,3,4]})[c].includes(s),r:[0,1],t:'ねこは ずっと おなじ いいかた。でも、あとから うまれた こねこほど「みゃあ」が おおい。だから むらが かわっていくよ。',y:'生まれたときに決まる村。ねこは、ずっと同じ言い方。でも、後から生まれた子ねこほど、みゃあが多い。だから、村が変わっていくよ。'},
+{n:'みんな いっしょに かわる',f:(c,s,t)=>[[4],[0,2,4],[0,1,2,3,4]][t].includes(s),r:[1,1],t:'こねこも、おとなも、おとしよりも、みんな いっしょに「みゃあ」に かわっていくよ。',y:'みんな一緒に変わる村。子ねこも、大人も、お年寄りも、みんな一緒に、みゃあに変わっていくよ。'}];
+const SL=[[-50,160],[50,160],[0,262],[-50,364],[50,364]],C4=[];
+for(let c=-2;c<=2;c++)for(let s=0;s<5;s++)C4.push({c,s});
+C4.sort((a,b)=>SL[a.s][1]-SL[b.s][1]);
+$('v4').innerHTML=`<path d="M0 0H200V400H0Z" fill="var(--g1)"/><path d="M400 0H600V400H400Z" fill="var(--g1)"/>${['こねこ','おとな','おとしより'].map((t,i)=>`<text x="${100+i*200}" y="40">${t}</text>`).join('')}<path d="M182 24L206 34L182 44ZM382 24L406 34L382 44Z" fill="var(--red)"/>`
++C4.map(({c,s})=>`<g class="mv c4">${c==0&&s==2?'<ellipse cy="0" rx="52" ry="14" fill="#ffd43b"/>':''}${cat({v:'n',rib:c==0&&s==2,lab:'にゃ'})}</g>`).join('');
+const g4=[...$('v4').querySelectorAll('.c4')];let vil=2,t4=0,T4=0,mx=0;
+const TN=['いま','つぎの じだい','その つぎ'];
+const cnt=(v,t)=>{let k=0;for(let a=0;a<3;a++)for(let s=0;s<5;s++)k+=V[v].f(t-a,s,t)?1:0;return k};
+const draw4=()=>{const v=V[vil];g4.forEach((g,k)=>{const {c,s}=C4[k],a=t4-c,[x,y]=SL[s],on=a>=0&&a<=2,w=v.f(c,s,t4)?'m':'n',e=g.querySelector('.cat'),was=e.classList.contains('m')?'m':'n';
+g.style.transform=on?`translate(${100+a*200+x}px,${y}px) scale(${[.56,.8,.78][a]})`:a<0?`translate(-60px,${y}px) scale(.1)`:`translate(680px,${y}px) scale(.6)`;g.style.opacity=on?1:0;
+e.classList.toggle('old',a>=2);e.classList.toggle('m',w=='m');e.classList.toggle('n',w=='n');e.querySelector('text').textContent=w=='m'?'みゃ':'にゃ';if(on&&t4&&was!=w)setTimeout(()=>hop(e.querySelector('.in')),calm?0:900)});
+$('his').innerHTML=TN.map((n,t)=>{const k=cnt(vil,t);return `<div>${n}<span role="img" aria-label="${t<=mx?`みゃあが${k}ひき、にゃあが${15-k}ひき`:'まだ わからない'}">${Array.from({length:15},(_,i)=>`<i class="${t<=mx?(i<k?'m':'n'):''}"></i>`).join('')}</span></div>`}).join('');
+$('tx4').textContent=v.t;$('say4').dataset.say=v.y;const d=mx==2;$('r1').textContent=d?(v.r[0]?'かわった！':'おなじ'):'？';$('r2').textContent=d?(v.r[1]?'かわった！':'おなじ'):'？';
+$('b4').textContent=t4==2?'もういちど':'じかんを すすめる';[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==vil))};
+const next4=()=>{if(t4==2){t4=0;mx=0}else mx=Math.max(mx,++t4);draw4()};
+const auto4=()=>{clearInterval(T4);if(calm)return;T4=setInterval(()=>{if(t4<2)next4();if(t4==2)clearInterval(T4)},2600)};
+$('tabs').innerHTML=V.map((v,i)=>`<button id="tab${i}" aria-pressed="false">${v.n}</button>`).join('');
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>{vil=i;t4=0;mx=0;draw4();auto4()});
+$('b4').onclick=()=>{clearInterval(T4);const w=t4==2;next4();if(w)auto4()};draw4();seen('v4',auto4);
+
+// 5
+$('g3').innerHTML=[['16〜19さい',57,6,37],['40だい',48,13,39],['70さいから',34,9,55]].map(([t,m,b,n])=>`<div><h3>${t}</h3><div class="pp" role="img" aria-label="100人のうち、これますか${m}人、どちらも使う${b}人、こられますか${n}人">${Array.from({length:100},(_,i)=>`<i style="--i:${i}" class="${i<m?'m':i<m+b?'b':i<m+b+n?'n':'x'}"></i>`).join('')}</div><strong>${m}にん</strong></div>`).join('');
+seen('s5',()=>$('s5').classList.add('go'),.25);
+
+// クイズ
+const Q=[['「にゃあ」と「みゃあ」。まちがいは どっち？',['にゃあ','みゃあ','どっちも まちがいじゃない'],2,'せいかい！ どっちも「こんにちは」だよ。'],
+['めちゃくちゃに みえる ことば。どうすると きまりが みえる？',['ねむる','かぞえる','にげる'],1,'せいかい！ わけて ならべて かぞえると、みえてくるよ。'],
+['ねこは ずっと おなじ。でも むらは かわる。どの むら？',['ずっと おなじ','うまれたときに きまる','おおきくなると かわる'],1,'せいかい！ あとから うまれた こねこが、むらを かえるんだね。']];
+$('quiz').innerHTML=Q.map(([q,a],i)=>`<div class="q"><p>${q}</p><div class="btns">${a.map((t,j)=>`<button id="q${i}${j}" data-q="${i}" data-a="${j}">${t}</button>`).join('')}</div><output id="o${i}"></output></div>`).join('');
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q],ok=b.dataset.a==q[2];b.className=ok?'ok':'no';$('o'+b.dataset.q).textContent=ok?q[3]:'おしい！ もういちど えらんでね。';if(ok)hop(b)});
+}
+</script>
+</body>
+</html>
