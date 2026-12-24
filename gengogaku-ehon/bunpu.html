@@ -83,7 +83,7 @@ svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru 
 <p>ちずの うえでは、<b>けいさん</b>も できる！</p>
 <div class="btns"><button id="u4b0">けいさんする</button></div>
 <p id="u4t" aria-live="polite" style="min-height:5.7em"></p>
-<button class="say" data-say="ことばの足し算、引き算。王様、引く、男、足す、女。すると、女王。人工知能も、このやり方で、たくさんの文を読んで、ことばを覚えているよ。">こえで きく</button></div></section>
+<button class="say" data-say="ことばの足し算、引き算。王様、引く、男、足す、女。すると、女王。人工知能も、たくさんの文を読んで、ことばの場所を覚えているよ。">こえで きく</button></div></section>
 
 <section class="quiz"><h2>クイズ</h2><div id="quiz"></div></section>
 <footer class="ad"><h2>おとなの かたへ</h2>
@@ -91,7 +91,7 @@ svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru 
 <dl><dt>「ポポン」って なに？</dt><dd>未知語の意味を文脈から推測する例。「語はその付き合いで分かる」という趣旨の Firth（1957）や、Harris（1954）の分布の考え方にさかのぼります。</dd>
 <dt>かぞえる</dt><dd>共起行列。各行が、その語のベクトルになります。表の数字は、画面に出る10の例文を数えたものです。</dd>
 <dt>ことばの ちず</dt><dd>意味空間。ベクトルどうしの近さ（余弦類似度など）で意味の近さを測ります。図の配置は説明用で、実際の計算結果ではありません。</dd>
-<dt>たしざん ひきざん</dt><dd>単語埋め込みの類推（Mikolov et al. 2013）。いつもきれいに成り立つわけではなく、学習データの偏りも映します。</dd></dl>
+<dt>たしざん ひきざん</dt><dd>単語埋め込みの類推（Mikolov et al. 2013）。計算に使った三つの語は、答えの候補から外すのがふつうです。いつもきれいに成り立つわけではなく、学習データの偏りも映します。</dd></dl>
 <h3>文献</h3><ul><li>Boleda, Gemma (2020) “Distributional Semantics and Linguistic Theory,” Annual Review of Linguistics 6, 213–234.</li><li>Firth, John R. (1957) “A Synopsis of Linguistic Theory, 1930–1955,” Studies in Linguistic Analysis, 1–32, Blackwell, Oxford.</li><li>Harris, Zellig S. (1954) “Distributional Structure,” Word 10, 146–162.</li><li>Mikolov, Tomas, Wen-tau Yih and Geoffrey Zweig (2013) “Linguistic Regularities in Continuous Space Word Representations,” Proceedings of NAACL-HLT 2013, 746–751.</li></ul></footer>
 <script>
 {
@@ -160,7 +160,7 @@ const MP=[['ねこ',110,110,0],['いぬ',190,180,0],['うさぎ',90,230,0],['り
 V('u3','<rect x="10" y="10" width="580" height="480" rx="26" fill="var(--pn)" stroke="var(--ink)" stroke-width="4"/><g id="u3l"></g>'+MP.map(([t,x,y,g],i)=>`<g id="w3${i}" transform="translate(${x} ${y+22})" style="transition:opacity .5s"><g transform="scale(.82)">${blk(t,MC[g])}</g></g>`).join(''));
 pick('u3',k=>{const c=MP[k*3];MP.forEach((m,i)=>$('w3'+i).style.opacity=m[3]==k?1:.25);$('u3l').innerHTML=pop(`<circle cx="${[128,444,268][k]}" cy="${[168,152,408][k]}" r="${[126,130,122][k]}" fill="${MC[k]}" opacity=".22"/>`);D('u3',['「<b>ねこ</b>」の ちかくには「いぬ」「うさぎ」。どうぶつの まち！','「<b>りんご</b>」の ちかくには「みかん」「バナナ」。くだものの まち！','「<b>でんしゃ</b>」の ちかくには「バス」「くるま」。のりものの まち！'][k])},1,2800);
 V('u4','<rect x="10" y="10" width="580" height="420" rx="26" fill="var(--pn)" stroke="var(--ink)" stroke-width="4"/><g id="u4l"></g>'+[['おとこ',120,380,BL],['おんな',300,300,RD],['おうさま',270,170,BL]].map(([t,x,y,c])=>`<g transform="translate(${x} ${y})">${blk(t,c)}</g>`).join('')+'<g id="u4g"></g>');
-const T4=['「おとこ」から「おんな」への やじるし。','「おうさま」から、<b>おなじ やじるし</b>を ひくと……','「<b>じょおう</b>」に ついた！ おうさま − おとこ ＋ おんな ＝ じょおう。AI（じんこうちのう）も、こうやって ことばを おぼえているよ。'],ar=(x,y,c)=>`<path d="M${x} ${y}L${x+104} ${y-48}M${x+76} ${y-54}L${x+106} ${y-49}L${x+92} ${y-22}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const T4=['「おとこ」から「おんな」への やじるし。','「おうさま」から、<b>おなじ やじるし</b>を ひくと……','「<b>じょおう</b>」に ついた！ おうさま − おとこ ＋ おんな ＝ じょおう。AI（じんこうちのう）も、たくさんの ぶんを よんで、ことばの ばしょを おぼえているよ。'],ar=(x,y,c)=>`<path d="M${x} ${y}L${x+104} ${y-48}M${x+76} ${y-54}L${x+106} ${y-49}L${x+92} ${y-22}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
 step('u4',i=>{$('u4l').innerHTML=ar(150,302,'#e5383b')+(i?pop(ar(330,96,'#e5383b')):'');$('u4g').innerHTML=i>1?pop(`<g transform="translate(478 96)">${blk('じょおう',RD)}</g>`):'';D('u4',T4[i])},2,['けいさんする','はじめから'],2,2600);
 
 $('hero').innerHTML=hro([[600,1.8,'n'],[215,1.3,'w'],[985,1.3,'k']],[[420,300,'あまい',RD,-6],[780,300,'むく',GR,6],[600,170,'ポポン',YE,0,230,46]],`<path d="M440 250L540 170M760 250L660 170" stroke="var(--ink)" stroke-width="6" stroke-dasharray="3 13" stroke-linecap="round"/>`);

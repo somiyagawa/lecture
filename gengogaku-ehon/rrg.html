@@ -159,9 +159,9 @@ $('vr2').innerHTML=gnd(1000)+`<g transform="translate(160 300)">${chair}</g>${tx
 const B2=[[['シロが',BL],['さかなを',RD],['たべた',YE]],[['さかなが',RD],['シロに',BL],['たべられた',YE]]];
 pick('r2',k=>{put('v0',k?430:160,k?300:158);put('v1',k?160:430,k?156:300);const a=B2[k],ws=a.map(b=>[...b[0]].length*34+34),W=ws.reduce((p,c)=>p+c+8,-8),z=Math.min(1,590/W);let x=-W/2;$('w2').innerHTML=pop(`<g transform="translate(300 440) scale(${z})">${a.map((b,i)=>{const c=x+ws[i]/2;x+=ws[i]+8;return `<g transform="translate(${c} 0)">${blk(b[0],b[1])}</g>`}).join('')}</g>`)},1,3200);
 // 3
-const P3=[['たべ',RD,130,''],['てい',RD,96,'つづいている（しんに つく）'],['なかっ',YE,120,'ちがうよ（なかの かわに つく）'],['た',BL,76,'むかしの こと（そとの かわに つく）'],['？',BL,76,'きいているよ（いちばん そと）']];
+const P3=[['たべ',RD,130,''],['てい',RD,96,'つづいている（しんに つく）'],['なかっ',YE,120,'ちがうよ（なかの かわに つく）'],['た',BL,76,'むかしの こと（ぶん ぜんたいに つく）'],['？',BL,76,'きいているよ（いちばん そと）']];
 $('vr3').innerHTML=[[290,170,BL],[214,122,YE],[136,76,RD]].map(([a,b,c],i)=>`<ellipse id="y${2-i}" cx="300" cy="180" rx="${a}" ry="${b}" fill="${c}" stroke="#fff" stroke-width="6" style="transition:opacity .6s"/>`).join('')+tx(300,196,'たべる',42,'fill:#fff')+`<g id="w3"></g>`;
-const T3=['まずは「たべ」。','「<b>てい</b>」：ずっと つづいている。しんの すぐ そば。','「<b>なかっ</b>」：そうじゃない。なかの かわに つく。','「<b>た</b>」：むかしの こと。そとの かわに つく。','「<b>？</b>」：きいているよ。いちばん そと。'];
+const T3=['まずは「たべ」。','「<b>てい</b>」：ずっと つづいている。しんの すぐ そば。','「<b>なかっ</b>」：そうじゃない。なかの かわに つく。','「<b>た</b>」：むかしの こと。ぶん ぜんたいに つく。','「<b>？</b>」：きいているよ。いちばん そと。'];
 step('r3',i=>{[1,2].forEach(j=>$('y'+j).style.opacity=i>=[0,2,3][j]?1:0);const a=P3.slice(0,i+1),W=P3.reduce((p,c)=>p+c[2]+6,-6);let x=300-W/2;$('w3').innerHTML=a.map((p,j)=>{const c=x+p[2]/2;x+=p[2]+6;const b=`<g transform="translate(${c} 470)">${blk(p[0],p[1],p[2],38)}</g>`;return j==i?pop(b):b}).join('');$('r3t').innerHTML=T3[i]},4,['ひとつ つける','はじめから'],4,2400);
 // 4
 $('vr4').innerHTML=`<rect x="0" y="0" width="600" height="330" rx="20" fill="#16213a"/><path d="M0 290H600V310Q600 330 580 330H20Q0 330 0 310Z" fill="#5b3a24"/><g id="lt" class="mv"><path d="M-34-292L-118 0A118 26 0 0 0 118 0L34-292Z" fill="#fff3b0" opacity=".9"/></g><g id="n0" style="transition:opacity .6s">${at(190,296,1.25,cat({v:'w',big:1}))}</g><g id="n1" style="transition:opacity .6s"><g transform="translate(400 292)">${fish()}</g></g><g id="w4"></g>`;

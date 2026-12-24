@@ -71,7 +71,7 @@ svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru 
 <p>ことばは、なんども なんども つかわれると、いしころみたいに <b>まるく ちいさく</b> なる。</p>
 <div class="btns"><button id="b2b0">ころがす</button></div>
 <p id="b2t" aria-live="polite" style="min-height:5.7em"></p>
-<button class="say" data-say="ことばは、何度も何度も使われると、石ころみたいに、丸く小さくなる。しまう、は、片付けること。食べてしまう、は、全部食べること。食べちゃう、は、もっと短くなったね。">こえで きく</button></div></section>
+<button class="say" data-say="ことばは、何度も何度も使われると、石ころみたいに、丸く小さくなる。しまう、は、もともと、おしまいにすること。食べてしまう、は、全部食べること。食べちゃう、は、もっと短くなったね。">こえで きく</button></div></section>
 <section class="sc" id="b3"><div class="st"><svg id="vb3" viewBox="0 0 600 420" role="img" aria-label="せかいの「いく」"></svg></div>
 <div class="tx"><h2>せかいの「いく」</h2>
 <p>「いく」という ことばは、せかいの あちこちで <b>おなじ さか</b>を ころがっている。</p>
@@ -89,10 +89,10 @@ svg text.cp,.cp{font-family:"Noto Sans Coptic","Zen Maru Gothic","Hiragino Maru 
 <footer class="ad"><h2>おとなの かたへ</h2>
 <p>文法化は、内容語（名詞や動詞）が、助動詞・接辞などの文法的な要素に変わっていく変化です。</p>
 <dl><dt>「みる」は めで みる？</dt><dd>意味の漂白（bleaching）と一般化。視覚動詞「見る」が、試行を表す補助動詞「〜てみる」になりました。</dd>
-<dt>ころころ ちいさく なる</dt><dd>音の縮約（erosion）と形の結びつきの強まり。しまう → 〜てしまう → 〜ちゃう。</dd>
+<dt>ころころ ちいさく なる</dt><dd>音の縮約（erosion）と形の結びつきの強まり。しまう → 〜てしまう → 〜ちゃう。本動詞の「しまう」には「終わりにする」と「片づける」の意味があり、「〜てしまう」の完了の意味は前者につながります。</dd>
 <dt>せかいの「いく」</dt><dd>多くの言語で見られる経路 GO &gt; FUTURE。英語 be going to → gonna。コプト語の未来の <span class="cp">ⲛⲁ</span>- は、後期エジプト語の「行く」（nꜥj）にさかのぼります。例は <span class="cp">ϥⲛⲁⲥⲱⲧⲙ</span>「彼は聞くだろう」。日本語の「〜ていく」は変化の進行を表します。</dd>
 <dt>「みて みる」</dt><dd>重層化（layering）と分岐（divergence）。新旧の用法が同時に存在します。内容語から機能語へという一方向性は強い傾向ですが、反例（脱文法化）も報告されています。</dd></dl>
-<h3>文献</h3><ul><li>Bybee, Joan, Revere Perkins and William Pagliuca (1994) The Evolution of Grammar, University of Chicago Press, Chicago.</li><li>Hopper, Paul J. (1991) “On Some Principles of Grammaticization,” Approaches to Grammaticalization 1, ed. by Elizabeth Closs Traugott and Bernd Heine, 17–35, John Benjamins, Amsterdam.</li><li>Hopper, Paul J. and Elizabeth Closs Traugott (2003) Grammaticalization, 2nd ed., Cambridge University Press, Cambridge.</li><li>Kuteva, Tania, Bernd Heine, Bo Hong, Haiping Long, Heiko Narrog and Seongha Rhee (2019) World Lexicon of Grammaticalization, 2nd ed., Cambridge University Press, Cambridge.</li></ul></footer>
+<h3>文献</h3><ul><li>Bybee, Joan, Revere Perkins and William Pagliuca (1994) The Evolution of Grammar, University of Chicago Press, Chicago.</li><li>Hopper, Paul J. (1991) “On Some Principles of Grammaticization,” Approaches to Grammaticalization 1, ed. by Elizabeth Closs Traugott and Bernd Heine, 17–36, John Benjamins, Amsterdam.</li><li>Hopper, Paul J. and Elizabeth Closs Traugott (2003) Grammaticalization, 2nd ed., Cambridge University Press, Cambridge.</li><li>Kuteva, Tania, Bernd Heine, Bo Hong, Haiping Long, Heiko Narrog and Seongha Rhee (2019) World Lexicon of Grammaticalization, 2nd ed., Cambridge University Press, Cambridge.</li></ul></footer>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -152,7 +152,7 @@ const eye=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M
 V('b1',gnd(390)+at(158,388,1.3,cat({v:'n',big:1}))+tok('bf',fish())+'<g id="be"></g><g id="br"></g>');
 pick('b1',k=>{put('bf',k?258:470,k?344:384,k?.8:1);$('br').innerHTML=pop(rw(k?[['たべて',RD],['みる',PU]]:[['さかなを',RD],['みる',BL]],96));$('be').innerHTML=pop(k?bbl(158,222,'どんな|あじかな？','n'):eye(330,200)+`<path d="M396 224L440 292" stroke="var(--ink)" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round"/>`)},1,3000);
 V('b2',`<path d="M-600 126H130Q300 150 400 290T640 400H1200V1100H-600Z" fill="var(--gd)"/>`+tok('bz','<g id="bzi"></g>')+'<g id="bl"></g>');
-const T2=['「<b>しまう</b>」。はこの なかに かたづける こと。','「たべて <b>しまう</b>」。はこは もう いらない。「ぜんぶ おわる」という いみに なった。','「たべ<b>ちゃう</b>」。くっついて、みじかく なった！'];
+const T2=['「<b>しまう</b>」。もともとは「<b>おしまいに する</b>」こと。「おみせを しまう」みたいにね。','「たべて <b>しまう</b>」。ほかの ことばに ついて、「ぜんぶ おわる」という しるしに なった。','「たべ<b>ちゃう</b>」。くっついて、みじかく なった！'];
 step('b2',i=>{put('bz',[150,330,470][i],[124,244,378][i],[1.2,1,.8][i]);$('bzi').innerHTML=`<g transform="rotate(${[2,30,18][i]})">${rw([[['しまう',BL]],[['たべて',YE],['しまう',PU]],[['たべちゃう',RD]]][i],0,{x:0})}</g>`;D('b2',T2[i])},2,['ころがす','はじめから'],2,2800);
 const G3=[[['going to','いく'],['gonna','これから する'],'えいごの「going to」は、はじめは「〜へ いく」。それが「これから する」の しるしに なって、いまは「<b>gonna</b>」と ちぢむ ことも ある。'],[['むかしの「いく」',''],['ⲛⲁ','これから する'],'コプトごは、エジプトごの いちばん あたらしい すがた。むかしの「いく」が、「これから する」の しるし <b class="cp">ⲛⲁ</b>（な）に なった。'],[['いく','えきへ いく'],['ていく','さむく なって いく'],'にほんごの「いく」は、「さむく なって <b>いく</b>」みたいに、「だんだん かわる」の しるしに なった。']];
 V('b3','<g id="bg"></g>');
