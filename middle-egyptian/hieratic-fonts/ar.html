@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطوط هيراطيقية وديموطيقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Gentium Plus";src:url("../fonts/GentiumPlus-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gentium Plus";src:url("../fonts/GentiumPlus-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Egyptian Text";src:url("../fonts/EgyptianText.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#ebe6de);--mute:light-dark(#5f5950,#a59e93);
+  --rule:light-dark(#e3ded5,#2d2a26);--panel:light-dark(#f4f4f2,#1b1a19);
+  --red:light-dark(#ad231a,#f07a6c);--fai:light-dark(#0d4f55,#0b3337);--fai2:light-dark(#0b6670,#69c4cb);
+  --jp:"Noto Naskh Arabic","Amiri","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --lt:"Gentium Plus","Noto Serif",serif;--eg:"Egyptian Text",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--jp)}
+header{background:var(--fai);color:#f3f1ec;padding:56px 24px 44px}
+header .in,main{max-width:820px;margin:0 auto}
+header .kick{font-size:14px;letter-spacing:.12em;opacity:.8;margin:0 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 14px;font-weight:700}
+header p{margin:0;opacity:.92}
+.hg{font-family:var(--eg);font-size:44px;line-height:1;margin:0 0 18px;letter-spacing:.06em}
+main{padding:36px 24px 64px}
+h2{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:40px 0 14px}
+ol.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.toc li{border-bottom:1px solid var(--rule)}
+ol.toc a{display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:baseline;padding:14px 6px;color:inherit;text-decoration:none}
+ol.toc a:hover,ol.toc a:focus-visible{background:var(--panel);outline:none}
+ol.toc .no{color:var(--red);font-weight:700}
+ol.toc .tt{font-weight:600}
+ol.toc .ch{color:var(--mute);font-size:14px;white-space:nowrap}
+i.t{font-family:var(--lt);font-style:italic;font-weight:400}
+p.note,li.note{color:var(--mute);font-size:15px}
+a{color:var(--fai2)}
+@media (max-width:560px){ol.toc a{grid-template-columns:4.6em 1fr}ol.toc .ch{grid-column:2}}
+@font-face{font-family:Fmk;src:url("mk/MollerHieraticMK.woff2") format("woff2");font-display:swap}@font-face{font-family:Framesside;src:url("ramesside/MollerHieraticRamesside.woff2") format("woff2");font-display:swap}@font-face{font-family:Flate;src:url("late/MollerHieraticLate.woff2") format("woff2");font-display:swap}@font-face{font-family:F18;src:url("18/MollerHieratic18.woff2") format("woff2");font-display:swap}@font-face{font-family:Fsailor1115;src:url("sailor1115/SailorHieratic1115.woff2") format("woff2");font-display:swap}@font-face{font-family:SpgDem;src:url("demotic/SpiegelbergDemotic.woff2") format("woff2");font-display:swap}@font-face{font-family:SpgDem-ep;src:url("demotic/SpiegelbergDemotic-ep.woff2") format("woff2");font-display:swap}@font-face{font-family:SpgDem-lp;src:url("demotic/SpiegelbergDemotic-lp.woff2") format("woff2");font-display:swap}@font-face{font-family:SpgDem-ro;src:url("demotic/SpiegelbergDemotic-ro.woff2") format("woff2");font-display:swap}
+.fcard{border:1px solid var(--rule);border-radius:14px;padding:18px 22px;margin:18px 0}.fcard h3{margin:0;font-size:21px;line-height:1.5}.fcard h3 small{font-size:14px;font-weight:600;margin-inline-start:.6em}
+.fcard .per{margin:0;font-weight:700;color:var(--fai2)}.fcard p{margin:6px 0}.fcard .cap{font-size:15px}.fcard .bt{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 2px}
+.bt a{display:inline-block;padding:7px 18px;border:2px solid var(--fai2);border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}.bt a.dl{background:var(--fai);color:#f3f1ec;border-color:var(--fai)}
+.ln{direction:rtl;text-align:right;overflow-x:auto;margin-top:10px;overflow-y:hidden;padding:4px 0}.ln .h{direction:ltr;display:inline-block;transform:scaleX(-1);font-feature-settings:"ss02";font-size:clamp(28px,6vw,48px);line-height:1.4;text-align:left}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule)}.pl:first-of-type{border-top:0}.pl b{flex:none;width:10.6em;font-size:15px;line-height:1.5}.pl .ln{flex:1 1 0;min-width:0;margin-top:0}@media (max-width:640px){.pl{display:block;padding-top:8px}.pl .ln{padding-top:0}}
+.ln .dm{display:inline-block;font-family:SpgDem;font-feature-settings:"ss13" 1,"rlig" 1,"liga" 1;direction:rtl;unicode-bidi:bidi-override;font-size:clamp(28px,5.2vw,42px);line-height:1.6;padding:14px 0 12px;text-align:right}.pl .ln .dm{font-size:clamp(28px,4.7vw,40px)}
+bdi.nb{white-space:nowrap}
+.ovw{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}@media (prefers-color-scheme:dark){.ovw{filter:invert(.93) hue-rotate(180deg)}}
+pre{overflow-x:auto;padding:14px 18px;border-radius:10px;background:var(--panel);font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}header a{color:#f3f1ec}ol.st{padding-inline-start:1.4em}ol.st li{margin:6px 0}
+h1{word-break:auto-phrase}main{max-width:920px}header .in{max-width:920px}
+</style>
+<style id="contact-css">p.contact{margin:12px 0 0;color:inherit;font-weight:600}p.contact a{color:inherit;text-decoration:underline}</style></head>
+<body>
+<header><div class="in">
+  <p class="kick" dir="ltr">HIERATIC AND DEMOTIC FONTS</p>
+  <h1>خطوط هيراطيقية وديموطيقية</h1>
+  <p>الهيراطيقية هي الكتابة التي كان الكتبة يخطّونها بالفرشاة على البردي، وهي هنا خطوط رقمية، لكل عصر خطّه. نُقلت أشكال العلامات عن جداول <bdi class="nb">G. Möller</bdi> وعن لوحات المخطوطات، وكلها مصادر انتهت حقوق نشرها. وإلى جانبها خطوط ديموطيقية لثلاثة عصور. وجميعها متاحة للاستخدام مجانًا <bdi>(SIL Open Font License 1.1)</bdi>.</p>
+  <p style="margin:14px 0 0;font-size:15px"><a href="./" lang="ja">日本語</a>　<a href="en.html" lang="en">English</a>　<a href="../ar/">فهرس دروس المصرية الوسطى</a></p>
+</div></header>
+<main>
+  <h2>العصور جنبًا إلى جنب</h2>
+  <p>كيف تغيَّرت العلامات نفسها من الدولة الوسطى إلى عصر الرعامسة ثم العصر المتأخر، ثم في الديموطيقية في ثلاثة عصور.</p>
+  <a href="Hieratic-and-Demotic-by-period-ar.png"><img class="ovw" src="overview-ar.webp" width="1600" height="2604" alt="العصور جنبًا إلى جنب"></a>
+  <p class="bt"><a href="Hieratic-and-Demotic-by-period-ar.png" download>صورة كبيرة (PNG)</a></p>
+  <section class="fcard" id="mk"><p class="per">الدولة الوسطى</p><h3><bdi>Möller Hieratic MK</bdi><small>الإصدار 0.8</small></h3><div class="ln"><span class="h" style="font-family:Fmk" lang="egy-Egyh">𓊹<wbr>𓏤<wbr>𓏥<wbr>𓎟<wbr>𓆷<wbr>𓄿<wbr>𓏛<wbr>𓅱<wbr>𓂝<wbr>𓂋𓐰𓏏<wbr>𓂾<wbr>𓂻𓐰𓏥<wbr>𓏏𓐰𓈖</span></div><div class="ln"><span class="h" style="font-family:Fmk" lang="egy-Egyh">𓎛<wbr>𓊵𓐰𓏏𓐱𓊪<wbr>𓎢<wbr>𓂝𓐰𓎢<wbr>𓅱<wbr>𓀀<wbr>𓂋<wbr>𓄚𓐰𓈖<wbr>𓏌<wbr>𓏲<wbr>𓉐</span></div><p class="cap">«قصة سنوحي»، <bdi class="nb">B 156–157 (P. Berlin 3022)</bdi>: «أيُّها الإله الذي قدَّر هذا الهروب، أيًّا كنت، كن رحيمًا وأعِدني إلى مقرّ الحكم!»</p><p>يعتمد أساسًا على خط كاتب «قصة سنوحي» <bdi class="nb">(P. Berlin 3022)</bdi>، مع بردية بريس وبرديات اللاهون وبردية بولاق 18. العلامات ذات الشكل الخاص: 714؛ العلامات المتصلة <bdi class="nb">(ligatures)</bdi>: 170.</p><p class="bt"><a class="dl" href="download/MollerHieraticMK.zip" download>تنزيل <bdi class="nb">(zip, 3.8 MB)</bdi></a><a href="mk/">جميع العلامات (باليابانية)</a></p></section><section class="fcard" id="ramesside"><p class="per">الدولة الحديثة، عصر الرعامسة</p><h3><bdi>Möller Hieratic Ramesside</bdi><small>الإصدار 0.31</small></h3><div class="ln"><span class="h" style="font-family:Framesside" lang="egy-Egyh">𓇋<wbr>𓂋<wbr>𓅓<wbr>𓈖𓐰𓏏<wbr>𓏲<wbr>𓆑<wbr>𓐍𓐰𓂋<wbr>𓏏<wbr>𓏲<wbr>𓌢<wbr>𓀀<wbr>𓏻<wbr>𓈖<wbr>𓌡𓐰𓂝<wbr>𓏤<wbr>𓅐<wbr>𓏏𓐰𓏏<wbr>𓁐<wbr>𓈖<wbr>𓌡𓐰𓂝<wbr>𓏤<wbr>𓇋<wbr>𓏏𓐰𓆑<wbr>𓀀</span></div><div class="ln"><span class="h" style="font-family:Framesside" lang="egy-Egyh">𓇋<wbr>𓈖𓐰𓊪<wbr>𓏲<wbr>𓅆<wbr>𓂋𓐰𓈖<wbr>𓀁<wbr>𓅯<wbr>𓄿<wbr>𓉻𓐰𓏛<wbr>𓇋<wbr>𓏲<wbr>𓅡<wbr>𓏤<wbr>𓏏𓐰𓏐𓐱𓏒𓐰𓏥<wbr>𓅆<wbr>𓂋𓐰𓈖<wbr>𓀁<wbr>𓅯<wbr>𓄿<wbr>𓈙𓐰𓂋<wbr>𓇋<wbr>𓏲<wbr>𓅪</span></div><p class="cap">مطلع «قصة الأخوين» <bdi class="nb">(P. d’Orbiney 1,1)</bdi>: «يُحكى أنه كان هناك أخوان من أمٍّ واحدة وأبٍ واحد، اسم الأكبر أنوبيس واسم الأصغر باتا»</p><p>يعتمد أساسًا على خط الكاتب إننا <bdi class="nb">(Ennene)</bdi> في «قصة الأخوين» <bdi class="nb">(P. d’Orbiney)</bdi> وغيرها، مع برديات أخرى من عصر الرعامسة. العلامات ذات الشكل الخاص: 716؛ العلامات المتصلة <bdi class="nb">(ligatures)</bdi>: 126.</p><p class="bt"><a class="dl" href="download/MollerHieraticRamesside.zip" download>تنزيل <bdi class="nb">(zip, 3.8 MB)</bdi></a><a href="ramesside/">جميع العلامات (باليابانية)</a></p></section><section class="fcard" id="late"><p class="per">العصر المتأخر</p><h3><bdi>Möller Hieratic Late</bdi><small>الإصدار 0.31</small></h3><div class="ln"><span class="h" style="font-family:Flate" lang="egy-Egyh">𓆣<wbr>𓂋𓐰𓏛<wbr>𓎝<wbr>𓎛𓐰𓏛<wbr>𓉻<wbr>𓉐<wbr>𓉐<wbr>𓋹<wbr>𓍑<wbr>𓋴<wbr>𓂝𓐰𓈎<wbr>𓏲<wbr>𓏛𓐰𓏥</span></div><div class="ln"><span class="h" style="font-family:Flate" lang="egy-Egyh">𓂋<wbr>𓅯<wbr>𓄿<wbr>𓇋<wbr>𓇋<wbr>𓆑<wbr>𓏶<wbr>𓅓<wbr>𓀁<wbr>𓈖<wbr>𓋴<wbr>𓆑<wbr>𓇳<wbr>𓏤</span></div><p class="cap"><bdi class="nb">P. Vandier</bdi>، الوجه <bdi class="nb">1,3</bdi>: «(ذات ليلة) حدث أن الفرعون، له الحياة والازدهار والصحة، أضاف طعامًا إلى طعام أمسه»</p><p>يعتمد أساسًا على لفائف المومياء <bdi class="nb">P. Berlin 3073</bdi> (الأسرة الثلاثون)، مع وثائق من الأسرة السادسة والعشرين إلى الأسرة الثلاثين. العلامات ذات الشكل الخاص: 716؛ العلامات المتصلة <bdi class="nb">(ligatures)</bdi>: 72.</p><p class="bt"><a class="dl" href="download/MollerHieraticLate.zip" download>تنزيل <bdi class="nb">(zip, 3.5 MB)</bdi></a><a href="late/">جميع العلامات (باليابانية)</a></p></section><section class="fcard" id="18"><p class="per">أوائل الأسرة الثامنة عشرة</p><h3><bdi>Möller Hieratic 18</bdi><small>الإصدار 0.92</small></h3><div class="ln"><span class="h" style="font-family:F18" lang="egy-Egyh">𓇋<wbr>𓏲𓐰𓆑<wbr>𓂋‍𓐍<wbr>𓏛<wbr>𓋭𓐰𓊃<wbr>𓍢𓐰𓂡<wbr>𓁶<wbr>𓏤<wbr>𓎛<wbr>𓋴<wbr>𓈎<wbr>𓏴𓐰𓂡</span></div><p class="cap">بردية وستكار <bdi class="nb">7,4</bdi>: «إنه يعرف كيف يعيد وصل رأس مقطوع»</p><p>أشكال العلامات في بردية وستكار وبردية إيبرس. العلامات ذات الشكل الخاص: 714؛ العلامات المتصلة <bdi class="nb">(ligatures)</bdi>: 183.</p><p class="bt"><a class="dl" href="download/MollerHieratic18.zip" download>تنزيل <bdi class="nb">(zip, 13.5 MB)</bdi></a><a href="18/">جميع العلامات (باليابانية)</a></p></section><section class="fcard" id="sailor1115"><p class="per">كاتب واحد من الدولة الوسطى</p><h3><bdi>Sailor Hieratic 1115</bdi><small>الإصدار 0.7</small></h3><div class="ln"><span class="h" style="font-family:Fsailor1115" lang="egy-Egyh">𓂋𓐰𓈙<wbr>𓂉<wbr>𓀁‍𓅱<wbr>𓏭<wbr>𓋴<wbr>𓆓𓐳𓂧<wbr>𓀁<wbr>𓂧‍𓊪‍𓏏<wbr>𓄓<wbr>𓀁<wbr>𓈖‍𓆑‍𓊃‍𓈖‍𓏕‍𓂻<wbr>𓐍𓐰𓏏<wbr>𓏛𓐰𓏥<wbr>𓍋<wbr>𓅓𓐰𓂋<wbr>𓅪</span></div><p class="cap">«الملاح الغريق»، السطر 124: «ما أسعد من يحكي ما ذاقه، بعد أن مرَّت الشدائد!»</p><p>خط كاتب «قصة الملاح الغريق» <bdi class="nb">(P. Hermitage 1115)</bdi>، بعلاماته المتصلة ووصلات الكتابة في الأعمدة الرأسية. العلامات ذات الشكل الخاص: 714؛ العلامات المتصلة <bdi class="nb">(ligatures)</bdi>: 607.</p><p class="bt"><a class="dl" href="download/SailorHieratic1115.zip" download>تنزيل <bdi class="nb">(zip, 6.0 MB)</bdi></a><a href="sailor1115/">جميع العلامات (باليابانية)</a></p></section><section class="fcard" id="demotic-periods"><p class="per">الديموطيقية: ثلاثة عصور</p><h3><bdi>Spiegelberg Demotic Early Ptolemaic / Late Ptolemaic / Roman</bdi><small>الإصدار 0.2</small></h3><div class="pl"><b>العصر البطلمي المبكر</b><div class="ln"><span class="dm" style="font-family:SpgDem-ep" lang="egy-Egyd">𓊪1𓐰𓄡𓃭𓀁‌<wbr>𓇋𓇋𓏲‌<wbr>𓏏𓐰𓄿‌<wbr>𓊪1𓐰𓉐𓏤𓈗𓏤1𓈘𓐰𓈇𓅆‌<wbr>𓅯𓄿‌<wbr>𓇾𓐰𓏤@‌<wbr>𓏏𓐰𓄿‌<wbr>𓇽𓄿1𓉐𓏤𓏏𓀐‌<wbr>𓈖𓐰𓄿‌<wbr>𓏏𓐰°𓍯𓍯𓊌1𓏪‌<wbr>𓈖𓐰𓄿‌<wbr>𓇋𓇋𓏲𓅓𓏤1𓈘𓐰𓈇𓏪</span></div></div><div class="pl"><b>العصر البطلمي المتأخر</b><div class="ln"><span class="dm" style="font-family:SpgDem-lp" lang="egy-Egyd">𓊪1𓐰𓄡𓃭𓀁‌<wbr>𓇋𓇋𓏲‌<wbr>𓏏𓐰𓄿‌<wbr>𓊪1𓐰𓉐𓏤𓈗𓏤1𓈘𓐰𓈇𓅆‌<wbr>𓅯𓄿‌<wbr>𓇾𓐰𓏤@‌<wbr>𓏏𓐰𓄿‌<wbr>𓇽𓄿1𓉐𓏤𓏏𓀐‌<wbr>𓈖𓐰𓄿‌<wbr>𓏏𓐰°𓍯𓍯𓊌1𓏪‌<wbr>𓈖𓐰𓄿‌<wbr>𓇋𓇋𓏲𓅓𓏤1𓈘𓐰𓈇𓏪</span></div></div><div class="pl"><b>العصر الروماني</b><div class="ln"><span class="dm" style="font-family:SpgDem-ro" lang="egy-Egyd">𓊪1𓐰𓄡𓃭𓀁‌<wbr>𓇋𓇋𓏲‌<wbr>𓏏𓐰𓄿‌<wbr>𓊪1𓐰𓉐𓏤𓈗𓏤1𓈘𓐰𓈇𓅆‌<wbr>𓅯𓄿‌<wbr>𓇾𓐰𓏤@‌<wbr>𓏏𓐰𓄿‌<wbr>𓇽𓄿1𓉐𓏤𓏏𓀐‌<wbr>𓈖𓐰𓄿‌<wbr>𓏏𓐰°𓍯𓍯𓊌1𓏪‌<wbr>𓈖𓐰𓄿‌<wbr>𓇋𓇋𓏲𓅓𓏤1𓈘𓐰𓈇𓏪</span></div></div><p class="cap">«قصة ستني الأولى» <bdi class="nb">IV,1 (P. Cairo CG 30646)</bdi>، من العصر البطلمي المبكر: «سحرتُ السماء والأرض والعالم السفلي والجبال والبحار». والكلمات نفسها مكتوبة هنا بالخطوط الثلاثة.</p><p>ثلاثة خطوط تكتب النص المُدخَل نفسه بأشكال الديموطيقية في ثلاثة عصور (نسخة تجريبية). نسبة الأشكال المأخوذة من وثائق العصر نفسه: العصر البطلمي المبكر <bdi class="nb">92.6 %</bdi>، والعصر البطلمي المتأخر <bdi class="nb">86.7 %</bdi>، والعصر الروماني <bdi class="nb">78.2 %</bdi> (بحسب مرات الورود في «قصة ستني الأولى» و«تعاليم عنخ شاشنقي»). أما بقية الأشكال فمستعارة من عصر آخر أو مركَّبة، وتبيِّن الجداول في ملف zip حالة كل شكل.</p><p class="bt"><a class="dl" href="download/SpiegelbergDemotic-Periods.zip" download>تنزيل <bdi class="nb">(zip, 8.3 MB)</bdi></a></p></section><section class="fcard" id="demotic"><p class="per">الديموطيقية: خط لا يفصل بين العصور</p><h3><bdi>Spiegelberg Demotic</bdi><small>الإصدار 1.24</small></h3><div class="ln"><span class="dm" style="font-family:SpgDem" lang="egy-Egyd">𓊪1𓐰𓄡𓃭𓀁‌<wbr>𓇋𓇋𓏲‌<wbr>𓏏𓐰𓄿‌<wbr>𓊪1𓐰𓉐𓏤𓈗𓏤1𓈘𓐰𓈇𓅆‌<wbr>𓅯𓄿‌<wbr>𓇾𓐰𓏤@‌<wbr>𓏏𓐰𓄿‌<wbr>𓇽𓄿1𓉐𓏤𓏏𓀐‌<wbr>𓈖𓐰𓄿‌<wbr>𓏏𓐰°𓍯𓍯𓊌1𓏪‌<wbr>𓈖𓐰𓄿‌<wbr>𓇋𓇋𓏲𓅓𓏤1𓈘𓐰𓈇𓏪</span></div><p class="cap">«قصة ستني الأولى» <bdi class="nb">IV,1 (P. Cairo CG 30646)</bdi>، من العصر البطلمي المبكر: «سحرتُ السماء والأرض والعالم السفلي والجبال والبحار»</p><p>خط ديموطيقي نُقلت أشكاله أساسًا عن خط يد <bdi class="nb">W. Spiegelberg (1870–1930)</bdi> وعن مصادر أخرى انتهت حقوق نشرها، بترميز <bdi>Demotic Palaeographical Database Project (DPDP)</bdi>.</p><p class="bt"><a class="dl" href="download/SpiegelbergDemotic.zip" download>تنزيل <bdi class="nb">(zip, 1.9 MB)</bdi></a></p></section>
+  <h2>طريقة الاستخدام</h2>
+  <ol class="st"><li>افتح ملف zip وثبِّت ملف <bdi class="nb">.ttf</bdi> الموجود فيه.</li><li>اكتب العلامات بالهيروغليفية المصرية في يونيكود. وتُرتَّب العلامات في مجموعات (بعضها فوق بعض، أو جنبًا إلى جنب، وهكذا) بمحارف التحكم ابتداءً من <bdi class="nb">U+13430</bdi>.</li><li>إذا كُتبت العلامات بجرَّة واحدة <bdi class="nb">(ligatures)</bdi> فضع بينها <bdi class="nb">ZWJ (U+200D)</bdi>.</li><li>لكتابة النص من اليمين إلى اليسار كما في المخطوطات، استخدم CSS أدناه.</li></ol>
+  <pre dir="ltr">.hieratic {
+  font-family: "Möller Hieratic MK";
+  font-feature-settings: "ss02";
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.demotic {
+  font-family: "Spiegelberg Demotic Early Ptolemaic";
+  font-feature-settings: "ss13" 1, "rlig" 1, "liga" 1;
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}</pre>
+  <p>مصدر كل علامة وقوائم العلامات المتصلة وتاريخ الإصدارات موجودة في ملف README وفي الجداول (TSV) داخل كل ملف zip (باليابانية، وملفات الديموطيقية بالإنجليزية).</p>
+  <h2>الرخصة والمصادر</h2>
+  <p><bdi class="nb">SIL Open Font License 1.1</bdi>. الخطوط مبنية على <bdi>Egyptian Text (© Microsoft; OpenType: Andrew Glass)</bdi>. الأشكال الهيراطيقية: <bdi>G. Möller, <i>Hieratische Paläographie</i> I–III (1909–1912)</bdi>، عن صور رقمية لنسخة مكتبة البحوث الآسيوية بجامعة طوكيو، ومواضع العلامات من <bdi>Hieratische Paläographie DB (Apache-2.0)</bdi>؛ و<bdi>W. Golénischeff, <i>Les papyrus hiératiques nos 1115, 1116 A et 1116 B</i> (1913)</bdi>، ومواضع العلامات من <bdi class="nb">Isut (GPL-3.0)</bdi>؛ ومصادر أخرى. تهجئة النموذج الديموطيقي: <bdi class="nb">DPDP (CC0 1.0)</bdi>.</p>
+</main>
+<footer class="contactband" style="border-top:1px solid var(--rule);padding:18px max(5vw,16px) 28px;color:var(--ink)"><div style="max-width:1080px;margin:0 auto"><p class="contact">للتواصل: سو مياغاوا، <a href="mailto:miyagawa.so.kb@u.tsukuba.ac.jp" dir="ltr">miyagawa.so.kb@u.tsukuba.ac.jp</a></p></div></footer>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn,.stage .hint{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
+</style>
+</body>
+</html>
