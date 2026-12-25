@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Praktische Einführung: Inhalt</title>
+<style>
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Egyptian Text";src:url("../../fonts/EgyptianText.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#ebe6de);--mute:light-dark(#5f5950,#a59e93);
+  --rule:light-dark(#e3ded5,#2d2a26);--panel:light-dark(#f4f4f2,#1b1a19);
+  --red:light-dark(#ad231a,#f07a6c);--fai:light-dark(#0d4f55,#0b3337);--fai2:light-dark(#0b6670,#69c4cb);
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --lt:"Gentium Plus","Noto Serif",serif;--eg:"Egyptian Text",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--jp)}
+header{background:var(--fai);color:#f3f1ec;padding:56px 24px 44px}
+header .in,main{max-width:820px;margin:0 auto}
+header .kick{font-size:14px;letter-spacing:.12em;opacity:.8;margin:0 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 14px;font-weight:700}
+header p{margin:0;opacity:.92}
+.hg{font-family:var(--eg);font-size:44px;line-height:1;margin:0 0 18px;letter-spacing:.06em}
+main{padding:36px 24px 64px}
+h2{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:40px 0 14px}
+ol.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.toc li{border-bottom:1px solid var(--rule)}
+ol.toc a{display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:baseline;padding:14px 6px;color:inherit;text-decoration:none}
+ol.toc a:hover,ol.toc a:focus-visible{background:var(--panel);outline:none}
+ol.toc .no{color:var(--red);font-weight:700}
+ol.toc .tt{font-weight:600}
+ol.toc .ch{color:var(--mute);font-size:14px;white-space:nowrap}
+i.t{font-family:var(--lt);font-style:italic;font-weight:400}
+p.note,li.note{color:var(--mute);font-size:15px}
+a{color:var(--fai2)}
+@media (max-width:560px){ol.toc a{grid-template-columns:4.6em 1fr}ol.toc .ch{grid-column:2}}
+.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}
+.cblang a{color:inherit;text-decoration:none}
+.cblang a{padding:3px 12px;white-space:nowrap;font-size:13.5px}
+.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}
+.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}
+
+.langrow{display:flex;justify-content:flex-end;padding:0 0 12px}
+header .in{max-width:900px}main{max-width:900px}
+header .hg{margin-bottom:6px}
+header .hgc{font-size:14.5px;margin:0 0 22px;opacity:1}
+header .sub{font-size:clamp(17px,2.4vw,21px);margin:0 0 16px;font-weight:600}
+header p+p{margin-top:10px}
+.start{display:inline-block;margin-top:20px;background:#f3f1ec;color:#0d4f55;text-decoration:none;font-weight:700;padding:9px 20px;border-radius:8px}
+.start:hover,.start:focus-visible{background:#fff;outline:2px solid #fff;outline-offset:2px}
+.start{margin-inline-end:10px}.start.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #f3f1ec}.start.alt:hover,.start.alt:focus-visible{background:#ffffff22}
+section.part{margin-top:34px}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.ph h3{margin:0;font-size:20px}
+.ph .pn{color:var(--red);font-weight:700;font-size:15px;letter-spacing:.06em}
+.ph p{margin:0;font-size:15px}
+ol.les{list-style:none;margin:0;padding:0}
+ol.les li{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ol.les{--nw:72px}html[lang=en] ol.les{--nw:90px}html[lang=ar] ol.les{--nw:78px}html[lang=ja] ol.les .lg:not(:has(.l-x)){display:none}
+ol.les a.m{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);gap:4px 12px;padding:12px 6px;color:inherit;text-decoration:none}
+ol.les a.m:hover,ol.les a.m:focus-visible{background:var(--panel);outline:none}
+ol.les .no{color:var(--red);font-weight:700;white-space:nowrap}
+ol.les .tt{font-weight:700}
+ol.les .st{font-weight:400;margin-inline-start:.6em}
+:is(ol.les,.idx) i.t{direction:ltr;unicode-bidi:isolate}
+ol.les .so{grid-column:2;font-size:14px;line-height:1.5}
+ol.les .lg{display:flex;gap:6px;font:14px/1.4 var(--lt)}
+ol.les .lg a{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+:is(html[lang=ja] .l-ja,html[lang=en] .l-x[hreflang=en],html[lang=ar] .l-x[hreflang=ar]){display:none!important}
+ol.les .lg a:hover,ol.les .lg a:focus-visible{background:var(--panel);outline:none;border-color:var(--ink)}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 30px}
+.idx h3{font-size:16px;margin:0 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.idx ul{list-style:none;margin:0;padding:0}
+.idx li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:16px;line-height:1.55}
+.idx .ks,.sl{white-space:nowrap}
+.idx .ks a,.sl a{display:inline-block;min-width:1.9em;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:0 6px;margin-inline-start:4px;font-size:14px}
+.idx .ks a:hover,.idx .ks a:focus-visible,.sl a:hover,.sl a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+table.srcs{border-collapse:collapse;width:100%}
+table.srcs th,table.srcs td{text-align:start;vertical-align:top;border-bottom:1px solid var(--rule);padding:10px 8px;font-size:16px;line-height:1.6}
+table.srcs th{font-size:14px;border-bottom:2px solid var(--ink)}
+table.srcs td b{display:block}
+table.srcs .sl{white-space:normal;min-width:9em}
+.sl a{margin:0 0 4px;margin-inline-end:4px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.cards2 a{display:block;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none;height:100%}
+.cards2 a:hover,.cards2 a:focus-visible{background:var(--panel);outline:none}
+.cards2 b{display:block}.cards2 span{font-size:15px;line-height:1.6;display:block}
+.how li{margin:4px 0}
+.hg .hgl{font-family:var(--eg)}
+@media (max-width:560px){header{padding:28px 18px 30px}main{padding:22px 18px 48px}ol.les li{grid-template-columns:minmax(0,1fr)}ol.les .lg{padding:0 6px 12px;padding-inline-start:calc(var(--nw) + 18px)}ol.les a.m{padding-bottom:8px}ol.les .st{display:block;margin-inline-start:0}
+ table.srcs,table.srcs tbody,table.srcs tr,table.srcs td{display:block}table.srcs thead{display:none}table.srcs td{border:0;padding:2px 0}table.srcs tr{border-bottom:1px solid var(--rule);padding:10px 0}}
+</style>
+<style id="langs">.langrow{display:flex;justify-content:flex-end;padding:12px max(5vw,16px) 10px;position:relative;z-index:2}.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}.cblang a{color:inherit;text-decoration:none;padding:3px 12px;white-space:nowrap;font-size:13.5px}.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}html[dir=rtl] .cblang a+a{border-left:0;border-right:1px solid rgba(255,255,255,.35)}.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}html[lang=de] ol.les{--nw:92px}.cbchips a.jo{border-style:dashed}.jo small{font-size:.86em;margin-inline-start:.5em}.les a.m .jl{display:inline-block;margin-inline-start:.6em;padding:0 8px;border:1px dashed currentColor;border-radius:999px;font-size:13px;font-weight:400}@media(max-width:420px){.cblang a{padding:3px 9px}}</style><link rel="alternate" hreflang="ja" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="ar" href="../ar/"><link rel="alternate" hreflang="de" href="./"><style id="contact-css">p.contact{margin:12px 0 0;color:inherit;font-weight:600}p.contact a{color:inherit;text-decoration:underline}</style></head>
+<body>
+<header><div class="langrow"><span class="cblang" role="group" aria-label="Language"><a href="../" lang="ja" hreflang="ja">日本語</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a><a href="./" lang="de" hreflang="de" aria-current="true">Deutsch</a></span></div><div class="in"><p aria-hidden="true" class="hg" lang="egy-Egyp"><span class="hgl" lang="egy-Egyp">𓄔𓅓𓈖𓐰𓀀𓊤𓏲𓀁</span></p>
+<p class="hgc"><i class="t">sḏm.n=ı͗ ḫrw</i> „Ich hörte eine Stimme“ – Die Geschichte des Sinuhe, Zeile 24</p>
+<h1>Praktische Einführung ins Mittelägyptische</h1>
+<p class="sub">Hieroglyphen und Hieratisch · 24 Lektionen</p>
+<p>Ein Anfängerkurs, der von Anfang an mit echten Inschriften und Handschriften arbeitet. Er beginnt mit der Funktionsweise der Schrift. In den letzten vier Lektionen lesen Sie längere Abschnitte: Erzählungen, eine Autobiographie, eine Königsinschrift, medizinische und mathematische Texte.</p>
+<p>Aufbau, Erklärungen, Umschrift, Glossen und Übersetzungen sind eigens für diesen Kurs geschrieben. Die Beispiele stammen in der Regel aus erhaltenen Inschriften und Handschriften.</p>
+<p><b>Lektion 1 gibt es schon auf Deutsch; die übrigen öffnen sich auf Japanisch. Neue Lektionen kommen laufend hinzu.</b></p>
+<a class="start" href="01/">Mit Lektion 1 beginnen</a>
+<a class="start alt" href="../../game/">Mit dem Gedächtnisspiel üben</a>
+</div></header>
+<main>
+<h2>So arbeiten Sie mit den Lektionen</h2>
+<ul class="how">
+<li><b>Der Reihe nach</b>: Die Grammatik baut Lektion für Lektion auf. Am Ende jeder Lektion stehen Übungen mit Lösungen.</li>
+<li><b>Lesen mit Karten</b>: Zeichen und Umschrift sind durch gleiche Farben verbunden; dazu kommt die Bedeutung Wort für Wort.</li>
+<li><b>Zwei Schriften</b>: Inschriften stehen in Hieroglyphen, Handschriften in Hieratisch, daneben die hieroglyphische Transkription.</li>
+<li><b>Für den Unterricht</b>: Über „Als Folien anzeigen“ öffnen Sie in jeder Lektion Folien, auf denen man auch zeichnen kann.</li>
+
+</ul>
+<h2>24 Lektionen</h2>
+<section class="part"><div class="ph"><span class="pn">Teil 1</span><h3>Schrift und Nominalphrase</h3><p>Von den drei Aufgaben der Zeichen bis zu Gruppen von Substantiven</p></div><ol class="les"><li><a class="m" href="01/"><span class="no">Lektion 1</span><span><span class="tt">Wie die Schrift funktioniert</span><span class="st">Wörter aus einer Geschichte lesen</span></span><span class="so">Texte: Der Schiffbrüchige, Stele des Intef, Große Grenzstele von Semna</span></a></li><li><a hreflang="ja" class="m" href="../02/"><span class="no">Lektion 2</span><span><span class="tt">Zwei- und Dreikonsonantenzeichen; Substantive<span class="jl">auf Japanisch</span></span><span class="st">Wörter vom Meer und aus der Familie</span></span><span class="so">Texte: Der Schiffbrüchige, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../03/"><span class="no">Lektion 3</span><span><span class="tt">Nominalphrasen<span class="jl">auf Japanisch</span></span><span class="st">„ein hoher Baum“, „diese Insel“, „die Wellen des Meeres“</span></span><span class="so">Texte: Der Schiffbrüchige, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../04/"><span class="no">Lektion 4</span><span><span class="tt">Suffixpronomina und Präpositionen<span class="jl">auf Japanisch</span></span><span class="st">„dein Haus“, „zu mir“, „in die Heimat“</span></span><span class="so">Texte: Der Schiffbrüchige, Große Grenzstele von Semna, Stele des Intef</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">Teil 2</span><h3>Grundlagen des Satzes</h3><p>Sätze ohne Verb; Zahlen und Daten</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../05/"><span class="no">Lektion 5</span><span><span class="tt">Adverbialsätze<span class="jl">auf Japanisch</span></span><span class="st">„Fische sind darin“, „siehe“, „es gibt nichts, was es nicht gäbe“</span></span><span class="so">Texte: Der Schiffbrüchige, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../06/"><span class="no">Lektion 6</span><span><span class="tt">Nominalsätze<span class="jl">auf Japanisch</span></span><span class="st">„Es ist eine Schlange“, „Ich bin König“, „Angreifen ist Tapferkeit“</span></span><span class="so">Texte: Der Schiffbrüchige, Große Grenzstele von Semna, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../07/"><span class="no">Lektion 7</span><span><span class="tt">Adjektivalsätze<span class="jl">auf Japanisch</span></span><span class="st">„Es ist gut“, „Wie froh ist …!“</span></span><span class="so">Texte: Der Schiffbrüchige, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../08/"><span class="no">Lektion 8</span><span><span class="tt">Zahlen und Daten<span class="jl">auf Japanisch</span></span><span class="st">„ein Schiff von 120 Ellen“, „Regierungsjahr 16“</span></span><span class="so">Texte: Der Schiffbrüchige, Große Grenzstele von Semna, Autobiographie des Ahmose</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">Teil 3</span><h3>Grundlagen des Verbs</h3><p>Die wichtigsten Verbformen, dazu die Autobiographie eines Soldaten</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../09/"><span class="no">Lektion 9</span><span><span class="tt">Der Stativ<span class="jl">auf Japanisch</span></span><span class="st">„Ich fuhr hinab zum Meer“, „Das Schiff war tot“</span></span><span class="so">Texte: Der Schiffbrüchige, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../10/"><span class="no">Lektion 10</span><span><span class="tt">Infinitiv und pseudoverbale Konstruktion<span class="jl">auf Japanisch</span></span><span class="st">„Die Erde bebte“, „Ein Schiff wird kommen“</span></span><span class="so">Texte: Der Schiffbrüchige, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../11/"><span class="no">Lektion 11</span><span><span class="tt">Perfekt und Verneinung<span class="jl">auf Japanisch</span></span><span class="st">„Ich fand“, „Nicht einer blieb übrig“</span></span><span class="so">Texte: Der Schiffbrüchige, Große Grenzstele von Semna, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../12/"><span class="no">Lektion 12</span><span><span class="tt">Imperfektiv, Subjunktiv, Perfektiv<span class="jl">auf Japanisch</span></span><span class="st">„Der Mund rettet den Menschen“, „damit du lebst“</span></span><span class="so">Texte: Der Schiffbrüchige, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../13/"><span class="no">Lektion 13</span><span><span class="tt">Rückblick auf die erste Hälfte<span class="jl">auf Japanisch</span></span><span class="st">„Ich verbrachte drei Tage allein“, „Ich wuchs in der Stadt Necheb auf“</span></span><span class="so">Texte: Der Schiffbrüchige, Autobiographie des Ahmose</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">Teil 4</span><h3>Das Verbalsystem und zusammengesetzte Sätze</h3><p>Die knappen Sätze einer Königsinschrift</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../14/"><span class="no">Lektion 14</span><span><span class="tt">Imperativ und Verneinung<span class="jl">auf Japanisch</span></span><span class="st">„der dem Feind gegenüber nicht milde ist“</span></span><span class="so">Texte: Große Grenzstele von Semna, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../15/"><span class="no">Lektion 15</span><span><span class="tt">Partizipien<span class="jl">auf Japanisch</span></span><span class="st">„ein König, der spricht und handelt“, „der Hörende“</span></span><span class="so">Texte: Große Grenzstele von Semna, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../16/"><span class="no">Lektion 16</span><span><span class="tt">Relativformen und Relativsätze<span class="jl">auf Japanisch</span></span><span class="st">„diese Grenze, die Meine Majestät gesetzt hat“</span></span><span class="so">Texte: Stele des Intef, Große Grenzstele von Semna</span></a></li><li><a hreflang="ja" class="m" href="../17/"><span class="no">Lektion 17</span><span><span class="tt">Das Passiv<span class="jl">auf Japanisch</span></span><span class="st">„der angreift, wenn er angegriffen wird“</span></span><span class="so">Texte: Große Grenzstele von Semna, Autobiographie des Ahmose, Stele des Intef</span></a></li><li><a hreflang="ja" class="m" href="../18/"><span class="no">Lektion 18</span><span><span class="tt">Verbformen der Erzählung<span class="jl">auf Japanisch</span></span><span class="st">„Da wurde Seine Majestät wütend wie ein Panther“</span></span><span class="so">Text: Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../19/"><span class="no">Lektion 19</span><span><span class="tt">Emphase und Fokus<span class="jl">auf Japanisch</span></span><span class="st">„Eine Antwort ist es, die ihn weichen lässt“</span></span><span class="so">Texte: Große Grenzstele von Semna, Autobiographie des Ahmose</span></a></li><li><a hreflang="ja" class="m" href="../20/"><span class="no">Lektion 20</span><span><span class="tt">Nebensätze und Bedingungen<span class="jl">auf Japanisch</span></span><span class="st">„Wer diese Grenze bewahrt, der ist mein Sohn“</span></span><span class="so">Texte: Große Grenzstele von Semna, Autobiographie des Ahmose</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">Teil 5</span><h3>Lektüre</h3><p>Zusammenhängende Texte lesen</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../21/"><span class="no">Lektion 21</span><span><span class="tt">Lektüre: Der Schiffbrüchige<span class="jl">auf Japanisch</span></span><span class="st">Das heimgekehrte Schiff</span></span><span class="so">Text: Der Schiffbrüchige</span></a></li><li><a hreflang="ja" class="m" href="../22/"><span class="no">Lektion 22</span><span><span class="tt">Lektüre: Sinuhe und der Bauer<span class="jl">auf Japanisch</span></span><span class="st">Eine Nacht des Durstes und ein Aufbruch</span></span><span class="so">Texte: Die Geschichte des Sinuhe, Der beredte Bauer</span></a></li><li><a hreflang="ja" class="m" href="../23/"><span class="no">Lektion 23</span><span><span class="tt">Lektüre: Autobiographie und Königsinschrift<span class="jl">auf Japanisch</span></span><span class="st">Der Name des Tapferen, die Worte des Königs</span></span><span class="so">Texte: Autobiographie des Ahmose, Große Grenzstele von Semna</span></a></li><li><a hreflang="ja" class="m" href="../24/"><span class="no">Lektion 24</span><span><span class="tt">Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen<span class="jl">auf Japanisch</span></span><span class="st">Ein Augenmittel, ein rundes Feld, eine wiederbelebte Gans</span></span><span class="so">Texte: Papyrus Ebers, Papyrus Rhind, Papyrus Westcar</span></a></li></ol></section>
+<h2>Nach Grammatik suchen</h2>
+<p>Die Zahlen sind die Nummern der Lektionen.</p>
+<div class="idx"><div><h3>Schrift</h3><ul><li><span>Einkonsonantenzeichen</span><span class="ks"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a></span></li><li><span>Zwei- und Dreikonsonantenzeichen</span><span class="ks"><a href="../02/" title="Lektion 2: Zwei- und Dreikonsonantenzeichen; Substantive">2</a></span></li><li><span>Phonetische Komplemente</span><span class="ks"><a href="../02/" title="Lektion 2: Zwei- und Dreikonsonantenzeichen; Substantive">2</a></span></li><li><span>Determinative</span><span class="ks"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a><a href="../03/" title="Lektion 3: Nominalphrasen">3</a></span></li><li><span>Hieratisch</span><span class="ks"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a></span></li><li><span>Schreiberhände</span><span class="ks"><a href="../22/" title="Lektion 22: Lektüre: Sinuhe und der Bauer">22</a><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li><li><span>Hieratische Zahlen</span><span class="ks"><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li></ul></div><div><h3>Substantive und Pronomina</h3><ul><li><span>Genus und Numerus</span><span class="ks"><a href="../02/" title="Lektion 2: Zwei- und Dreikonsonantenzeichen; Substantive">2</a></span></li><li><span>Demonstrativa <i class="t">pn</i>, <i class="t">tn</i></span><span class="ks"><a href="../03/" title="Lektion 3: Nominalphrasen">3</a></span></li><li><span>Genitiv</span><span class="ks"><a href="../03/" title="Lektion 3: Nominalphrasen">3</a></span></li><li><span>Suffixpronomina</span><span class="ks"><a href="../04/" title="Lektion 4: Suffixpronomina und Präpositionen">4</a></span></li><li><span>Abhängige Pronomina</span><span class="ks"><a href="../05/" title="Lektion 5: Adverbialsätze">5</a></span></li><li><span>Unabhängige Pronomina</span><span class="ks"><a href="../06/" title="Lektion 6: Nominalsätze">6</a></span></li><li><span>Präpositionen</span><span class="ks"><a href="../04/" title="Lektion 4: Suffixpronomina und Präpositionen">4</a></span></li><li><span>Zahlen, Daten, Brüche</span><span class="ks"><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a></span></li><li><span>Bestimmter Artikel <i class="t">pꜣ</i></span><span class="ks"><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li></ul></div><div><h3>Sätze ohne Verb</h3><ul><li><span>Adverbialsatz</span><span class="ks"><a href="../05/" title="Lektion 5: Adverbialsätze">5</a></span></li><li><span>Nominalsatz, <i class="t">pw</i></span><span class="ks"><a href="../06/" title="Lektion 6: Nominalsätze">6</a></span></li><li><span>Adjektive und Kongruenz</span><span class="ks"><a href="../03/" title="Lektion 3: Nominalphrasen">3</a></span></li><li><span>Adjektivalsatz, <i class="t">.wı͗</i></span><span class="ks"><a href="../07/" title="Lektion 7: Adjektivalsätze">7</a></span></li><li><span>„mehr als“</span><span class="ks"><a href="../07/" title="Lektion 7: Adjektivalsätze">7</a></span></li><li><span>Nisbe-Adjektive</span><span class="ks"><a href="../07/" title="Lektion 7: Adjektivalsätze">7</a></span></li><li><span>„es gibt nicht“ <i class="t">nn</i></span><span class="ks"><a href="../05/" title="Lektion 5: Adverbialsätze">5</a><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a></span></li></ul></div><div><h3>Verbformen</h3><ul><li><span>Stativ</span><span class="ks"><a href="../09/" title="Lektion 9: Der Stativ">9</a></span></li><li><span>Infinitiv, narrativer Infinitiv</span><span class="ks"><a href="../10/" title="Lektion 10: Infinitiv und pseudoverbale Konstruktion">10</a></span></li><li><span>Pseudoverbale Konstruktion <i class="t">ḥr</i>, <i class="t">m</i>, <i class="t">r</i></span><span class="ks"><a href="../10/" title="Lektion 10: Infinitiv und pseudoverbale Konstruktion">10</a></span></li><li><span><i class="t">sḏm.n=f</i></span><span class="ks"><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a></span></li><li><span><i class="t">sḏm=f</i> (Imperfektiv, Perfektiv, Subjunktiv)</span><span class="ks"><a href="../12/" title="Lektion 12: Imperfektiv, Subjunktiv, Perfektiv">12</a></span></li><li><span>Imperativ</span><span class="ks"><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a></span></li><li><span>Partizipien</span><span class="ks"><a href="../15/" title="Lektion 15: Partizipien">15</a></span></li><li><span>Relativformen</span><span class="ks"><a href="../16/" title="Lektion 16: Relativformen und Relativsätze">16</a></span></li><li><span>Passiv <i class="t">.tw</i>, <i class="t">sḏm(w)</i></span><span class="ks"><a href="../17/" title="Lektion 17: Das Passiv">17</a></span></li><li><span><i class="t">ꜥḥꜥ.n</i></span><span class="ks"><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a><a href="../18/" title="Lektion 18: Verbformen der Erzählung">18</a></span></li><li><span><i class="t">sḏm.ı͗n=f</i>, <i class="t">sḏm.ḫr=f</i></span><span class="ks"><a href="../18/" title="Lektion 18: Verbformen der Erzählung">18</a><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li><li><span>Futurisches Partizip <i class="t">sḏm.tı͗=fı͗</i></span><span class="ks"><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a></span></li><li><span><i class="t">sḏm.t=f</i></span><span class="ks"><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a></span></li></ul></div><div><h3>Verneinung, Nebensätze, Emphase</h3><ul><li><span>Verneinung <i class="t">nı͗</i>, <i class="t">nn</i>, <i class="t">tm</i></span><span class="ks"><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a></span></li><li><span><i class="t">nı͗ … ı͗s</i></span><span class="ks"><a href="../06/" title="Lektion 6: Nominalsätze">6</a><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a></span></li><li><span>Relativwörter <i class="t">n.tı͗</i>, <i class="t">ı͗w.tı͗</i></span><span class="ks"><a href="../16/" title="Lektion 16: Relativformen und Relativsätze">16</a></span></li><li><span>Partizipialsatz <i class="t">ı͗n</i></span><span class="ks"><a href="../19/" title="Lektion 19: Emphase und Fokus">19</a></span></li><li><span>Zweite Tempora</span><span class="ks"><a href="../19/" title="Lektion 19: Emphase und Fokus">19</a></span></li><li><span>Bedingung, Topik <i class="t">ı͗r</i></span><span class="ks"><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a></span></li><li><span>Kausal- und Finalsätze</span><span class="ks"><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a></span></li><li><span><i class="t">ı͗sṯ</i></span><span class="ks"><a href="../05/" title="Lektion 5: Adverbialsätze">5</a><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a></span></li></ul></div><div><h3>Ausblick</h3><ul><li><span>Neuägyptisch</span><span class="ks"><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li><li><span>Koptisch</span><span class="ks"><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></span></li></ul></div></div>
+<h2>Nach Texten suchen</h2>
+<table class="srcs"><thead><tr><th>Text</th><th>Lektionen</th></tr></thead><tbody><tr><td><b>Große Grenzstele von Semna</b>Stele Sesostris’ III. an der Grenze in Nubien (Berlin, ÄM 1157; 12. Dynastie). Hieroglyphen</td><td class="sl"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a><a href="../04/" title="Lektion 4: Suffixpronomina und Präpositionen">4</a><a href="../06/" title="Lektion 6: Nominalsätze">6</a><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a><a href="../15/" title="Lektion 15: Partizipien">15</a><a href="../16/" title="Lektion 16: Relativformen und Relativsätze">16</a><a href="../17/" title="Lektion 17: Das Passiv">17</a><a href="../19/" title="Lektion 19: Emphase und Fokus">19</a><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a><a href="../23/" title="Lektion 23: Lektüre: Autobiographie und Königsinschrift">23</a></td></tr><tr><td><b>Stele des Intef, Sohnes der Senet</b>Stele eines Kammerherrn Sesostris’ I. (British Museum, EA 581; 12. Dynastie). Hieroglyphen</td><td class="sl"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a><a href="../02/" title="Lektion 2: Zwei- und Dreikonsonantenzeichen; Substantive">2</a><a href="../03/" title="Lektion 3: Nominalphrasen">3</a><a href="../04/" title="Lektion 4: Suffixpronomina und Präpositionen">4</a><a href="../06/" title="Lektion 6: Nominalsätze">6</a><a href="../07/" title="Lektion 7: Adjektivalsätze">7</a><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a><a href="../15/" title="Lektion 15: Partizipien">15</a><a href="../16/" title="Lektion 16: Relativformen und Relativsätze">16</a><a href="../17/" title="Lektion 17: Das Passiv">17</a></td></tr><tr><td><b>Autobiographie des Ahmose, Sohnes der Abana</b>Inschrift im Grab eines Soldaten vom Anfang der 18. Dynastie (El-Kab, Grab 5). Hieroglyphen</td><td class="sl"><a href="../05/" title="Lektion 5: Adverbialsätze">5</a><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a><a href="../09/" title="Lektion 9: Der Stativ">9</a><a href="../10/" title="Lektion 10: Infinitiv und pseudoverbale Konstruktion">10</a><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a><a href="../12/" title="Lektion 12: Imperfektiv, Subjunktiv, Perfektiv">12</a><a href="../13/" title="Lektion 13: Rückblick auf die erste Hälfte">13</a><a href="../17/" title="Lektion 17: Das Passiv">17</a><a href="../18/" title="Lektion 18: Verbformen der Erzählung">18</a><a href="../19/" title="Lektion 19: Emphase und Fokus">19</a><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a><a href="../23/" title="Lektion 23: Lektüre: Autobiographie und Königsinschrift">23</a></td></tr><tr><td><b>Der Schiffbrüchige</b>Papyrusrolle aus dem Mittleren Reich (P. Hermitage 1115). Hieratisch. Zusammenhängend in Lektion 21; in den anderen Lektionen lesen Sie am Ende jeweils ein Stück auf dem Foto der Handschrift</td><td class="sl"><a href="01/" title="Lektion 1: Wie die Schrift funktioniert">1</a><a href="../02/" title="Lektion 2: Zwei- und Dreikonsonantenzeichen; Substantive">2</a><a href="../03/" title="Lektion 3: Nominalphrasen">3</a><a href="../04/" title="Lektion 4: Suffixpronomina und Präpositionen">4</a><a href="../05/" title="Lektion 5: Adverbialsätze">5</a><a href="../06/" title="Lektion 6: Nominalsätze">6</a><a href="../07/" title="Lektion 7: Adjektivalsätze">7</a><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a><a href="../09/" title="Lektion 9: Der Stativ">9</a><a href="../10/" title="Lektion 10: Infinitiv und pseudoverbale Konstruktion">10</a><a href="../11/" title="Lektion 11: Perfekt und Verneinung">11</a><a href="../12/" title="Lektion 12: Imperfektiv, Subjunktiv, Perfektiv">12</a><a href="../13/" title="Lektion 13: Rückblick auf die erste Hälfte">13</a><a href="../14/" title="Lektion 14: Imperativ und Verneinung">14</a><a href="../15/" title="Lektion 15: Partizipien">15</a><a href="../16/" title="Lektion 16: Relativformen und Relativsätze">16</a><a href="../17/" title="Lektion 17: Das Passiv">17</a><a href="../18/" title="Lektion 18: Verbformen der Erzählung">18</a><a href="../19/" title="Lektion 19: Emphase und Fokus">19</a><a href="../20/" title="Lektion 20: Nebensätze und Bedingungen">20</a><a href="../21/" title="Lektion 21: Lektüre: Der Schiffbrüchige">21</a><a href="../23/" title="Lektion 23: Lektüre: Autobiographie und Königsinschrift">23</a></td></tr><tr><td><b>Die Geschichte des Sinuhe</b>Papyrusrolle aus dem Mittleren Reich (P. Berlin 3022). Hieratisch</td><td class="sl"><a href="../22/" title="Lektion 22: Lektüre: Sinuhe und der Bauer">22</a></td></tr><tr><td><b>Der beredte Bauer</b>Papyrusrolle aus dem Mittleren Reich (P. Berlin 10499). Hieratisch</td><td class="sl"><a href="../22/" title="Lektion 22: Lektüre: Sinuhe und der Bauer">22</a></td></tr><tr><td><b>Papyrus Westcar</b>Zaubergeschichten (P. Berlin 3033; Zweite Zwischenzeit). Hieratisch</td><td class="sl"><a href="../08/" title="Lektion 8: Zahlen und Daten">8</a><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></td></tr><tr><td><b>Mathematischer Papyrus Rhind</b>Aufgabensammlung (British Museum, EA 10057 und 10058; Abschrift aus der Hyksoszeit). Hieratisch</td><td class="sl"><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></td></tr><tr><td><b>Papyrus Ebers</b>Medizinische Rolle (Universitätsbibliothek Leipzig; Anfang der 18. Dynastie). Hieratisch</td><td class="sl"><a href="../24/" title="Lektion 24: Lektüre: Medizin, Mathematik und der Weg zum Neuägyptischen">24</a></td></tr></tbody></table>
+<h2>Weiterlesen</h2>
+<ul class="cards2">
+<li><a href="../../game/"><b>Gedächtnisspiel „Mius Schreiberschule“ (auf Japanisch)</b><span>Mit dem Schreiberkätzchen Miu üben Sie Zeichen, Wörter und Sätze der Lektionen 1–12: Quiz, Zuordnen, Memory, Wörter bauen</span></a></li>
+<li><a href="../../"><b>Lektürekurs und Begleithefte (Englisch, Arabisch, Japanisch)</b><span>Der Lektürekurs liest Opferformel, Autobiographien, den Schiffbrüchigen und Sinuhe; die Begleithefte folgen den Kapiteln eines Lehrbuchs</span></a></li>
+<li><a href="../24/"><b>Zum Neuägyptischen und Koptischen</b><span>In der zweiten Hälfte von Lektion 24: wie sich die Grammatik verändert und welche Wörter im Koptischen weiterleben</span></a></li>
+</ul>
+<p class="note">Hieroglyphen in Egyptian Text, Umschrift in Gentium Plus (SIL Open Font License 1.1; Lizenztexte: <a href="../../fonts/OFL-EgyptianText.txt">Egyptian Text</a>, <a href="../../fonts/OFL-GentiumPlus.txt">Gentium Plus</a>). Die Abbildungen von Tafeln und Handschriften sind gemeinfrei; die Herkunft steht in jeder Lektion unter „Quellen“.</p>
+</main>
+<footer class="contactband" style="border-top:1px solid var(--rule);padding:18px max(5vw,16px) 28px;color:var(--ink)"><div style="max-width:1080px;margin:0 auto"><p class="contact">Kontakt: So Miyagawa, <a href="mailto:miyagawa.so.kb@u.tsukuba.ac.jp">miyagawa.so.kb@u.tsukuba.ac.jp</a></p></div></footer>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn,.stage .hint{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
+</style>
+<!--iglfx--><style id="iglfx-css">
+.igl.has-fx{position:relative;padding-right:44px}
+.iglfx{position:absolute;top:5px;right:6px;width:30px;height:30px;display:grid;place-items:center;padding:0;margin:0;
+  border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx:hover,.iglfx:focus-visible,.exfx:hover,.exfx:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx svg{width:17px;height:17px;display:block}
+.exfx-row{display:flex;justify-content:flex-end;margin:0 0 4px}
+.cno.has-exfx{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exfx{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;margin:0;border:1px solid var(--ink);border-radius:14px;
+  background:var(--bg);color:var(--ink);font:600 12.5px/1 var(--jp,sans-serif);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.exfx svg{width:15px;height:15px;display:block;flex:none}
+.iglfx-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top)) 12px 12px;background:rgba(0,0,0,.62)}
+.iglfx-box{position:relative;box-sizing:border-box;width:min(1180px,100%);max-height:calc(100dvh - 24px);overflow:auto;
+  background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:22px clamp(14px,3vw,34px) 24px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.iglfx-box .igl{display:flex!important;gap:clamp(8px,1.6vw,16px) clamp(16px,3vw,40px);margin:6px 0 4px;padding:clamp(12px,2vw,22px) clamp(12px,2.4vw,26px);
+  padding-right:clamp(12px,2.4vw,26px);border-radius:10px}
+.iglfx-box .igh{font-size:clamp(13px,1.7vw,18px);color:var(--ink);margin-bottom:4px}
+.iglfx-box .igw>i{font-size:clamp(34px,6.4vw,66px);line-height:1.25}
+.iglfx-box .igw .igg{font-size:clamp(17px,2.9vw,29px);line-height:1.4;margin-top:2px}
+.iglfx-tr{margin:14px 2px 0;font-size:clamp(15px,2.2vw,22px);line-height:1.6;color:var(--ink)}
+.iglfx-tr .igl{display:none!important}
+.exfx-box{padding-top:52px}
+.exfx-box .al{border:0;border-radius:0;padding:0;margin:0;width:auto;max-width:none;min-width:0;background:none;box-shadow:none;overflow:visible}
+.exfx-box .ilx{zoom:var(--z,1.6);margin:0 0 8px}
+.exfx-box .atr{font-size:clamp(16px,2.2vw,22px);line-height:1.6;color:var(--ink);margin-top:10px}
+.exfx-box .atr .igl{font-size:16px}
+.exfx-box .hrt,.exfx-box .chs,.exfx-box .exfx-row,.exfx-box .exfx,.exfx-box .iglfx{display:none!important}
+.iglfx-x{position:absolute;top:8px;right:10px;width:36px;height:36px;display:grid;place-items:center;padding:0;z-index:2;
+  border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx-x:hover,.iglfx-x:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx-x svg{width:18px;height:18px;display:block}
+html.iglfx-lock{overflow:hidden}
+.tbfx-row{display:flex;justify-content:flex-end;margin:2px 0 4px}
+.tbfx-box{width:min(1600px,100%);padding-top:56px}
+.tbfx-wrap{zoom:var(--z,1.4);width:max-content;max-width:none}
+.tbfx-wrap table{margin:0}
+.tbfx-bar{position:absolute;top:8px;left:12px;display:flex;align-items:center;gap:6px;z-index:2}
+.tbfx-bar button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--ink);border-radius:50%;
+  background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.tbfx-bar button:hover,.tbfx-bar button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.tbfx-bar svg{width:18px;height:18px;display:block}
+.tbfx-bar output{min-width:3.4em;text-align:center;font:600 14px/1 var(--jp,sans-serif);color:var(--ink)}
+.tbfx-box .tbfx-row,.tbfx-box .tbfx{display:none!important}
+@media print{.iglfx,.exfx,.exfx-row,.tbfx-row{display:none!important}}
+</style><script>(function(){if(window.__iglfx)return;window.__iglfx=1;
+var LB={"ja": {"open": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9\u3092\u5927\u304d\u304f\u8868\u793a", "close": "\u9589\u3058\u308b", "title": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9", "exopen": "\u4f8b\u6587\u3092\u5927\u304d\u304f\u8868\u793a", "exlabel": "\u4f8b\u6587\u3092\u62e1\u5927", "extitle": "\u4f8b\u6587", "tbopen": "\u8868\u3092\u5927\u304d\u304f\u8868\u793a", "tblabel": "\u8868\u3092\u62e1\u5927", "tbtitle": "\u8868", "zin": "\u62e1\u5927", "zout": "\u7e2e\u5c0f"}, "en": {"open": "Show the linguistic gloss large", "close": "Close", "title": "Linguistic gloss", "exopen": "Show the example large", "exlabel": "Enlarge", "extitle": "Example", "tbopen": "Show the table large", "tblabel": "Enlarge table", "tbtitle": "Table", "zin": "Zoom in", "zout": "Zoom out"}, "ar": {"open": "\u0639\u0631\u0636 \u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "close": "\u0625\u063a\u0644\u0627\u0642", "title": "\u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a", "exopen": "\u0639\u0631\u0636 \u0627\u0644\u0645\u062b\u0627\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "exlabel": "\u062a\u0643\u0628\u064a\u0631", "extitle": "\u0627\u0644\u0645\u062b\u0627\u0644", "tbopen": "\u0639\u0631\u0636 \u0627\u0644\u062c\u062f\u0648\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "tblabel": "\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062c\u062f\u0648\u0644", "tbtitle": "\u0627\u0644\u062c\u062f\u0648\u0644", "zin": "\u062a\u0643\u0628\u064a\u0631", "zout": "\u062a\u0635\u063a\u064a\u0631"}, "de": {"open": "Interlinearglossen gro\u00df anzeigen", "close": "Schlie\u00dfen", "title": "Interlinearglossen", "exopen": "Beispiel gro\u00df anzeigen", "exlabel": "Vergr\u00f6\u00dfern", "extitle": "Beispiel", "tbopen": "Tabelle gro\u00df anzeigen", "tblabel": "Tabelle vergr\u00f6\u00dfern", "tbtitle": "Tabelle", "zin": "Vergr\u00f6\u00dfern", "zout": "Verkleinern"}},lg=(document.documentElement.lang||'ja').slice(0,2),T=LB[lg]||LB.ja,NS='http://www.w3.org/2000/svg',A=Array.prototype;
+function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');
+p.setAttribute('stroke-width','2.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);return s;}
+var ZOOM='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',LENS='M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6',CLOSE='M6 6l12 12M18 6L6 18';
+function strip(n){A.forEach.call(n.querySelectorAll('.iglfx,.exfx,.exfx-row,.hrt,.chs'),function(e){e.remove();});
+A.forEach.call(n.querySelectorAll('.has-fx'),function(e){e.classList.remove('has-fx');});return n;}
+function modal(kind,title,fill,btn){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',title);var box=document.createElement('div');box.className='iglfx-box'+(kind==='ex'?' exfx-box':'');
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+box.appendChild(x);fill(box);ov.appendChild(box);document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);window.removeEventListener('resize',fit);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}}
+function fit(){var il=box.querySelector('.ilx');if(!il)return;il.style.setProperty('--z','1');il.style.flexWrap='nowrap';il.style.width='max-content';
+var w=il.getBoundingClientRect().width||1,h=il.getBoundingClientRect().height||1;il.style.flexWrap='';il.style.width='';
+var cw=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight),ch=window.innerHeight*.5;
+var z=Math.min(cw/w,ch/h,2.6);z=Math.max(z,1.2);il.style.setProperty('--z',z.toFixed(3));}
+x.addEventListener('click',close);ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',key,true);window.addEventListener('resize',fit);fit();x.focus();}
+function openGloss(g,btn){modal('gl',T.title,function(box){box.appendChild(strip(g.cloneNode(true)));var p=g.closest('.atr');
+if(p){var t=p.cloneNode(true);A.forEach.call(t.querySelectorAll('.igl'),function(e){e.remove();});
+if(t.textContent.trim()){var d=document.createElement('p');d.className='iglfx-tr';d.innerHTML=t.innerHTML;box.appendChild(d);}}},btn);}
+var PLUS='M12 5v14M5 12h14',MINUS='M5 12h14';
+function openTb(tb,btn,ph){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',ph?btn.textContent:T.tbtitle);var box=document.createElement('div');box.className='iglfx-box tbfx-box'+(ph?' phfx-box':'');
+if(ph)A.forEach.call(tb.querySelectorAll('img[loading]'),function(i){i.removeAttribute('loading');});
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+var bar=document.createElement('div');bar.className='tbfx-bar';var zo=document.createElement('button');zo.type='button';zo.title=T.zout;zo.setAttribute('aria-label',T.zout);zo.appendChild(icon(MINUS));
+var out=document.createElement('output');var zi=document.createElement('button');zi.type='button';zi.title=T.zin;zi.setAttribute('aria-label',T.zin);zi.appendChild(icon(PLUS));
+bar.appendChild(zo);bar.appendChild(out);bar.appendChild(zi);var w=document.createElement('div');w.className='tbfx-wrap';var c=tb.cloneNode(true);c.removeAttribute('id');
+A.forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});w.appendChild(c);box.appendChild(x);box.appendChild(bar);box.appendChild(w);ov.appendChild(box);
+document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');var z=1.4;
+function set(v){z=Math.max(.6,Math.min(4,v));w.style.setProperty('--z',z.toFixed(3));out.textContent=Math.round(z*100)+'%';}
+function fit(){w.style.setProperty('--z','1');var tw=w.getBoundingClientRect().width||1;var cs=getComputedStyle(box);
+var cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(ph){var th=w.getBoundingClientRect().height||1;set(Math.max(1.3,Math.min(cw/tw,2.4,Math.max(1.3,(window.innerHeight-110)/th))));}else set(Math.max(1.25,Math.min(cw/tw,2.4)));}
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.key==='+'||e.key==='='){e.preventDefault();set(z*1.2);}else if(e.key==='-'){e.preventDefault();set(z/1.2);}}
+x.addEventListener('click',close);zi.addEventListener('click',function(){set(z*1.2);});zo.addEventListener('click',function(){set(z/1.2);});
+ov.addEventListener('click',function(e){if(e.target===ov)close();});document.addEventListener('keydown',key,true);fit();x.focus();}
+function openEx(al,btn){modal('ex',T.extitle,function(box){var c=strip(al.cloneNode(true));c.removeAttribute('id');box.appendChild(c);},btn);}
+function add(){A.forEach.call(document.querySelectorAll('.igl'),function(g){
+if(g.classList.contains('has-fx')||g.closest('.stage,#deck,.deck,.iglfx-box'))return;
+var b=document.createElement('button');b.type='button';b.className='iglfx';b.title=T.open;b.setAttribute('aria-label',T.open);
+b.appendChild(icon(ZOOM));b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openGloss(g,b);});
+g.classList.add('has-fx');g.appendChild(b);});
+A.forEach.call(document.querySelectorAll('.al'),function(al){
+if(al.classList.contains('has-exfx')||!al.querySelector('.ilx')||al.closest('.stage,#deck,.deck,.iglfx-box,figure.hero'))return;
+var b=document.createElement('button');b.type='button';b.className='exfx';b.title=T.exopen;b.setAttribute('aria-label',T.exopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.exlabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openEx(al,b);});
+al.classList.add('has-exfx');var cno=al.previousElementSibling;
+if(cno&&cno.classList.contains('cno')&&!cno.querySelector('.exfx')){cno.classList.add('has-exfx');cno.appendChild(b);}
+else{var r=document.createElement('div');r.className='exfx-row';r.appendChild(b);al.insertBefore(r,al.firstChild);}});
+A.forEach.call(document.querySelectorAll('table'),function(t){
+if(t.classList.contains('has-tbfx')||t.closest('.stage,#deck,.deck,.iglfx-box,dialog')||t.rows.length<2)return;
+var host=t.parentElement&&t.parentElement.classList.contains('scroll')?t.parentElement:t;
+var b=document.createElement('button');b.type='button';b.className='exfx tbfx';b.title=T.tbopen;b.setAttribute('aria-label',T.tbopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.tblabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openTb(host,b);});
+t.classList.add('has-tbfx');var r=document.createElement('div');r.className='tbfx-row';r.appendChild(b);host.parentNode.insertBefore(r,host);});
+A.forEach.call(document.querySelectorAll('.mzb'),function(b){if(b.__z||b.closest('.stage,#deck,.deck,.iglfx-box'))return;b.__z=1;
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=b.closest('.msf,.mpl');if(h)openTb(h,b,1);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();</script>
+</body>
+</html>
