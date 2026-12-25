@@ -680,10 +680,10 @@ body.hier .catx .al.hsrc .hrt,.hrt.on{display:block;margin:0 0 .35em;text-align:
 .mlc path{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linecap:round}
 .al .mlc path.hl{stroke-width:3}
 .mbc path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
-.mw,.mg,.mbx{position:absolute}
+.mss :is(.mw,.mg,.mbx){position:absolute}
 .mst .mw{left:5px;display:flex}
 .mst .mg{left:0;right:0;display:flex;justify-content:center}
-.mg svg{transform:scaleX(-1);display:block;overflow:visible}
+.mss .mg svg{transform:scaleX(-1);display:block;overflow:visible}
 .mim{display:block;border-radius:5px}
 svg.mim,.mpli{background:#f9f2e5}
 .mpc{position:relative;line-height:0}
@@ -739,7 +739,7 @@ svg.mim,.mpli{background:#f9f2e5}
 p.orgc{margin:10px 0 0}
 .vm-quiz .msf.org .al:not(.rv) .mw{visibility:hidden}
 .stage .msf{margin:0}.stage .msbar{display:none}
-.stage .mss{gap:10px 34px;flex-wrap:nowrap}
+.stage .mss{gap:10px 34px;flex-wrap:nowrap}.stage .mss:not(:has(>.mst)){flex-direction:column;align-items:flex-end;gap:16px;width:max-content;max-width:100%;margin-inline:auto}
 .stage .mst .mn,.stage .msh .mn{font-size:20px;margin-bottom:4px}
 .stage .mscap{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px}
 .stage .mscap .cap{font:600 26px/1.4 var(--jp);margin:0;text-align:center}
