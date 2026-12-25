@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>실용 중기 이집트어 입문 차례</title>
+<style>
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Egyptian Text";src:url("../../fonts/EgyptianText.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#ebe6de);--mute:light-dark(#5f5950,#a59e93);
+  --rule:light-dark(#e3ded5,#2d2a26);--panel:light-dark(#f4f4f2,#1b1a19);
+  --red:light-dark(#ad231a,#f07a6c);--fai:light-dark(#0d4f55,#0b3337);--fai2:light-dark(#0b6670,#69c4cb);
+  --jp:"Noto Serif KR","Source Han Serif K","Nanum Myeongjo","AppleMyungjo","Batang","Noto Serif CJK KR","Noto Sans CJK KR",serif;
+  --lt:"Gentium Plus","Noto Serif",serif;--eg:"Egyptian Text",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--jp)}
+header{background:var(--fai);color:#f3f1ec;padding:56px 24px 44px}
+header .in,main{max-width:820px;margin:0 auto}
+header .kick{font-size:14px;letter-spacing:.12em;opacity:.8;margin:0 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 14px;font-weight:700}
+header p{margin:0;opacity:.92}
+.hg{font-family:var(--eg);font-size:44px;line-height:1;margin:0 0 18px;letter-spacing:.06em}
+main{padding:36px 24px 64px}
+h2{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:40px 0 14px}
+ol.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.toc li{border-bottom:1px solid var(--rule)}
+ol.toc a{display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:baseline;padding:14px 6px;color:inherit;text-decoration:none}
+ol.toc a:hover,ol.toc a:focus-visible{background:var(--panel);outline:none}
+ol.toc .no{color:var(--red);font-weight:700}
+ol.toc .tt{font-weight:600}
+ol.toc .ch{color:var(--mute);font-size:14px;white-space:nowrap}
+i.t{font-family:var(--lt);font-style:italic;font-weight:400}
+p.note,li.note{color:var(--mute);font-size:15px}
+a{color:var(--fai2)}
+@media (max-width:560px){ol.toc a{grid-template-columns:4.6em 1fr}ol.toc .ch{grid-column:2}}
+.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}
+.cblang a{color:inherit;text-decoration:none}
+.cblang a{padding:3px 12px;white-space:nowrap;font-size:13.5px}
+.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}
+.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}
+
+.langrow{display:flex;justify-content:flex-end;padding:0 0 12px}
+header .in{max-width:900px}main{max-width:900px}
+header .hg{margin-bottom:6px}
+header .hgc{font-size:14.5px;margin:0 0 22px;opacity:1}
+header .sub{font-size:clamp(17px,2.4vw,21px);margin:0 0 16px;font-weight:600}
+header p+p{margin-top:10px}
+.start{display:inline-block;margin-top:20px;background:#f3f1ec;color:#0d4f55;text-decoration:none;font-weight:700;padding:9px 20px;border-radius:8px}
+.start:hover,.start:focus-visible{background:#fff;outline:2px solid #fff;outline-offset:2px}
+.start{margin-inline-end:10px}.start.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #f3f1ec}.start.alt:hover,.start.alt:focus-visible{background:#ffffff22}
+section.part{margin-top:34px}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.ph h3{margin:0;font-size:20px}
+.ph .pn{color:var(--red);font-weight:700;font-size:15px;letter-spacing:.06em}
+.ph p{margin:0;font-size:15px}
+ol.les{list-style:none;margin:0;padding:0}
+ol.les li{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ol.les{--nw:72px}html[lang=en] ol.les{--nw:90px}html[lang=ar] ol.les{--nw:78px}html[lang=ja] ol.les .lg:not(:has(.l-x)){display:none}
+ol.les a.m{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);gap:4px 12px;padding:12px 6px;color:inherit;text-decoration:none}
+ol.les a.m:hover,ol.les a.m:focus-visible{background:var(--panel);outline:none}
+ol.les .no{color:var(--red);font-weight:700;white-space:nowrap}
+ol.les .tt{font-weight:700}
+ol.les .st{font-weight:400;margin-inline-start:.6em}
+:is(ol.les,.idx) i.t{direction:ltr;unicode-bidi:isolate}
+ol.les .so{grid-column:2;font-size:14px;line-height:1.5}
+ol.les .lg{display:flex;gap:6px;font:14px/1.4 var(--lt)}
+ol.les .lg a{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+:is(html[lang=ja] .l-ja,html[lang=en] .l-x[hreflang=en],html[lang=ar] .l-x[hreflang=ar]){display:none!important}
+ol.les .lg a:hover,ol.les .lg a:focus-visible{background:var(--panel);outline:none;border-color:var(--ink)}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 30px}
+.idx h3{font-size:16px;margin:0 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.idx ul{list-style:none;margin:0;padding:0}
+.idx li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:16px;line-height:1.55}
+.idx .ks,.sl{white-space:nowrap}
+.idx .ks a,.sl a{display:inline-block;min-width:1.9em;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:0 6px;margin-inline-start:4px;font-size:14px}
+.idx .ks a:hover,.idx .ks a:focus-visible,.sl a:hover,.sl a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+table.srcs{border-collapse:collapse;width:100%}
+table.srcs th,table.srcs td{text-align:start;vertical-align:top;border-bottom:1px solid var(--rule);padding:10px 8px;font-size:16px;line-height:1.6}
+table.srcs th{font-size:14px;border-bottom:2px solid var(--ink)}
+table.srcs td b{display:block}
+table.srcs .sl{white-space:normal;min-width:9em}
+.sl a{margin:0 0 4px;margin-inline-end:4px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.cards2 a{display:block;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none;height:100%}
+.cards2 a:hover,.cards2 a:focus-visible{background:var(--panel);outline:none}
+.cards2 b{display:block}.cards2 span{font-size:15px;line-height:1.6;display:block}
+.how li{margin:4px 0}
+.hg .hgl{font-family:var(--eg)}
+@media (max-width:560px){header{padding:28px 18px 30px}main{padding:22px 18px 48px}ol.les li{grid-template-columns:minmax(0,1fr)}ol.les .lg{padding:0 6px 12px;padding-inline-start:calc(var(--nw) + 18px)}ol.les a.m{padding-bottom:8px}ol.les .st{display:block;margin-inline-start:0}
+ table.srcs,table.srcs tbody,table.srcs tr,table.srcs td{display:block}table.srcs thead{display:none}table.srcs td{border:0;padding:2px 0}table.srcs tr{border-bottom:1px solid var(--rule);padding:10px 0}}
+</style>
+<style>@media (min-width:641px){html:is([lang=ko],[lang=fr],[lang=zh-Hans]) table.unit td:nth-child(6){min-width:9.5em}}</style><style>html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}</style><style id="langs">.langrow{display:flex;justify-content:flex-end;padding:12px max(5vw,16px) 10px;position:relative;z-index:2}.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}.cblang a{color:inherit;text-decoration:none;padding:3px 12px;white-space:nowrap;font-size:13.5px}.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}html[dir=rtl] .cblang a+a{border-left:0;border-right:1px solid rgba(255,255,255,.35)}.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}html[lang=de] ol.les{--nw:92px}.cbchips a.jo{border-style:dashed}.jo small{font-size:.86em;margin-inline-start:.5em}.les a.m .jl{display:inline-block;margin-inline-start:.6em;padding:0 8px;border:1px dashed currentColor;border-radius:999px;font-size:13px;font-weight:400}@media(max-width:640px){.cblang{flex:1 1 auto;flex-wrap:wrap;border-radius:14px;justify-content:center}.cblang a{flex:1 0 auto;text-align:center;padding:4px 9px}}</style><link rel="alternate" hreflang="ja" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="ar" href="../ar/"><link rel="alternate" hreflang="de" href="../de/"><link rel="alternate" hreflang="fr" href="../fr/"><link rel="alternate" hreflang="zh-Hans" href="../zh/"><link rel="alternate" hreflang="ko" href="./"><style id="contact-css">p.contact{margin:12px 0 0;color:inherit;font-weight:600}p.contact a{color:inherit;text-decoration:underline}</style></head>
+<body>
+<header><div class="langrow"><span class="cblang" role="group" aria-label="Language"><a href="../" lang="ja" hreflang="ja">日本語</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="./" lang="ko" hreflang="ko" aria-current="true">한국어</a></span></div><div class="in"><p aria-hidden="true" class="hg" lang="egy-Egyp"><span class="hgl" lang="egy-Egyp">𓄔𓅓𓈖𓐰𓀀𓊤𓏲𓀁</span></p>
+<p class="hgc"><i class="t">sḏm.n=ı͗ ḫrw</i> “나는 목소리를 들었다” – 《시누헤 이야기》 24행</p>
+<h1>실용 중기 이집트어 입문</h1>
+<p class="sub">상형문자와 신관문자, 전 24과</p>
+<p>고대 이집트의 비문과 필사본에 실제로 쓰인 문장으로 배우는 입문 강좌입니다. 글자의 원리에서 시작하여, 마지막 네 과에서는 이야기, 자서전, 왕의 비문, 의학서와 수학책을 이어서 읽습니다.</p>
+<p>과의 구성, 설명, 음역, 주석, 번역은 모두 이 강좌를 위해 새로 쓴 것입니다. 예문은 원칙적으로 실제 비문과 필사본에서 가져왔습니다.</p>
+<p><b>지금은 제1과를 한국어로 볼 수 있고, 나머지는 일본어로 열립니다. 새로운 과를 차례로 더해 갑니다.</b></p>
+<a class="start" href="01/">제1과부터 시작하기</a>
+<a class="start alt" href="../../game/">기억 게임으로 외우기 (일본어)</a>
+</div></header>
+<main>
+<h2>각 과의 이용법</h2>
+<ul class="how">
+<li><b>차례대로 나아가기</b>: 문법을 한 과씩 쌓아 갑니다. 각 과의 끝에 연습 문제와 정답이 있습니다.</li>
+<li><b>카드로 읽기</b>: 글자와 음역을 같은 색 밑줄로 잇고, 낱말마다 직역과 언어학 방식(라이프치히)의 주석을 달았습니다.</li>
+<li><b>두 가지 문자</b>: 비문은 상형문자 그대로, 필사본은 신관문자로 보여 주고, 상형문자로 옮겨 쓴 것을 나란히 놓았습니다.</li>
+<li><b>수업에서 쓰기</b>: 각 과의 “수업 슬라이드로 보기”를 누르면, 위에 그림을 그릴 수 있는 슬라이드가 열립니다.</li>
+
+</ul>
+<h2>전 24과</h2>
+<section class="part"><div class="ph"><span class="pn">제1부</span><h3>글자와 명사구</h3><p>글자의 세 가지 구실에서 시작하여 명사 묶음을 읽는다</p></div><ol class="les"><li><a class="m" href="01/"><span class="no">제1과</span><span><span class="tt">글자의 원리</span><span class="st">이야기 속 낱말 읽기</span></span><span class="so">원전: 《난파당한 선원 이야기》, 인테프의 비석, 셈나 대국경비</span></a></li><li><a hreflang="ja" class="m" href="../02/"><span class="no">제2과</span><span><span class="tt">두 자음 글자·세 자음 글자와 명사<span class="jl">일본어</span></span><span class="st">바다와 가족의 낱말 읽기</span></span><span class="so">원전: 《난파당한 선원 이야기》, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../03/"><span class="no">제3과</span><span><span class="tt">명사구<span class="jl">일본어</span></span><span class="st">“높은 나무”, “이 섬”, “바다의 물결”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../04/"><span class="no">제4과</span><span><span class="tt">접미대명사와 전치사<span class="jl">일본어</span></span><span class="st">“너의 집”, “나에게”, “고향으로”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 셈나 대국경비, 인테프의 비석</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">제2부</span><h3>문장의 기본</h3><p>동사 없는 문장, 수와 날짜</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../05/"><span class="no">제5과</span><span><span class="tt">부사문<span class="jl">일본어</span></span><span class="st">“물고기가 거기에”, “보라”, “없는 것이 없었다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../06/"><span class="no">제6과</span><span><span class="tt">명사문<span class="jl">일본어</span></span><span class="st">“뱀이다”, “나는 왕이다”, “공격은 용기이다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 셈나 대국경비, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../07/"><span class="no">제7과</span><span><span class="tt">형용사문<span class="jl">일본어</span></span><span class="st">“그것은 좋다”, “얼마나 기쁜가”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../08/"><span class="no">제8과</span><span><span class="tt">수와 날짜<span class="jl">일본어</span></span><span class="st">“120큐빗의 배”, “치세 제16년”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 셈나 대국경비, 아흐모세 자서전</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">제3부</span><h3>동사의 기본</h3><p>한 군인의 자서전을 읽으며 동사의 주요 형태를 배운다</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../09/"><span class="no">제9과</span><span><span class="tt">상태형<span class="jl">일본어</span></span><span class="st">“나는 바다로 내려갔다”, “배는 죽었다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../10/"><span class="no">제10과</span><span><span class="tt">부정사와 유사 동사 구문<span class="jl">일본어</span></span><span class="st">“땅이 흔들리고 있었다”, “배가 올 것이다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../11/"><span class="no">제11과</span><span><span class="tt">완료형과 부정<span class="jl">일본어</span></span><span class="st">“나는 찾아냈다”, “한 사람도 남지 않았다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 셈나 대국경비, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../12/"><span class="no">제12과</span><span><span class="tt">미완료형·접속법·완결형<span class="jl">일본어</span></span><span class="st">“입은 사람을 구한다”, “네가 살도록”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../13/"><span class="no">제13과</span><span><span class="tt">전반부 정리<span class="jl">일본어</span></span><span class="st">“홀로 사흘을 보냈다”, “네케브에서 자랐다”</span></span><span class="so">원전: 《난파당한 선원 이야기》, 아흐모세 자서전</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">제4부</span><h3>동사 체계와 복합문</h3><p>왕의 비문에 나오는 짜임새 있는 문장을 읽는다</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../14/"><span class="no">제14과</span><span><span class="tt">명령형과 부정<span class="jl">일본어</span></span><span class="st">“적에게는 자비를 베풀지 않는다”</span></span><span class="so">원전: 셈나 대국경비, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../15/"><span class="no">제15과</span><span><span class="tt">분사<span class="jl">일본어</span></span><span class="st">“말하고 또 행하는 왕”, “듣는 사람”</span></span><span class="so">원전: 셈나 대국경비, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../16/"><span class="no">제16과</span><span><span class="tt">관계형과 관계절<span class="jl">일본어</span></span><span class="st">“내 폐하가 정한 이 국경”</span></span><span class="so">원전: 인테프의 비석, 셈나 대국경비</span></a></li><li><a hreflang="ja" class="m" href="../17/"><span class="no">제17과</span><span><span class="tt">수동<span class="jl">일본어</span></span><span class="st">“공격받으면 공격하는 자”</span></span><span class="so">원전: 셈나 대국경비, 아흐모세 자서전, 인테프의 비석</span></a></li><li><a hreflang="ja" class="m" href="../18/"><span class="no">제18과</span><span><span class="tt">이야기의 동사 형태<span class="jl">일본어</span></span><span class="st">“그러자 폐하는 표범처럼 격노하였다”</span></span><span class="so">원전: 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../19/"><span class="no">제19과</span><span><span class="tt">강조와 초점<span class="jl">일본어</span></span><span class="st">“그를 물러나게 하는 것은 되받아 말하는 것이다”</span></span><span class="so">원전: 셈나 대국경비, 아흐모세 자서전</span></a></li><li><a hreflang="ja" class="m" href="../20/"><span class="no">제20과</span><span><span class="tt">종속절과 조건<span class="jl">일본어</span></span><span class="st">“이 국경을 지키는 자는 나의 아들이다”</span></span><span class="so">원전: 셈나 대국경비, 아흐모세 자서전</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">제5부</span><h3>강독</h3><p>긴 글을 이어서 읽는다</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../21/"><span class="no">제21과</span><span><span class="tt">강독: 난파당한 선원 이야기<span class="jl">일본어</span></span><span class="st">돌아온 배</span></span><span class="so">원전: 《난파당한 선원 이야기》</span></a></li><li><a hreflang="ja" class="m" href="../22/"><span class="no">제22과</span><span><span class="tt">강독: 시누헤와 농부<span class="jl">일본어</span></span><span class="st">목마른 밤과 길 떠남</span></span><span class="so">원전: 《시누헤 이야기》, 《말 잘하는 농부》</span></a></li><li><a hreflang="ja" class="m" href="../23/"><span class="no">제23과</span><span><span class="tt">강독: 자서전 비문과 왕의 비문<span class="jl">일본어</span></span><span class="st">용사의 이름, 왕의 말</span></span><span class="so">원전: 아흐모세 자서전, 셈나 대국경비</span></a></li><li><a hreflang="ja" class="m" href="../24/"><span class="no">제24과</span><span><span class="tt">강독: 의학과 수학, 그리고 신이집트어로<span class="jl">일본어</span></span><span class="st">눈약, 둥근 밭, 되살아난 거위</span></span><span class="so">원전: 에베르스·린드·웨스트카 파피루스</span></a></li></ol></section>
+<h2>문법으로 찾기</h2>
+<p>숫자는 과의 번호입니다.</p>
+<div class="idx"><div><h3>문자</h3><ul><li><span>한 자음 글자</span><span class="ks"><a href="01/" title="제1과 글자의 원리">1</a></span></li><li><span>두 자음 글자·세 자음 글자</span><span class="ks"><a href="../02/" title="제2과 두 자음 글자·세 자음 글자와 명사">2</a></span></li><li><span>음 보충 글자</span><span class="ks"><a href="../02/" title="제2과 두 자음 글자·세 자음 글자와 명사">2</a></span></li><li><span>한정부호</span><span class="ks"><a href="01/" title="제1과 글자의 원리">1</a><a href="../03/" title="제3과 명사구">3</a></span></li><li><span>신관문자</span><span class="ks"><a href="01/" title="제1과 글자의 원리">1</a></span></li><li><span>신관문자의 필체</span><span class="ks"><a href="../22/" title="제22과 강독: 시누헤와 농부">22</a><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li><li><span>신관문자의 숫자</span><span class="ks"><a href="../08/" title="제8과 수와 날짜">8</a><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li></ul></div><div><h3>명사·대명사</h3><ul><li><span>명사의 성과 수</span><span class="ks"><a href="../02/" title="제2과 두 자음 글자·세 자음 글자와 명사">2</a></span></li><li><span>지시사 <i class="t">pn</i>, <i class="t">tn</i></span><span class="ks"><a href="../03/" title="제3과 명사구">3</a></span></li><li><span>속격 “~의”</span><span class="ks"><a href="../03/" title="제3과 명사구">3</a></span></li><li><span>접미대명사</span><span class="ks"><a href="../04/" title="제4과 접미대명사와 전치사">4</a></span></li><li><span>의존대명사</span><span class="ks"><a href="../05/" title="제5과 부사문">5</a></span></li><li><span>독립대명사</span><span class="ks"><a href="../06/" title="제6과 명사문">6</a></span></li><li><span>전치사</span><span class="ks"><a href="../04/" title="제4과 접미대명사와 전치사">4</a></span></li><li><span>수·날짜·분수</span><span class="ks"><a href="../08/" title="제8과 수와 날짜">8</a></span></li><li><span>정관사 <i class="t">pꜣ</i></span><span class="ks"><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li></ul></div><div><h3>동사 없는 문장</h3><ul><li><span>부사문</span><span class="ks"><a href="../05/" title="제5과 부사문">5</a></span></li><li><span>명사문, <i class="t">pw</i></span><span class="ks"><a href="../06/" title="제6과 명사문">6</a></span></li><li><span>형용사와 그 일치</span><span class="ks"><a href="../03/" title="제3과 명사구">3</a></span></li><li><span>형용사문, <i class="t">.wı͗</i></span><span class="ks"><a href="../07/" title="제7과 형용사문">7</a></span></li><li><span>“~보다”</span><span class="ks"><a href="../07/" title="제7과 형용사문">7</a></span></li><li><span>니스바 형용사</span><span class="ks"><a href="../07/" title="제7과 형용사문">7</a></span></li><li><span>존재의 부정 <i class="t">nn</i></span><span class="ks"><a href="../05/" title="제5과 부사문">5</a><a href="../11/" title="제11과 완료형과 부정">11</a></span></li></ul></div><div><h3>동사의 형태</h3><ul><li><span>상태형</span><span class="ks"><a href="../09/" title="제9과 상태형">9</a></span></li><li><span>부정사, 서술 부정사</span><span class="ks"><a href="../10/" title="제10과 부정사와 유사 동사 구문">10</a></span></li><li><span>유사 동사 구문 <i class="t">ḥr</i>, <i class="t">m</i>, <i class="t">r</i></span><span class="ks"><a href="../10/" title="제10과 부정사와 유사 동사 구문">10</a></span></li><li><span><i class="t">sḏm.n=f</i></span><span class="ks"><a href="../11/" title="제11과 완료형과 부정">11</a></span></li><li><span><i class="t">sḏm=f</i> (미완료형·완결형·접속법)</span><span class="ks"><a href="../12/" title="제12과 미완료형·접속법·완결형">12</a></span></li><li><span>명령형</span><span class="ks"><a href="../14/" title="제14과 명령형과 부정">14</a></span></li><li><span>분사</span><span class="ks"><a href="../15/" title="제15과 분사">15</a></span></li><li><span>관계형</span><span class="ks"><a href="../16/" title="제16과 관계형과 관계절">16</a></span></li><li><span>수동 <i class="t">.tw</i>, <i class="t">sḏm(w)</i></span><span class="ks"><a href="../17/" title="제17과 수동">17</a></span></li><li><span><i class="t">ꜥḥꜥ.n</i></span><span class="ks"><a href="../11/" title="제11과 완료형과 부정">11</a><a href="../18/" title="제18과 이야기의 동사 형태">18</a></span></li><li><span><i class="t">sḏm.ı͗n=f</i>, <i class="t">sḏm.ḫr=f</i></span><span class="ks"><a href="../18/" title="제18과 이야기의 동사 형태">18</a><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li><li><span>미래 분사 <i class="t">sḏm.tı͗=fı͗</i></span><span class="ks"><a href="../20/" title="제20과 종속절과 조건">20</a></span></li><li><span><i class="t">sḏm.t=f</i></span><span class="ks"><a href="../20/" title="제20과 종속절과 조건">20</a></span></li></ul></div><div><h3>부정·절·강조</h3><ul><li><span>부정 <i class="t">nı͗</i>, <i class="t">nn</i>, <i class="t">tm</i></span><span class="ks"><a href="../11/" title="제11과 완료형과 부정">11</a><a href="../14/" title="제14과 명령형과 부정">14</a></span></li><li><span><i class="t">nı͗ … ı͗s</i></span><span class="ks"><a href="../06/" title="제6과 명사문">6</a><a href="../14/" title="제14과 명령형과 부정">14</a></span></li><li><span>관계사 <i class="t">n.tı͗</i>, <i class="t">ı͗w.tı͗</i></span><span class="ks"><a href="../16/" title="제16과 관계형과 관계절">16</a></span></li><li><span>분사문 <i class="t">ı͗n</i></span><span class="ks"><a href="../19/" title="제19과 강조와 초점">19</a></span></li><li><span>제2시제</span><span class="ks"><a href="../19/" title="제19과 강조와 초점">19</a></span></li><li><span>조건·주제 <i class="t">ı͗r</i></span><span class="ks"><a href="../20/" title="제20과 종속절과 조건">20</a></span></li><li><span>이유·목적의 절</span><span class="ks"><a href="../20/" title="제20과 종속절과 조건">20</a></span></li><li><span><i class="t">ı͗sṯ</i></span><span class="ks"><a href="../05/" title="제5과 부사문">5</a><a href="../20/" title="제20과 종속절과 조건">20</a></span></li></ul></div><div><h3>그다음으로</h3><ul><li><span>신이집트어</span><span class="ks"><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li><li><span>콥트어</span><span class="ks"><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></span></li></ul></div></div>
+<h2>원전으로 찾기</h2>
+<table class="srcs"><thead><tr><th>원전</th><th>읽는 과</th></tr></thead><tbody><tr><td><b>셈나 대국경비</b>세누스레트 3세가 누비아 국경에 세운 비석 (베를린 ÄM 1157, 제12왕조). 상형문자</td><td class="sl"><a href="01/" title="제1과 글자의 원리">1</a><a href="../04/" title="제4과 접미대명사와 전치사">4</a><a href="../06/" title="제6과 명사문">6</a><a href="../08/" title="제8과 수와 날짜">8</a><a href="../11/" title="제11과 완료형과 부정">11</a><a href="../14/" title="제14과 명령형과 부정">14</a><a href="../15/" title="제15과 분사">15</a><a href="../16/" title="제16과 관계형과 관계절">16</a><a href="../17/" title="제17과 수동">17</a><a href="../19/" title="제19과 강조와 초점">19</a><a href="../20/" title="제20과 종속절과 조건">20</a><a href="../23/" title="제23과 강독: 자서전 비문과 왕의 비문">23</a></td></tr><tr><td><b>세네트의 아들 인테프의 비석</b>세누스레트 1세의 시종장의 비석 (영국박물관 EA 581, 제12왕조). 상형문자</td><td class="sl"><a href="01/" title="제1과 글자의 원리">1</a><a href="../02/" title="제2과 두 자음 글자·세 자음 글자와 명사">2</a><a href="../03/" title="제3과 명사구">3</a><a href="../04/" title="제4과 접미대명사와 전치사">4</a><a href="../06/" title="제6과 명사문">6</a><a href="../07/" title="제7과 형용사문">7</a><a href="../14/" title="제14과 명령형과 부정">14</a><a href="../15/" title="제15과 분사">15</a><a href="../16/" title="제16과 관계형과 관계절">16</a><a href="../17/" title="제17과 수동">17</a></td></tr><tr><td><b>아바나의 아들 아흐모세의 자서전</b>제18왕조 초 군인의 무덤 비문 (엘카브 5호 무덤). 상형문자</td><td class="sl"><a href="../05/" title="제5과 부사문">5</a><a href="../08/" title="제8과 수와 날짜">8</a><a href="../09/" title="제9과 상태형">9</a><a href="../10/" title="제10과 부정사와 유사 동사 구문">10</a><a href="../11/" title="제11과 완료형과 부정">11</a><a href="../12/" title="제12과 미완료형·접속법·완결형">12</a><a href="../13/" title="제13과 전반부 정리">13</a><a href="../17/" title="제17과 수동">17</a><a href="../18/" title="제18과 이야기의 동사 형태">18</a><a href="../19/" title="제19과 강조와 초점">19</a><a href="../20/" title="제20과 종속절과 조건">20</a><a href="../23/" title="제23과 강독: 자서전 비문과 왕의 비문">23</a></td></tr><tr><td><b>《난파당한 선원 이야기》</b>중왕국의 두루마리 (에르미타주 파피루스 1115). 신관문자. 제21과에서 이어서 읽고, 다른 과에서도 끝부분에서 필사본 사진으로 조금씩 읽습니다</td><td class="sl"><a href="01/" title="제1과 글자의 원리">1</a><a href="../02/" title="제2과 두 자음 글자·세 자음 글자와 명사">2</a><a href="../03/" title="제3과 명사구">3</a><a href="../04/" title="제4과 접미대명사와 전치사">4</a><a href="../05/" title="제5과 부사문">5</a><a href="../06/" title="제6과 명사문">6</a><a href="../07/" title="제7과 형용사문">7</a><a href="../08/" title="제8과 수와 날짜">8</a><a href="../09/" title="제9과 상태형">9</a><a href="../10/" title="제10과 부정사와 유사 동사 구문">10</a><a href="../11/" title="제11과 완료형과 부정">11</a><a href="../12/" title="제12과 미완료형·접속법·완결형">12</a><a href="../13/" title="제13과 전반부 정리">13</a><a href="../14/" title="제14과 명령형과 부정">14</a><a href="../15/" title="제15과 분사">15</a><a href="../16/" title="제16과 관계형과 관계절">16</a><a href="../17/" title="제17과 수동">17</a><a href="../18/" title="제18과 이야기의 동사 형태">18</a><a href="../19/" title="제19과 강조와 초점">19</a><a href="../20/" title="제20과 종속절과 조건">20</a><a href="../21/" title="제21과 강독: 난파당한 선원 이야기">21</a><a href="../23/" title="제23과 강독: 자서전 비문과 왕의 비문">23</a></td></tr><tr><td><b>《시누헤 이야기》</b>중왕국의 두루마리 (P. Berlin 3022). 신관문자</td><td class="sl"><a href="../22/" title="제22과 강독: 시누헤와 농부">22</a></td></tr><tr><td><b>《말 잘하는 농부》</b>중왕국의 두루마리 (P. Berlin 10499). 신관문자</td><td class="sl"><a href="../22/" title="제22과 강독: 시누헤와 농부">22</a></td></tr><tr><td><b>웨스트카 파피루스</b>마법사들의 이야기 모음 (P. Berlin 3033, 제2중간기). 신관문자</td><td class="sl"><a href="../08/" title="제8과 수와 날짜">8</a><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></td></tr><tr><td><b>린드 수학 파피루스</b>문제집 (영국박물관 EA 10057·10058, 힉소스 시대의 사본). 신관문자</td><td class="sl"><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></td></tr><tr><td><b>에베르스 파피루스</b>의학 두루마리 (라이프치히 대학 도서관, 제18왕조 초). 신관문자</td><td class="sl"><a href="../24/" title="제24과 강독: 의학과 수학, 그리고 신이집트어로">24</a></td></tr></tbody></table>
+<h2>이다음으로</h2>
+<ul class="cards2">
+<li><a href="../../game/"><b>기억 게임 “미우의 서기 수업”</b><span>고양이 견습 서기 미우와 함께 제1~12과의 글자·낱말·문장을 외웁니다. 퀴즈, 짝 맞추기, 카드 뒤집기, 낱말 만들기 (일본어)</span></a></li>
+<li><a href="../../"><b>읽기 과정과 예습 안내</b><span>공양문, 자서전 비문, 《난파당한 선원 이야기》, 《시누헤 이야기》를 이어서 읽는 읽기 과정과, 교과서의 각 장에 맞춘 예습 안내의 차례</span></a></li>
+<li><a href="../24/"><b>신이집트어와 콥트어로</b><span>제24과의 후반부에 문법의 변화와 콥트어에 남은 낱말의 표가 있습니다</span></a></li>
+</ul>
+<p class="note">상형문자는 Egyptian Text, 음역은 Gentium Plus로 표시합니다 (SIL Open Font License 1.1, 사용권 전문: <a href="../../fonts/OFL-EgyptianText.txt">Egyptian Text</a>, <a href="../../fonts/OFL-GentiumPlus.txt">Gentium Plus</a>). 도판과 필사본 복제본은 저작권이 끝난 것을 쓰고, 각 과의 끝에 출처를 밝혔습니다.</p>
+</main>
+<footer class="contactband" style="border-top:1px solid var(--rule);padding:18px max(5vw,16px) 28px;color:var(--ink)"><div style="max-width:1080px;margin:0 auto"><p class="contact">문의: 미야가와 소(宮川創), <a href="mailto:miyagawa.so.kb@u.tsukuba.ac.jp">miyagawa.so.kb@u.tsukuba.ac.jp</a></p></div></footer>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn,.stage .hint{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
+</style>
+<!--iglfx--><style id="iglfx-css">
+.igl.has-fx{position:relative;padding-right:44px}
+.iglfx{position:absolute;top:5px;right:6px;width:30px;height:30px;display:grid;place-items:center;padding:0;margin:0;
+  border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx:hover,.iglfx:focus-visible,.exfx:hover,.exfx:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx svg{width:17px;height:17px;display:block}
+.exfx-row{display:flex;justify-content:flex-end;margin:0 0 4px}
+.cno.has-exfx{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exfx{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;margin:0;border:1px solid var(--ink);border-radius:14px;
+  background:var(--bg);color:var(--ink);font:600 12.5px/1 var(--jp,sans-serif);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.exfx svg{width:15px;height:15px;display:block;flex:none}
+.iglfx-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top)) 12px 12px;background:rgba(0,0,0,.62)}
+.iglfx-box{position:relative;box-sizing:border-box;width:min(1180px,100%);max-height:calc(100dvh - 24px);overflow:auto;
+  background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:22px clamp(14px,3vw,34px) 24px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.iglfx-box .igl{display:flex!important;gap:clamp(8px,1.6vw,16px) clamp(16px,3vw,40px);margin:6px 0 4px;padding:clamp(12px,2vw,22px) clamp(12px,2.4vw,26px);
+  padding-right:clamp(12px,2.4vw,26px);border-radius:10px}
+.iglfx-box .igh{font-size:clamp(13px,1.7vw,18px);color:var(--ink);margin-bottom:4px}
+.iglfx-box .igw>i{font-size:clamp(34px,6.4vw,66px);line-height:1.25}
+.iglfx-box .igw .igg{font-size:clamp(17px,2.9vw,29px);line-height:1.4;margin-top:2px}
+.iglfx-tr{margin:14px 2px 0;font-size:clamp(15px,2.2vw,22px);line-height:1.6;color:var(--ink)}
+.iglfx-tr .igl{display:none!important}
+.exfx-box{padding-top:52px}
+.exfx-box .al{border:0;border-radius:0;padding:0;margin:0;width:auto;max-width:none;min-width:0;background:none;box-shadow:none;overflow:visible}
+.exfx-box .ilx{zoom:var(--z,1.6);margin:0 0 8px}
+.exfx-box .atr{font-size:clamp(16px,2.2vw,22px);line-height:1.6;color:var(--ink);margin-top:10px}
+.exfx-box .atr .igl{font-size:16px}
+.exfx-box .hrt,.exfx-box .chs,.exfx-box .exfx-row,.exfx-box .exfx,.exfx-box .iglfx{display:none!important}
+.iglfx-x{position:absolute;top:8px;right:10px;width:36px;height:36px;display:grid;place-items:center;padding:0;z-index:2;
+  border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx-x:hover,.iglfx-x:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx-x svg{width:18px;height:18px;display:block}
+html.iglfx-lock{overflow:hidden}
+.tbfx-row{display:flex;justify-content:flex-end;margin:2px 0 4px}
+.tbfx-box{width:min(1600px,100%);padding-top:56px}
+.tbfx-wrap{zoom:var(--z,1.4);width:max-content;max-width:none}
+.tbfx-wrap table{margin:0}
+.tbfx-bar{position:absolute;top:8px;left:12px;display:flex;align-items:center;gap:6px;z-index:2}
+.tbfx-bar button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--ink);border-radius:50%;
+  background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.tbfx-bar button:hover,.tbfx-bar button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.tbfx-bar svg{width:18px;height:18px;display:block}
+.tbfx-bar output{min-width:3.4em;text-align:center;font:600 14px/1 var(--jp,sans-serif);color:var(--ink)}
+.tbfx-box .tbfx-row,.tbfx-box .tbfx{display:none!important}
+@media print{.iglfx,.exfx,.exfx-row,.tbfx-row{display:none!important}}
+</style><script>(function(){if(window.__iglfx)return;window.__iglfx=1;
+var LB={"ja": {"open": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9\u3092\u5927\u304d\u304f\u8868\u793a", "close": "\u9589\u3058\u308b", "title": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9", "exopen": "\u4f8b\u6587\u3092\u5927\u304d\u304f\u8868\u793a", "exlabel": "\u4f8b\u6587\u3092\u62e1\u5927", "extitle": "\u4f8b\u6587", "tbopen": "\u8868\u3092\u5927\u304d\u304f\u8868\u793a", "tblabel": "\u8868\u3092\u62e1\u5927", "tbtitle": "\u8868", "zin": "\u62e1\u5927", "zout": "\u7e2e\u5c0f"}, "en": {"open": "Show the linguistic gloss large", "close": "Close", "title": "Linguistic gloss", "exopen": "Show the example large", "exlabel": "Enlarge", "extitle": "Example", "tbopen": "Show the table large", "tblabel": "Enlarge table", "tbtitle": "Table", "zin": "Zoom in", "zout": "Zoom out"}, "ar": {"open": "\u0639\u0631\u0636 \u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "close": "\u0625\u063a\u0644\u0627\u0642", "title": "\u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a", "exopen": "\u0639\u0631\u0636 \u0627\u0644\u0645\u062b\u0627\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "exlabel": "\u062a\u0643\u0628\u064a\u0631", "extitle": "\u0627\u0644\u0645\u062b\u0627\u0644", "tbopen": "\u0639\u0631\u0636 \u0627\u0644\u062c\u062f\u0648\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "tblabel": "\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062c\u062f\u0648\u0644", "tbtitle": "\u0627\u0644\u062c\u062f\u0648\u0644", "zin": "\u062a\u0643\u0628\u064a\u0631", "zout": "\u062a\u0635\u063a\u064a\u0631"}, "de": {"open": "Interlinearglossen gro\u00df anzeigen", "close": "Schlie\u00dfen", "title": "Interlinearglossen", "exopen": "Beispiel gro\u00df anzeigen", "exlabel": "Vergr\u00f6\u00dfern", "extitle": "Beispiel", "tbopen": "Tabelle gro\u00df anzeigen", "tblabel": "Tabelle vergr\u00f6\u00dfern", "tbtitle": "Tabelle", "zin": "Vergr\u00f6\u00dfern", "zout": "Verkleinern"}, "fr": {"open": "Afficher les gloses en grand", "close": "Fermer", "title": "Gloses interlin\u00e9aires", "exopen": "Afficher l\u2019exemple en grand", "exlabel": "Agrandir", "extitle": "Exemple", "tbopen": "Afficher le tableau en grand", "tblabel": "Agrandir le tableau", "tbtitle": "Tableau", "zin": "Agrandir", "zout": "R\u00e9duire"}, "ko": {"open": "\ud589\uac04 \uc8fc\uc11d \ud06c\uac8c \ubcf4\uae30", "close": "\ub2eb\uae30", "title": "\ud589\uac04 \uc8fc\uc11d", "exopen": "\uc608\ubb38 \ud06c\uac8c \ubcf4\uae30", "exlabel": "\ud06c\uac8c \ubcf4\uae30", "extitle": "\uc608\ubb38", "tbopen": "\ud45c \ud06c\uac8c \ubcf4\uae30", "tblabel": "\ud45c \ud06c\uac8c \ubcf4\uae30", "tbtitle": "\ud45c", "zin": "\ud655\ub300", "zout": "\ucd95\uc18c"}, "zh": {"open": "\u653e\u5927\u663e\u793a\u9010\u8bcd\u6807\u6ce8", "close": "\u5173\u95ed", "title": "\u9010\u8bcd\u6807\u6ce8", "exopen": "\u653e\u5927\u663e\u793a\u4f8b\u53e5", "exlabel": "\u653e\u5927", "extitle": "\u4f8b\u53e5", "tbopen": "\u653e\u5927\u663e\u793a\u8868\u683c", "tblabel": "\u653e\u5927\u8868\u683c", "tbtitle": "\u8868\u683c", "zin": "\u653e\u5927", "zout": "\u7f29\u5c0f"}},lg=(document.documentElement.lang||'ja').slice(0,2),T=LB[lg]||LB.ja,NS='http://www.w3.org/2000/svg',A=Array.prototype;
+function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');
+p.setAttribute('stroke-width','2.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);return s;}
+var ZOOM='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',LENS='M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6',CLOSE='M6 6l12 12M18 6L6 18';
+function strip(n){A.forEach.call(n.querySelectorAll('.iglfx,.exfx,.exfx-row,.hrt,.chs'),function(e){e.remove();});
+A.forEach.call(n.querySelectorAll('.has-fx'),function(e){e.classList.remove('has-fx');});return n;}
+function modal(kind,title,fill,btn){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',title);var box=document.createElement('div');box.className='iglfx-box'+(kind==='ex'?' exfx-box':'');
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+box.appendChild(x);fill(box);ov.appendChild(box);document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);window.removeEventListener('resize',fit);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}}
+function fit(){var il=box.querySelector('.ilx');if(!il)return;il.style.setProperty('--z','1');il.style.flexWrap='nowrap';il.style.width='max-content';
+var w=il.getBoundingClientRect().width||1,h=il.getBoundingClientRect().height||1;il.style.flexWrap='';il.style.width='';
+var cw=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight),ch=window.innerHeight*.5;
+var z=Math.min(cw/w,ch/h,2.6);z=Math.max(z,1.2);il.style.setProperty('--z',z.toFixed(3));}
+x.addEventListener('click',close);ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',key,true);window.addEventListener('resize',fit);fit();x.focus();}
+function openGloss(g,btn){modal('gl',T.title,function(box){box.appendChild(strip(g.cloneNode(true)));var p=g.closest('.atr');
+if(p){var t=p.cloneNode(true);A.forEach.call(t.querySelectorAll('.igl'),function(e){e.remove();});
+if(t.textContent.trim()){var d=document.createElement('p');d.className='iglfx-tr';d.innerHTML=t.innerHTML;box.appendChild(d);}}},btn);}
+var PLUS='M12 5v14M5 12h14',MINUS='M5 12h14';
+function openTb(tb,btn,ph){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',ph?btn.textContent:T.tbtitle);var box=document.createElement('div');box.className='iglfx-box tbfx-box'+(ph?' phfx-box':'');
+if(ph)A.forEach.call(tb.querySelectorAll('img[loading]'),function(i){i.removeAttribute('loading');});
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+var bar=document.createElement('div');bar.className='tbfx-bar';var zo=document.createElement('button');zo.type='button';zo.title=T.zout;zo.setAttribute('aria-label',T.zout);zo.appendChild(icon(MINUS));
+var out=document.createElement('output');var zi=document.createElement('button');zi.type='button';zi.title=T.zin;zi.setAttribute('aria-label',T.zin);zi.appendChild(icon(PLUS));
+bar.appendChild(zo);bar.appendChild(out);bar.appendChild(zi);var w=document.createElement('div');w.className='tbfx-wrap';var c=tb.cloneNode(true);c.removeAttribute('id');
+A.forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});w.appendChild(c);box.appendChild(x);box.appendChild(bar);box.appendChild(w);ov.appendChild(box);
+document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');var z=1.4;
+function set(v){z=Math.max(.6,Math.min(4,v));w.style.setProperty('--z',z.toFixed(3));out.textContent=Math.round(z*100)+'%';}
+function fit(){w.style.setProperty('--z','1');var tw=w.getBoundingClientRect().width||1;var cs=getComputedStyle(box);
+var cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(ph){var th=w.getBoundingClientRect().height||1;set(Math.max(1.3,Math.min(cw/tw,2.4,Math.max(1.3,(window.innerHeight-110)/th))));}else set(Math.max(1.25,Math.min(cw/tw,2.4)));}
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.key==='+'||e.key==='='){e.preventDefault();set(z*1.2);}else if(e.key==='-'){e.preventDefault();set(z/1.2);}}
+x.addEventListener('click',close);zi.addEventListener('click',function(){set(z*1.2);});zo.addEventListener('click',function(){set(z/1.2);});
+ov.addEventListener('click',function(e){if(e.target===ov)close();});document.addEventListener('keydown',key,true);fit();x.focus();}
+function openEx(al,btn){modal('ex',T.extitle,function(box){var c=strip(al.cloneNode(true));c.removeAttribute('id');box.appendChild(c);},btn);}
+function add(){A.forEach.call(document.querySelectorAll('.igl'),function(g){
+if(g.classList.contains('has-fx')||g.closest('.stage,#deck,.deck,.iglfx-box'))return;
+var b=document.createElement('button');b.type='button';b.className='iglfx';b.title=T.open;b.setAttribute('aria-label',T.open);
+b.appendChild(icon(ZOOM));b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openGloss(g,b);});
+g.classList.add('has-fx');g.appendChild(b);});
+A.forEach.call(document.querySelectorAll('.al'),function(al){
+if(al.classList.contains('has-exfx')||!al.querySelector('.ilx')||al.closest('.stage,#deck,.deck,.iglfx-box,figure.hero'))return;
+var b=document.createElement('button');b.type='button';b.className='exfx';b.title=T.exopen;b.setAttribute('aria-label',T.exopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.exlabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openEx(al,b);});
+al.classList.add('has-exfx');var cno=al.previousElementSibling;
+if(cno&&cno.classList.contains('cno')&&!cno.querySelector('.exfx')){cno.classList.add('has-exfx');cno.appendChild(b);}
+else{var r=document.createElement('div');r.className='exfx-row';r.appendChild(b);al.insertBefore(r,al.firstChild);}});
+A.forEach.call(document.querySelectorAll('table'),function(t){
+if(t.classList.contains('has-tbfx')||t.closest('.stage,#deck,.deck,.iglfx-box,dialog')||t.rows.length<2)return;
+var host=t.parentElement&&t.parentElement.classList.contains('scroll')?t.parentElement:t;
+var b=document.createElement('button');b.type='button';b.className='exfx tbfx';b.title=T.tbopen;b.setAttribute('aria-label',T.tbopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.tblabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openTb(host,b);});
+t.classList.add('has-tbfx');var r=document.createElement('div');r.className='tbfx-row';r.appendChild(b);host.parentNode.insertBefore(r,host);});
+A.forEach.call(document.querySelectorAll('.mzb'),function(b){if(b.__z||b.closest('.stage,#deck,.deck,.iglfx-box'))return;b.__z=1;
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=b.closest('.msf,.mpl');if(h)openTb(h,b,1);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();</script>
+</body>
+</html>

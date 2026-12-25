@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>中埃及语实用入门 目录</title>
+<style>
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gentium Plus";src:url("../../fonts/GentiumPlus-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Egyptian Text";src:url("../../fonts/EgyptianText.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#ebe6de);--mute:light-dark(#5f5950,#a59e93);
+  --rule:light-dark(#e3ded5,#2d2a26);--panel:light-dark(#f4f4f2,#1b1a19);
+  --red:light-dark(#ad231a,#f07a6c);--fai:light-dark(#0d4f55,#0b3337);--fai2:light-dark(#0b6670,#69c4cb);
+  --jp:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun","Noto Serif CJK SC","Noto Sans CJK SC",serif;
+  --lt:"Gentium Plus","Noto Serif",serif;--eg:"Egyptian Text",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--jp)}
+header{background:var(--fai);color:#f3f1ec;padding:56px 24px 44px}
+header .in,main{max-width:820px;margin:0 auto}
+header .kick{font-size:14px;letter-spacing:.12em;opacity:.8;margin:0 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 14px;font-weight:700}
+header p{margin:0;opacity:.92}
+.hg{font-family:var(--eg);font-size:44px;line-height:1;margin:0 0 18px;letter-spacing:.06em}
+main{padding:36px 24px 64px}
+h2{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:40px 0 14px}
+ol.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.toc li{border-bottom:1px solid var(--rule)}
+ol.toc a{display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:baseline;padding:14px 6px;color:inherit;text-decoration:none}
+ol.toc a:hover,ol.toc a:focus-visible{background:var(--panel);outline:none}
+ol.toc .no{color:var(--red);font-weight:700}
+ol.toc .tt{font-weight:600}
+ol.toc .ch{color:var(--mute);font-size:14px;white-space:nowrap}
+i.t{font-family:var(--lt);font-style:italic;font-weight:400}
+p.note,li.note{color:var(--mute);font-size:15px}
+a{color:var(--fai2)}
+@media (max-width:560px){ol.toc a{grid-template-columns:4.6em 1fr}ol.toc .ch{grid-column:2}}
+.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}
+.cblang a{color:inherit;text-decoration:none}
+.cblang a{padding:3px 12px;white-space:nowrap;font-size:13.5px}
+.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}
+.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}
+
+.langrow{display:flex;justify-content:flex-end;padding:0 0 12px}
+header .in{max-width:900px}main{max-width:900px}
+header .hg{margin-bottom:6px}
+header .hgc{font-size:14.5px;margin:0 0 22px;opacity:1}
+header .sub{font-size:clamp(17px,2.4vw,21px);margin:0 0 16px;font-weight:600}
+header p+p{margin-top:10px}
+.start{display:inline-block;margin-top:20px;background:#f3f1ec;color:#0d4f55;text-decoration:none;font-weight:700;padding:9px 20px;border-radius:8px}
+.start:hover,.start:focus-visible{background:#fff;outline:2px solid #fff;outline-offset:2px}
+.start{margin-inline-end:10px}.start.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #f3f1ec}.start.alt:hover,.start.alt:focus-visible{background:#ffffff22}
+section.part{margin-top:34px}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.ph h3{margin:0;font-size:20px}
+.ph .pn{color:var(--red);font-weight:700;font-size:15px;letter-spacing:.06em}
+.ph p{margin:0;font-size:15px}
+ol.les{list-style:none;margin:0;padding:0}
+ol.les li{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ol.les{--nw:72px}html[lang=en] ol.les{--nw:90px}html[lang=ar] ol.les{--nw:78px}html[lang=ja] ol.les .lg:not(:has(.l-x)){display:none}
+ol.les a.m{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);gap:4px 12px;padding:12px 6px;color:inherit;text-decoration:none}
+ol.les a.m:hover,ol.les a.m:focus-visible{background:var(--panel);outline:none}
+ol.les .no{color:var(--red);font-weight:700;white-space:nowrap}
+ol.les .tt{font-weight:700}
+ol.les .st{font-weight:400;margin-inline-start:.6em}
+:is(ol.les,.idx) i.t{direction:ltr;unicode-bidi:isolate}
+ol.les .so{grid-column:2;font-size:14px;line-height:1.5}
+ol.les .lg{display:flex;gap:6px;font:14px/1.4 var(--lt)}
+ol.les .lg a{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+:is(html[lang=ja] .l-ja,html[lang=en] .l-x[hreflang=en],html[lang=ar] .l-x[hreflang=ar]){display:none!important}
+ol.les .lg a:hover,ol.les .lg a:focus-visible{background:var(--panel);outline:none;border-color:var(--ink)}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 30px}
+.idx h3{font-size:16px;margin:0 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.idx ul{list-style:none;margin:0;padding:0}
+.idx li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:16px;line-height:1.55}
+.idx .ks,.sl{white-space:nowrap}
+.idx .ks a,.sl a{display:inline-block;min-width:1.9em;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:0 6px;margin-inline-start:4px;font-size:14px}
+.idx .ks a:hover,.idx .ks a:focus-visible,.sl a:hover,.sl a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+table.srcs{border-collapse:collapse;width:100%}
+table.srcs th,table.srcs td{text-align:start;vertical-align:top;border-bottom:1px solid var(--rule);padding:10px 8px;font-size:16px;line-height:1.6}
+table.srcs th{font-size:14px;border-bottom:2px solid var(--ink)}
+table.srcs td b{display:block}
+table.srcs .sl{white-space:normal;min-width:9em}
+.sl a{margin:0 0 4px;margin-inline-end:4px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.cards2 a{display:block;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none;height:100%}
+.cards2 a:hover,.cards2 a:focus-visible{background:var(--panel);outline:none}
+.cards2 b{display:block}.cards2 span{font-size:15px;line-height:1.6;display:block}
+.how li{margin:4px 0}
+.hg .hgl{font-family:var(--eg)}
+@media (max-width:560px){header{padding:28px 18px 30px}main{padding:22px 18px 48px}ol.les li{grid-template-columns:minmax(0,1fr)}ol.les .lg{padding:0 6px 12px;padding-inline-start:calc(var(--nw) + 18px)}ol.les a.m{padding-bottom:8px}ol.les .st{display:block;margin-inline-start:0}
+ table.srcs,table.srcs tbody,table.srcs tr,table.srcs td{display:block}table.srcs thead{display:none}table.srcs td{border:0;padding:2px 0}table.srcs tr{border-bottom:1px solid var(--rule);padding:10px 0}}
+</style>
+<style>@media (min-width:641px){html:is([lang=ko],[lang=fr],[lang=zh-Hans]) table.unit td:nth-child(6){min-width:9.5em}}</style><style id="langs">.langrow{display:flex;justify-content:flex-end;padding:12px max(5vw,16px) 10px;position:relative;z-index:2}.cblang{display:flex;flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;font:13px/1.5 var(--jp,serif);color:var(--hdink,#f3f1ec)}.cblang a{color:inherit;text-decoration:none;padding:3px 12px;white-space:nowrap;font-size:13.5px}.cblang a+a{border-left:1px solid rgba(255,255,255,.35)}html[dir=rtl] .cblang a+a{border-left:0;border-right:1px solid rgba(255,255,255,.35)}.cblang a:hover,.cblang a:focus-visible{background:rgba(255,255,255,.16);outline:none}.cblang a[aria-current]{background:var(--hdink,#f3f1ec);color:var(--fai,#0d4f55);font-weight:700}html[lang=de] ol.les{--nw:92px}.cbchips a.jo{border-style:dashed}.jo small{font-size:.86em;margin-inline-start:.5em}.les a.m .jl{display:inline-block;margin-inline-start:.6em;padding:0 8px;border:1px dashed currentColor;border-radius:999px;font-size:13px;font-weight:400}@media(max-width:640px){.cblang{flex:1 1 auto;flex-wrap:wrap;border-radius:14px;justify-content:center}.cblang a{flex:1 0 auto;text-align:center;padding:4px 9px}}</style><link rel="alternate" hreflang="ja" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="ar" href="../ar/"><link rel="alternate" hreflang="de" href="../de/"><link rel="alternate" hreflang="fr" href="../fr/"><link rel="alternate" hreflang="zh-Hans" href="./"><link rel="alternate" hreflang="ko" href="../ko/"><style id="contact-css">p.contact{margin:12px 0 0;color:inherit;font-weight:600}p.contact a{color:inherit;text-decoration:underline}</style></head>
+<body>
+<header><div class="langrow"><span class="cblang" role="group" aria-label="Language"><a href="../" lang="ja" hreflang="ja">日本語</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a></span></div><div class="in"><p aria-hidden="true" class="hg" lang="egy-Egyp"><span class="hgl" lang="egy-Egyp">𓄔𓅓𓈖𓐰𓀀𓊤𓏲𓀁</span></p>
+<p class="hgc"><i class="t">sḏm.n=ı͗ ḫrw</i>“我听见了声音”——《辛努海的故事》第 24 行</p>
+<h1>中埃及语实用入门</h1>
+<p class="sub">圣书体与僧侣体 全 24 课</p>
+<p>这是一门用古埃及碑文和写本的真实句子来学习的入门课。从文字的原理开始，最后四课连续阅读故事、自传、王室碑文，以及医学和数学纸草。</p>
+<p>章节安排、讲解、转写、逐词标注和译文，都是专为本课程撰写的。例句原则上取自真实的碑文和写本。</p>
+<p><b>目前第 1 课已有中文版，其余各课打开的是日语版。新的课程会陆续加入。</b></p>
+<a class="start" href="01/">从第 1 课开始</a>
+<a class="start alt" href="../../game/">用记忆游戏来记（日语）</a>
+</div></header>
+<main>
+<h2>各课的用法</h2>
+<ul class="how">
+<li><b>按顺序学</b>：语法一课一课累积。每课末尾有练习和答案。</li>
+<li><b>用卡片读</b>：同色的下划线把符号和转写连在一起，每个词都附有直译和语言学（莱比锡规则）标注。</li>
+<li><b>两种文字</b>：碑文保持圣书体；写本以僧侣体展示，旁边附上圣书体的转录。</li>
+<li><b>用于课堂</b>：点击各课的“以幻灯片显示”，可以打开能够书写的幻灯片。</li>
+
+</ul>
+<h2>全 24 课</h2>
+<section class="part"><div class="ph"><span class="pn">第一部分</span><h3>文字与名词短语</h3><p>从符号的三种作用开始，读懂名词短语</p></div><ol class="les"><li><a class="m" href="01/"><span class="no">第 1 课</span><span><span class="tt">文字的原理</span><span class="st">读故事里的词</span></span><span class="so">原典：《遇难水手的故事》、因特夫石碑、塞姆纳大界碑</span></a></li><li><a hreflang="ja" class="m" href="../02/"><span class="no">第 2 课</span><span><span class="tt">双辅音符号、三辅音符号与名词<span class="jl">日语</span></span><span class="st">读有关大海和家人的词</span></span><span class="so">原典：《遇难水手的故事》、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../03/"><span class="no">第 3 课</span><span><span class="tt">名词短语<span class="jl">日语</span></span><span class="st">“高大的树”“这座岛”“大海的波浪”</span></span><span class="so">原典：《遇难水手的故事》、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../04/"><span class="no">第 4 课</span><span><span class="tt">后缀代词与介词<span class="jl">日语</span></span><span class="st">“你的家”“对我”“到故乡”</span></span><span class="so">原典：《遇难水手的故事》、塞姆纳大界碑、因特夫石碑</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">第二部分</span><h3>句子的基础</h3><p>没有动词的句子、数字与日期</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../05/"><span class="no">第 5 课</span><span><span class="tt">副词句<span class="jl">日语</span></span><span class="st">“那里有鱼”“看哪”“什么都不缺”</span></span><span class="so">原典：《遇难水手的故事》、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../06/"><span class="no">第 6 课</span><span><span class="tt">名词句<span class="jl">日语</span></span><span class="st">“那是蛇”“我是王”“进攻就是勇敢”</span></span><span class="so">原典：《遇难水手的故事》、塞姆纳大界碑、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../07/"><span class="no">第 7 课</span><span><span class="tt">形容词句<span class="jl">日语</span></span><span class="st">“它很好”“多么高兴”</span></span><span class="so">原典：《遇难水手的故事》、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../08/"><span class="no">第 8 课</span><span><span class="tt">数字与日期<span class="jl">日语</span></span><span class="st">“120 肘的船”“在位第 16 年”</span></span><span class="so">原典：《遇难水手的故事》、塞姆纳大界碑、雅赫摩斯自传</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">第三部分</span><h3>动词的基础</h3><p>一边读一位军人的自传，一边学习动词的主要形式</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../09/"><span class="no">第 9 课</span><span><span class="tt">状态式<span class="jl">日语</span></span><span class="st">“我下到海上”“船死了”</span></span><span class="so">原典：《遇难水手的故事》、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../10/"><span class="no">第 10 课</span><span><span class="tt">不定式与准动词结构<span class="jl">日语</span></span><span class="st">“大地在震动”“船会来的”</span></span><span class="so">原典：《遇难水手的故事》、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../11/"><span class="no">第 11 课</span><span><span class="tt">完成式与否定<span class="jl">日语</span></span><span class="st">“我找到了”“一个人也没剩下”</span></span><span class="so">原典：《遇难水手的故事》、塞姆纳大界碑、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../12/"><span class="no">第 12 课</span><span><span class="tt">未完成体、虚拟式、完成体<span class="jl">日语</span></span><span class="st">“口能救人”“愿你活着”</span></span><span class="so">原典：《遇难水手的故事》、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../13/"><span class="no">第 13 课</span><span><span class="tt">前半部分总结<span class="jl">日语</span></span><span class="st">“我独自度过了三天”“我在涅赫布城长大”</span></span><span class="so">原典：《遇难水手的故事》、雅赫摩斯自传</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">第四部分</span><h3>动词体系与复合句</h3><p>读王室碑文紧凑的句子</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../14/"><span class="no">第 14 课</span><span><span class="tt">命令式与否定<span class="jl">日语</span></span><span class="st">“对敌人毫不留情”</span></span><span class="so">原典：塞姆纳大界碑、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../15/"><span class="no">第 15 课</span><span><span class="tt">分词<span class="jl">日语</span></span><span class="st">“言出必行的王”“倾听的人”</span></span><span class="so">原典：塞姆纳大界碑、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../16/"><span class="no">第 16 课</span><span><span class="tt">关系式与关系从句<span class="jl">日语</span></span><span class="st">“我陛下所定的这条边界”</span></span><span class="so">原典：因特夫石碑、塞姆纳大界碑</span></a></li><li><a hreflang="ja" class="m" href="../17/"><span class="no">第 17 课</span><span><span class="tt">被动<span class="jl">日语</span></span><span class="st">“受到攻击就反击的人”</span></span><span class="so">原典：塞姆纳大界碑、雅赫摩斯自传、因特夫石碑</span></a></li><li><a hreflang="ja" class="m" href="../18/"><span class="no">第 18 课</span><span><span class="tt">叙事的动词形式<span class="jl">日语</span></span><span class="st">“于是陛下像豹子一样发怒”</span></span><span class="so">原典：雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../19/"><span class="no">第 19 课</span><span><span class="tt">强调与焦点<span class="jl">日语</span></span><span class="st">“使他退却的，是给他回击”</span></span><span class="so">原典：塞姆纳大界碑、雅赫摩斯自传</span></a></li><li><a hreflang="ja" class="m" href="../20/"><span class="no">第 20 课</span><span><span class="tt">从句与条件<span class="jl">日语</span></span><span class="st">“守住这条边界的人，就是我的儿子”</span></span><span class="so">原典：塞姆纳大界碑、雅赫摩斯自传</span></a></li></ol></section><section class="part"><div class="ph"><span class="pn">第五部分</span><h3>讲读</h3><p>连续阅读完整的文章</p></div><ol class="les"><li><a hreflang="ja" class="m" href="../21/"><span class="no">第 21 课</span><span><span class="tt">讲读：遇难水手的故事<span class="jl">日语</span></span><span class="st">平安归来的船</span></span><span class="so">原典：《遇难水手的故事》</span></a></li><li><a hreflang="ja" class="m" href="../22/"><span class="no">第 22 课</span><span><span class="tt">讲读：辛努海与农夫<span class="jl">日语</span></span><span class="st">干渴之夜与启程</span></span><span class="so">原典：《辛努海的故事》《能言善辩的农夫》</span></a></li><li><a hreflang="ja" class="m" href="../23/"><span class="no">第 23 课</span><span><span class="tt">讲读：自传铭文与王室碑文<span class="jl">日语</span></span><span class="st">勇士的名声，国王的话语</span></span><span class="so">原典：雅赫摩斯自传、塞姆纳大界碑</span></a></li><li><a hreflang="ja" class="m" href="../24/"><span class="no">第 24 课</span><span><span class="tt">讲读：医学与数学，以及新埃及语<span class="jl">日语</span></span><span class="st">眼药、圆形的田、复活的鹅</span></span><span class="so">原典：埃伯斯、莱因德、韦斯特卡纸草</span></a></li></ol></section>
+<h2>按语法查找</h2>
+<p>数字是课的编号。</p>
+<div class="idx"><div><h3>文字</h3><ul><li><span>单辅音符号</span><span class="ks"><a href="01/" title="第 1 课 文字的原理">1</a></span></li><li><span>双辅音符号、三辅音符号</span><span class="ks"><a href="../02/" title="第 2 课 双辅音符号、三辅音符号与名词">2</a></span></li><li><span>音补</span><span class="ks"><a href="../02/" title="第 2 课 双辅音符号、三辅音符号与名词">2</a></span></li><li><span>限定符号</span><span class="ks"><a href="01/" title="第 1 课 文字的原理">1</a><a href="../03/" title="第 3 课 名词短语">3</a></span></li><li><span>僧侣体</span><span class="ks"><a href="01/" title="第 1 课 文字的原理">1</a></span></li><li><span>僧侣体的笔迹</span><span class="ks"><a href="../22/" title="第 22 课 讲读：辛努海与农夫">22</a><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li><li><span>僧侣体的数字</span><span class="ks"><a href="../08/" title="第 8 课 数字与日期">8</a><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li></ul></div><div><h3>名词、代词</h3><ul><li><span>名词的性和数</span><span class="ks"><a href="../02/" title="第 2 课 双辅音符号、三辅音符号与名词">2</a></span></li><li><span>指示词 <i class="t">pn</i>、<i class="t">tn</i></span><span class="ks"><a href="../03/" title="第 3 课 名词短语">3</a></span></li><li><span>属格“……的”</span><span class="ks"><a href="../03/" title="第 3 课 名词短语">3</a></span></li><li><span>后缀代词</span><span class="ks"><a href="../04/" title="第 4 课 后缀代词与介词">4</a></span></li><li><span>从属代词</span><span class="ks"><a href="../05/" title="第 5 课 副词句">5</a></span></li><li><span>独立代词</span><span class="ks"><a href="../06/" title="第 6 课 名词句">6</a></span></li><li><span>介词</span><span class="ks"><a href="../04/" title="第 4 课 后缀代词与介词">4</a></span></li><li><span>数字、日期、分数</span><span class="ks"><a href="../08/" title="第 8 课 数字与日期">8</a></span></li><li><span>定冠词 <i class="t">pꜣ</i></span><span class="ks"><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li></ul></div><div><h3>没有动词的句子</h3><ul><li><span>副词句</span><span class="ks"><a href="../05/" title="第 5 课 副词句">5</a></span></li><li><span>名词句、<i class="t">pw</i></span><span class="ks"><a href="../06/" title="第 6 课 名词句">6</a></span></li><li><span>形容词及其一致</span><span class="ks"><a href="../03/" title="第 3 课 名词短语">3</a></span></li><li><span>形容词句、<i class="t">.wı͗</i></span><span class="ks"><a href="../07/" title="第 7 课 形容词句">7</a></span></li><li><span>“比……更”</span><span class="ks"><a href="../07/" title="第 7 课 形容词句">7</a></span></li><li><span>尼斯巴形容词</span><span class="ks"><a href="../07/" title="第 7 课 形容词句">7</a></span></li><li><span>存在的否定 <i class="t">nn</i></span><span class="ks"><a href="../05/" title="第 5 课 副词句">5</a><a href="../11/" title="第 11 课 完成式与否定">11</a></span></li></ul></div><div><h3>动词的形式</h3><ul><li><span>状态式</span><span class="ks"><a href="../09/" title="第 9 课 状态式">9</a></span></li><li><span>不定式、叙事不定式</span><span class="ks"><a href="../10/" title="第 10 课 不定式与准动词结构">10</a></span></li><li><span>准动词结构 <i class="t">ḥr</i>、<i class="t">m</i>、<i class="t">r</i></span><span class="ks"><a href="../10/" title="第 10 课 不定式与准动词结构">10</a></span></li><li><span><i class="t">sḏm.n=f</i></span><span class="ks"><a href="../11/" title="第 11 课 完成式与否定">11</a></span></li><li><span><i class="t">sḏm=f</i>（未完成体、完成体、虚拟式）</span><span class="ks"><a href="../12/" title="第 12 课 未完成体、虚拟式、完成体">12</a></span></li><li><span>命令式</span><span class="ks"><a href="../14/" title="第 14 课 命令式与否定">14</a></span></li><li><span>分词</span><span class="ks"><a href="../15/" title="第 15 课 分词">15</a></span></li><li><span>关系式</span><span class="ks"><a href="../16/" title="第 16 课 关系式与关系从句">16</a></span></li><li><span>被动 <i class="t">.tw</i>、<i class="t">sḏm(w)</i></span><span class="ks"><a href="../17/" title="第 17 课 被动">17</a></span></li><li><span><i class="t">ꜥḥꜥ.n</i></span><span class="ks"><a href="../11/" title="第 11 课 完成式与否定">11</a><a href="../18/" title="第 18 课 叙事的动词形式">18</a></span></li><li><span><i class="t">sḏm.ı͗n=f</i>、<i class="t">sḏm.ḫr=f</i></span><span class="ks"><a href="../18/" title="第 18 课 叙事的动词形式">18</a><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li><li><span>将来分词 <i class="t">sḏm.tı͗=fı͗</i></span><span class="ks"><a href="../20/" title="第 20 课 从句与条件">20</a></span></li><li><span><i class="t">sḏm.t=f</i></span><span class="ks"><a href="../20/" title="第 20 课 从句与条件">20</a></span></li></ul></div><div><h3>否定、从句、强调</h3><ul><li><span>否定 <i class="t">nı͗</i>、<i class="t">nn</i>、<i class="t">tm</i></span><span class="ks"><a href="../11/" title="第 11 课 完成式与否定">11</a><a href="../14/" title="第 14 课 命令式与否定">14</a></span></li><li><span><i class="t">nı͗ … ı͗s</i></span><span class="ks"><a href="../06/" title="第 6 课 名词句">6</a><a href="../14/" title="第 14 课 命令式与否定">14</a></span></li><li><span>关系词 <i class="t">n.tı͗</i>、<i class="t">ı͗w.tı͗</i></span><span class="ks"><a href="../16/" title="第 16 课 关系式与关系从句">16</a></span></li><li><span>分词句 <i class="t">ı͗n</i></span><span class="ks"><a href="../19/" title="第 19 课 强调与焦点">19</a></span></li><li><span>第二时态</span><span class="ks"><a href="../19/" title="第 19 课 强调与焦点">19</a></span></li><li><span>条件与话题 <i class="t">ı͗r</i></span><span class="ks"><a href="../20/" title="第 20 课 从句与条件">20</a></span></li><li><span>原因与目的从句</span><span class="ks"><a href="../20/" title="第 20 课 从句与条件">20</a></span></li><li><span><i class="t">ı͗sṯ</i></span><span class="ks"><a href="../05/" title="第 5 课 副词句">5</a><a href="../20/" title="第 20 课 从句与条件">20</a></span></li></ul></div><div><h3>继续前行</h3><ul><li><span>新埃及语</span><span class="ks"><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li><li><span>科普特语</span><span class="ks"><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></span></li></ul></div></div>
+<h2>按原典查找</h2>
+<table class="srcs"><thead><tr><th>原典</th><th>课</th></tr></thead><tbody><tr><td><b>塞姆纳大界碑</b>辛努塞尔特三世立在努比亚边境的石碑（柏林 ÄM 1157，第十二王朝）。圣书体</td><td class="sl"><a href="01/" title="第 1 课 文字的原理">1</a><a href="../04/" title="第 4 课 后缀代词与介词">4</a><a href="../06/" title="第 6 课 名词句">6</a><a href="../08/" title="第 8 课 数字与日期">8</a><a href="../11/" title="第 11 课 完成式与否定">11</a><a href="../14/" title="第 14 课 命令式与否定">14</a><a href="../15/" title="第 15 课 分词">15</a><a href="../16/" title="第 16 课 关系式与关系从句">16</a><a href="../17/" title="第 17 课 被动">17</a><a href="../19/" title="第 19 课 强调与焦点">19</a><a href="../20/" title="第 20 课 从句与条件">20</a><a href="../23/" title="第 23 课 讲读：自传铭文与王室碑文">23</a></td></tr><tr><td><b>塞内特之子因特夫的石碑</b>辛努塞尔特一世的侍从长的石碑（大英博物馆 EA 581，第十二王朝）。圣书体</td><td class="sl"><a href="01/" title="第 1 课 文字的原理">1</a><a href="../02/" title="第 2 课 双辅音符号、三辅音符号与名词">2</a><a href="../03/" title="第 3 课 名词短语">3</a><a href="../04/" title="第 4 课 后缀代词与介词">4</a><a href="../06/" title="第 6 课 名词句">6</a><a href="../07/" title="第 7 课 形容词句">7</a><a href="../14/" title="第 14 课 命令式与否定">14</a><a href="../15/" title="第 15 课 分词">15</a><a href="../16/" title="第 16 课 关系式与关系从句">16</a><a href="../17/" title="第 17 课 被动">17</a></td></tr><tr><td><b>阿巴娜之子雅赫摩斯的自传</b>第十八王朝初期一位军人墓中的铭文（埃尔卡伯第 5 号墓）。圣书体</td><td class="sl"><a href="../05/" title="第 5 课 副词句">5</a><a href="../08/" title="第 8 课 数字与日期">8</a><a href="../09/" title="第 9 课 状态式">9</a><a href="../10/" title="第 10 课 不定式与准动词结构">10</a><a href="../11/" title="第 11 课 完成式与否定">11</a><a href="../12/" title="第 12 课 未完成体、虚拟式、完成体">12</a><a href="../13/" title="第 13 课 前半部分总结">13</a><a href="../17/" title="第 17 课 被动">17</a><a href="../18/" title="第 18 课 叙事的动词形式">18</a><a href="../19/" title="第 19 课 强调与焦点">19</a><a href="../20/" title="第 20 课 从句与条件">20</a><a href="../23/" title="第 23 课 讲读：自传铭文与王室碑文">23</a></td></tr><tr><td><b>《遇难水手的故事》</b>中王国的纸草卷（冬宫博物馆纸草 1115）。僧侣体。第 21 课连续阅读，其他各课末尾也用写本照片一点一点地读</td><td class="sl"><a href="01/" title="第 1 课 文字的原理">1</a><a href="../02/" title="第 2 课 双辅音符号、三辅音符号与名词">2</a><a href="../03/" title="第 3 课 名词短语">3</a><a href="../04/" title="第 4 课 后缀代词与介词">4</a><a href="../05/" title="第 5 课 副词句">5</a><a href="../06/" title="第 6 课 名词句">6</a><a href="../07/" title="第 7 课 形容词句">7</a><a href="../08/" title="第 8 课 数字与日期">8</a><a href="../09/" title="第 9 课 状态式">9</a><a href="../10/" title="第 10 课 不定式与准动词结构">10</a><a href="../11/" title="第 11 课 完成式与否定">11</a><a href="../12/" title="第 12 课 未完成体、虚拟式、完成体">12</a><a href="../13/" title="第 13 课 前半部分总结">13</a><a href="../14/" title="第 14 课 命令式与否定">14</a><a href="../15/" title="第 15 课 分词">15</a><a href="../16/" title="第 16 课 关系式与关系从句">16</a><a href="../17/" title="第 17 课 被动">17</a><a href="../18/" title="第 18 课 叙事的动词形式">18</a><a href="../19/" title="第 19 课 强调与焦点">19</a><a href="../20/" title="第 20 课 从句与条件">20</a><a href="../21/" title="第 21 课 讲读：遇难水手的故事">21</a><a href="../23/" title="第 23 课 讲读：自传铭文与王室碑文">23</a></td></tr><tr><td><b>《辛努海的故事》</b>中王国的纸草卷（P. Berlin 3022）。僧侣体</td><td class="sl"><a href="../22/" title="第 22 课 讲读：辛努海与农夫">22</a></td></tr><tr><td><b>《能言善辩的农夫》</b>中王国的纸草卷（P. Berlin 10499）。僧侣体</td><td class="sl"><a href="../22/" title="第 22 课 讲读：辛努海与农夫">22</a></td></tr><tr><td><b>韦斯特卡纸草</b>魔法师的故事集（P. Berlin 3033，第二中间期）。僧侣体</td><td class="sl"><a href="../08/" title="第 8 课 数字与日期">8</a><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></td></tr><tr><td><b>莱因德数学纸草</b>习题集（大英博物馆 EA 10057、10058，喜克索斯时代的抄本）。僧侣体</td><td class="sl"><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></td></tr><tr><td><b>埃伯斯纸草</b>医学纸草卷（莱比锡大学图书馆，第十八王朝初期）。僧侣体</td><td class="sl"><a href="../24/" title="第 24 课 讲读：医学与数学，以及新埃及语">24</a></td></tr></tbody></table>
+<h2>下一步</h2>
+<ul class="cards2">
+<li><a href="../../game/"><b>记忆游戏“米乌的书吏修行”</b><span>和见习书吏小猫米乌一起，记住第 1 至 12 课的符号、单词和句子：问答、配对、翻牌、拼词（日语）</span></a></li>
+<li><a href="../../"><b>阅读课与预习指南</b><span>连续阅读供养铭文、自传铭文、《遇难水手的故事》《辛努海的故事》的阅读课，以及与教科书各章对应的预习指南</span></a></li>
+<li><a href="../24/"><b>走向新埃及语和科普特语</b><span>第 24 课后半部分介绍语法的演变，并列出保留在科普特语中的词</span></a></li>
+</ul>
+<p class="note">圣书体用 Egyptian Text 字体显示，转写用 Gentium Plus 字体显示（SIL Open Font License 1.1，许可证全文：<a href="../../fonts/OFL-EgyptianText.txt">Egyptian Text</a>、<a href="../../fonts/OFL-GentiumPlus.txt">Gentium Plus</a>）。图版和写本的复制图都已进入公有领域，出处见各课末尾。</p>
+</main>
+<footer class="contactband" style="border-top:1px solid var(--rule);padding:18px max(5vw,16px) 28px;color:var(--ink)"><div style="max-width:1080px;margin:0 auto"><p class="contact">联系方式：宫川创（So Miyagawa），<a href="mailto:miyagawa.so.kb@u.tsukuba.ac.jp">miyagawa.so.kb@u.tsukuba.ac.jp</a></p></div></footer>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn,.stage .hint{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
+</style>
+<!--iglfx--><style id="iglfx-css">
+.igl.has-fx{position:relative;padding-right:44px}
+.iglfx{position:absolute;top:5px;right:6px;width:30px;height:30px;display:grid;place-items:center;padding:0;margin:0;
+  border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx:hover,.iglfx:focus-visible,.exfx:hover,.exfx:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx svg{width:17px;height:17px;display:block}
+.exfx-row{display:flex;justify-content:flex-end;margin:0 0 4px}
+.cno.has-exfx{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exfx{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;margin:0;border:1px solid var(--ink);border-radius:14px;
+  background:var(--bg);color:var(--ink);font:600 12.5px/1 var(--jp,sans-serif);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.exfx svg{width:15px;height:15px;display:block;flex:none}
+.iglfx-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top)) 12px 12px;background:rgba(0,0,0,.62)}
+.iglfx-box{position:relative;box-sizing:border-box;width:min(1180px,100%);max-height:calc(100dvh - 24px);overflow:auto;
+  background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:22px clamp(14px,3vw,34px) 24px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.iglfx-box .igl{display:flex!important;gap:clamp(8px,1.6vw,16px) clamp(16px,3vw,40px);margin:6px 0 4px;padding:clamp(12px,2vw,22px) clamp(12px,2.4vw,26px);
+  padding-right:clamp(12px,2.4vw,26px);border-radius:10px}
+.iglfx-box .igh{font-size:clamp(13px,1.7vw,18px);color:var(--ink);margin-bottom:4px}
+.iglfx-box .igw>i{font-size:clamp(34px,6.4vw,66px);line-height:1.25}
+.iglfx-box .igw .igg{font-size:clamp(17px,2.9vw,29px);line-height:1.4;margin-top:2px}
+.iglfx-tr{margin:14px 2px 0;font-size:clamp(15px,2.2vw,22px);line-height:1.6;color:var(--ink)}
+.iglfx-tr .igl{display:none!important}
+.exfx-box{padding-top:52px}
+.exfx-box .al{border:0;border-radius:0;padding:0;margin:0;width:auto;max-width:none;min-width:0;background:none;box-shadow:none;overflow:visible}
+.exfx-box .ilx{zoom:var(--z,1.6);margin:0 0 8px}
+.exfx-box .atr{font-size:clamp(16px,2.2vw,22px);line-height:1.6;color:var(--ink);margin-top:10px}
+.exfx-box .atr .igl{font-size:16px}
+.exfx-box .hrt,.exfx-box .chs,.exfx-box .exfx-row,.exfx-box .exfx,.exfx-box .iglfx{display:none!important}
+.iglfx-x{position:absolute;top:8px;right:10px;width:36px;height:36px;display:grid;place-items:center;padding:0;z-index:2;
+  border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.iglfx-x:hover,.iglfx-x:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.iglfx-x svg{width:18px;height:18px;display:block}
+html.iglfx-lock{overflow:hidden}
+.tbfx-row{display:flex;justify-content:flex-end;margin:2px 0 4px}
+.tbfx-box{width:min(1600px,100%);padding-top:56px}
+.tbfx-wrap{zoom:var(--z,1.4);width:max-content;max-width:none}
+.tbfx-wrap table{margin:0}
+.tbfx-bar{position:absolute;top:8px;left:12px;display:flex;align-items:center;gap:6px;z-index:2}
+.tbfx-bar button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--ink);border-radius:50%;
+  background:var(--bg);color:var(--ink);cursor:pointer;line-height:0}
+.tbfx-bar button:hover,.tbfx-bar button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.tbfx-bar svg{width:18px;height:18px;display:block}
+.tbfx-bar output{min-width:3.4em;text-align:center;font:600 14px/1 var(--jp,sans-serif);color:var(--ink)}
+.tbfx-box .tbfx-row,.tbfx-box .tbfx{display:none!important}
+@media print{.iglfx,.exfx,.exfx-row,.tbfx-row{display:none!important}}
+</style><script>(function(){if(window.__iglfx)return;window.__iglfx=1;
+var LB={"ja": {"open": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9\u3092\u5927\u304d\u304f\u8868\u793a", "close": "\u9589\u3058\u308b", "title": "\u8a00\u8a9e\u5b66\u7684\u30b0\u30ed\u30b9", "exopen": "\u4f8b\u6587\u3092\u5927\u304d\u304f\u8868\u793a", "exlabel": "\u4f8b\u6587\u3092\u62e1\u5927", "extitle": "\u4f8b\u6587", "tbopen": "\u8868\u3092\u5927\u304d\u304f\u8868\u793a", "tblabel": "\u8868\u3092\u62e1\u5927", "tbtitle": "\u8868", "zin": "\u62e1\u5927", "zout": "\u7e2e\u5c0f"}, "en": {"open": "Show the linguistic gloss large", "close": "Close", "title": "Linguistic gloss", "exopen": "Show the example large", "exlabel": "Enlarge", "extitle": "Example", "tbopen": "Show the table large", "tblabel": "Enlarge table", "tbtitle": "Table", "zin": "Zoom in", "zout": "Zoom out"}, "ar": {"open": "\u0639\u0631\u0636 \u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "close": "\u0625\u063a\u0644\u0627\u0642", "title": "\u0627\u0644\u0634\u0631\u062d \u0627\u0644\u0644\u063a\u0648\u064a", "exopen": "\u0639\u0631\u0636 \u0627\u0644\u0645\u062b\u0627\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "exlabel": "\u062a\u0643\u0628\u064a\u0631", "extitle": "\u0627\u0644\u0645\u062b\u0627\u0644", "tbopen": "\u0639\u0631\u0636 \u0627\u0644\u062c\u062f\u0648\u0644 \u0645\u0643\u0628\u064e\u0651\u0631\u064b\u0627", "tblabel": "\u062a\u0643\u0628\u064a\u0631 \u0627\u0644\u062c\u062f\u0648\u0644", "tbtitle": "\u0627\u0644\u062c\u062f\u0648\u0644", "zin": "\u062a\u0643\u0628\u064a\u0631", "zout": "\u062a\u0635\u063a\u064a\u0631"}, "de": {"open": "Interlinearglossen gro\u00df anzeigen", "close": "Schlie\u00dfen", "title": "Interlinearglossen", "exopen": "Beispiel gro\u00df anzeigen", "exlabel": "Vergr\u00f6\u00dfern", "extitle": "Beispiel", "tbopen": "Tabelle gro\u00df anzeigen", "tblabel": "Tabelle vergr\u00f6\u00dfern", "tbtitle": "Tabelle", "zin": "Vergr\u00f6\u00dfern", "zout": "Verkleinern"}, "fr": {"open": "Afficher les gloses en grand", "close": "Fermer", "title": "Gloses interlin\u00e9aires", "exopen": "Afficher l\u2019exemple en grand", "exlabel": "Agrandir", "extitle": "Exemple", "tbopen": "Afficher le tableau en grand", "tblabel": "Agrandir le tableau", "tbtitle": "Tableau", "zin": "Agrandir", "zout": "R\u00e9duire"}, "ko": {"open": "\ud589\uac04 \uc8fc\uc11d \ud06c\uac8c \ubcf4\uae30", "close": "\ub2eb\uae30", "title": "\ud589\uac04 \uc8fc\uc11d", "exopen": "\uc608\ubb38 \ud06c\uac8c \ubcf4\uae30", "exlabel": "\ud06c\uac8c \ubcf4\uae30", "extitle": "\uc608\ubb38", "tbopen": "\ud45c \ud06c\uac8c \ubcf4\uae30", "tblabel": "\ud45c \ud06c\uac8c \ubcf4\uae30", "tbtitle": "\ud45c", "zin": "\ud655\ub300", "zout": "\ucd95\uc18c"}, "zh": {"open": "\u653e\u5927\u663e\u793a\u9010\u8bcd\u6807\u6ce8", "close": "\u5173\u95ed", "title": "\u9010\u8bcd\u6807\u6ce8", "exopen": "\u653e\u5927\u663e\u793a\u4f8b\u53e5", "exlabel": "\u653e\u5927", "extitle": "\u4f8b\u53e5", "tbopen": "\u653e\u5927\u663e\u793a\u8868\u683c", "tblabel": "\u653e\u5927\u8868\u683c", "tbtitle": "\u8868\u683c", "zin": "\u653e\u5927", "zout": "\u7f29\u5c0f"}},lg=(document.documentElement.lang||'ja').slice(0,2),T=LB[lg]||LB.ja,NS='http://www.w3.org/2000/svg',A=Array.prototype;
+function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');
+p.setAttribute('stroke-width','2.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);return s;}
+var ZOOM='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',LENS='M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6',CLOSE='M6 6l12 12M18 6L6 18';
+function strip(n){A.forEach.call(n.querySelectorAll('.iglfx,.exfx,.exfx-row,.hrt,.chs'),function(e){e.remove();});
+A.forEach.call(n.querySelectorAll('.has-fx'),function(e){e.classList.remove('has-fx');});return n;}
+function modal(kind,title,fill,btn){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',title);var box=document.createElement('div');box.className='iglfx-box'+(kind==='ex'?' exfx-box':'');
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+box.appendChild(x);fill(box);ov.appendChild(box);document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);window.removeEventListener('resize',fit);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}}
+function fit(){var il=box.querySelector('.ilx');if(!il)return;il.style.setProperty('--z','1');il.style.flexWrap='nowrap';il.style.width='max-content';
+var w=il.getBoundingClientRect().width||1,h=il.getBoundingClientRect().height||1;il.style.flexWrap='';il.style.width='';
+var cw=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)-parseFloat(getComputedStyle(box).paddingRight),ch=window.innerHeight*.5;
+var z=Math.min(cw/w,ch/h,2.6);z=Math.max(z,1.2);il.style.setProperty('--z',z.toFixed(3));}
+x.addEventListener('click',close);ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',key,true);window.addEventListener('resize',fit);fit();x.focus();}
+function openGloss(g,btn){modal('gl',T.title,function(box){box.appendChild(strip(g.cloneNode(true)));var p=g.closest('.atr');
+if(p){var t=p.cloneNode(true);A.forEach.call(t.querySelectorAll('.igl'),function(e){e.remove();});
+if(t.textContent.trim()){var d=document.createElement('p');d.className='iglfx-tr';d.innerHTML=t.innerHTML;box.appendChild(d);}}},btn);}
+var PLUS='M12 5v14M5 12h14',MINUS='M5 12h14';
+function openTb(tb,btn,ph){var ov=document.createElement('div');ov.className='iglfx-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.setAttribute('aria-label',ph?btn.textContent:T.tbtitle);var box=document.createElement('div');box.className='iglfx-box tbfx-box'+(ph?' phfx-box':'');
+if(ph)A.forEach.call(tb.querySelectorAll('img[loading]'),function(i){i.removeAttribute('loading');});
+var x=document.createElement('button');x.type='button';x.className='iglfx-x';x.title=T.close;x.setAttribute('aria-label',T.close);x.appendChild(icon(CLOSE));
+var bar=document.createElement('div');bar.className='tbfx-bar';var zo=document.createElement('button');zo.type='button';zo.title=T.zout;zo.setAttribute('aria-label',T.zout);zo.appendChild(icon(MINUS));
+var out=document.createElement('output');var zi=document.createElement('button');zi.type='button';zi.title=T.zin;zi.setAttribute('aria-label',T.zin);zi.appendChild(icon(PLUS));
+bar.appendChild(zo);bar.appendChild(out);bar.appendChild(zi);var w=document.createElement('div');w.className='tbfx-wrap';var c=tb.cloneNode(true);c.removeAttribute('id');
+A.forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});w.appendChild(c);box.appendChild(x);box.appendChild(bar);box.appendChild(w);ov.appendChild(box);
+document.body.appendChild(ov);document.documentElement.classList.add('iglfx-lock');var z=1.4;
+function set(v){z=Math.max(.6,Math.min(4,v));w.style.setProperty('--z',z.toFixed(3));out.textContent=Math.round(z*100)+'%';}
+function fit(){w.style.setProperty('--z','1');var tw=w.getBoundingClientRect().width||1;var cs=getComputedStyle(box);
+var cw=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(ph){var th=w.getBoundingClientRect().height||1;set(Math.max(1.3,Math.min(cw/tw,2.4,Math.max(1.3,(window.innerHeight-110)/th))));}else set(Math.max(1.25,Math.min(cw/tw,2.4)));}
+function close(){ov.remove();document.documentElement.classList.remove('iglfx-lock');document.removeEventListener('keydown',key,true);try{btn.focus();}catch(e){}}
+function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.key==='+'||e.key==='='){e.preventDefault();set(z*1.2);}else if(e.key==='-'){e.preventDefault();set(z/1.2);}}
+x.addEventListener('click',close);zi.addEventListener('click',function(){set(z*1.2);});zo.addEventListener('click',function(){set(z/1.2);});
+ov.addEventListener('click',function(e){if(e.target===ov)close();});document.addEventListener('keydown',key,true);fit();x.focus();}
+function openEx(al,btn){modal('ex',T.extitle,function(box){var c=strip(al.cloneNode(true));c.removeAttribute('id');box.appendChild(c);},btn);}
+function add(){A.forEach.call(document.querySelectorAll('.igl'),function(g){
+if(g.classList.contains('has-fx')||g.closest('.stage,#deck,.deck,.iglfx-box'))return;
+var b=document.createElement('button');b.type='button';b.className='iglfx';b.title=T.open;b.setAttribute('aria-label',T.open);
+b.appendChild(icon(ZOOM));b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openGloss(g,b);});
+g.classList.add('has-fx');g.appendChild(b);});
+A.forEach.call(document.querySelectorAll('.al'),function(al){
+if(al.classList.contains('has-exfx')||!al.querySelector('.ilx')||al.closest('.stage,#deck,.deck,.iglfx-box,figure.hero'))return;
+var b=document.createElement('button');b.type='button';b.className='exfx';b.title=T.exopen;b.setAttribute('aria-label',T.exopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.exlabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openEx(al,b);});
+al.classList.add('has-exfx');var cno=al.previousElementSibling;
+if(cno&&cno.classList.contains('cno')&&!cno.querySelector('.exfx')){cno.classList.add('has-exfx');cno.appendChild(b);}
+else{var r=document.createElement('div');r.className='exfx-row';r.appendChild(b);al.insertBefore(r,al.firstChild);}});
+A.forEach.call(document.querySelectorAll('table'),function(t){
+if(t.classList.contains('has-tbfx')||t.closest('.stage,#deck,.deck,.iglfx-box,dialog')||t.rows.length<2)return;
+var host=t.parentElement&&t.parentElement.classList.contains('scroll')?t.parentElement:t;
+var b=document.createElement('button');b.type='button';b.className='exfx tbfx';b.title=T.tbopen;b.setAttribute('aria-label',T.tbopen);
+b.appendChild(icon(LENS));var s=document.createElement('span');s.textContent=T.tblabel;b.appendChild(s);
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openTb(host,b);});
+t.classList.add('has-tbfx');var r=document.createElement('div');r.className='tbfx-row';r.appendChild(b);host.parentNode.insertBefore(r,host);});
+A.forEach.call(document.querySelectorAll('.mzb'),function(b){if(b.__z||b.closest('.stage,#deck,.deck,.iglfx-box'))return;b.__z=1;
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=b.closest('.msf,.mpl');if(h)openTb(h,b,1);});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();</script>
+</body>
+</html>
