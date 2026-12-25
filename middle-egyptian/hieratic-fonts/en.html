@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hieratic and Demotic Fonts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Gentium Plus";src:url("../fonts/GentiumPlus-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gentium Plus";src:url("../fonts/GentiumPlus-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Egyptian Text";src:url("../fonts/EgyptianText.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#17140f,#ebe6de);--mute:light-dark(#5f5950,#a59e93);
+  --rule:light-dark(#e3ded5,#2d2a26);--panel:light-dark(#f4f4f2,#1b1a19);
+  --red:light-dark(#ad231a,#f07a6c);--fai:light-dark(#0d4f55,#0b3337);--fai2:light-dark(#0b6670,#69c4cb);
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --lt:"Gentium Plus","Noto Serif",serif;--eg:"Egyptian Text",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 var(--jp)}
+header{background:var(--fai);color:#f3f1ec;padding:56px 24px 44px}
+header .in,main{max-width:820px;margin:0 auto}
+header .kick{font-size:14px;letter-spacing:.12em;opacity:.8;margin:0 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 14px;font-weight:700}
+header p{margin:0;opacity:.92}
+.hg{font-family:var(--eg);font-size:44px;line-height:1;margin:0 0 18px;letter-spacing:.06em}
+main{padding:36px 24px 64px}
+h2{font-size:20px;border-bottom:1px solid var(--rule);padding-bottom:6px;margin:40px 0 14px}
+ol.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+ol.toc li{border-bottom:1px solid var(--rule)}
+ol.toc a{display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:baseline;padding:14px 6px;color:inherit;text-decoration:none}
+ol.toc a:hover,ol.toc a:focus-visible{background:var(--panel);outline:none}
+ol.toc .no{color:var(--red);font-weight:700}
+ol.toc .tt{font-weight:600}
+ol.toc .ch{color:var(--mute);font-size:14px;white-space:nowrap}
+i.t{font-family:var(--lt);font-style:italic;font-weight:400}
+p.note,li.note{color:var(--mute);font-size:15px}
+a{color:var(--fai2)}
+@media (max-width:560px){ol.toc a{grid-template-columns:4.6em 1fr}ol.toc .ch{grid-column:2}}
+@font-face{font-family:Fmk;src:url("mk/MollerHieraticMK.woff2") format("woff2");font-display:swap}@font-face{font-family:Framesside;src:url("ramesside/MollerHieraticRamesside.woff2") format("woff2");font-display:swap}@font-face{font-family:Flate;src:url("late/MollerHieraticLate.woff2") format("woff2");font-display:swap}@font-face{font-family:F18;src:url("18/MollerHieratic18.woff2") format("woff2");font-display:swap}@font-face{font-family:Fsailor1115;src:url("sailor1115/SailorHieratic1115.woff2") format("woff2");font-display:swap}@font-face{font-family:SpgDem;src:url("demotic/SpiegelbergDemotic.woff2") format("woff2");font-display:swap}
+.fcard{border:1px solid var(--rule);border-radius:14px;padding:18px 22px;margin:18px 0}.fcard h3{margin:0;font-size:21px;line-height:1.5}.fcard h3 small{font-size:14px;font-weight:600;margin-inline-start:.6em}
+.fcard .per{margin:0;font-weight:700;color:var(--fai2)}.fcard p{margin:6px 0}.fcard .cap{font-size:15px}.fcard .bt{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 2px}
+.bt a{display:inline-block;padding:7px 18px;border:2px solid var(--fai2);border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}.bt a.dl{background:var(--fai);color:#f3f1ec;border-color:var(--fai)}
+.ln{direction:rtl;text-align:right;overflow-x:auto;overflow-y:hidden;padding:4px 0}.ln .h{direction:ltr;display:inline-block;transform:scaleX(-1);font-feature-settings:"ss02";font-size:clamp(28px,6vw,48px);line-height:1.4;white-space:nowrap}
+.ln .dm{display:inline-block;font-family:SpgDem;font-feature-settings:"ss13" 1,"rlig" 1,"liga" 1;direction:rtl;unicode-bidi:bidi-override;font-size:clamp(26px,5.4vw,44px);line-height:1.5;white-space:nowrap;padding-top:14px}
+.ovw{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}@media (prefers-color-scheme:dark){.ovw{filter:invert(.93) hue-rotate(180deg)}}
+pre{overflow-x:auto;padding:14px 18px;border-radius:10px;background:var(--panel);font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}header a{color:#f3f1ec}ol.st{padding-inline-start:1.4em}ol.st li{margin:6px 0}
+h1{word-break:auto-phrase}main{max-width:920px}header .in{max-width:920px}
+</style>
+<style id="contact-css">p.contact{margin:12px 0 0;color:inherit;font-weight:600}p.contact a{color:inherit;text-decoration:underline}</style></head>
+<body>
+<header><div class="in">
+  <p class="kick">HIERATIC AND DEMOTIC FONTS</p>
+  <h1>Hieratic and Demotic Fonts</h1>
+  <p>Hieratic, the script that scribes wrote with a brush on papyrus, as fonts for each period. The sign shapes were traced from G. Möller’s sign tables and from plates of the manuscripts, all out of copyright. A Demotic font stands beside them. All are free to use (SIL Open Font License 1.1).</p>
+  <p style="margin:14px 0 0;font-size:15px"><a href="./" lang="ja">日本語</a>　<a href="../en/">Contents of the Middle Egyptian course</a></p>
+</div></header>
+<main>
+  <h2>The periods side by side</h2>
+  <p>How the same signs change from the Middle Kingdom to the Ramesside Period, the Late Period and Demotic.</p>
+  <a href="Hieratic-and-Demotic-by-period.png"><img class="ovw" src="overview.webp" width="1600" height="1982" alt="The periods side by side"></a>
+  <p class="bt"><a href="Hieratic-and-Demotic-by-period.png" download>Large image (PNG)</a></p>
+  <section class="fcard" id="mk"><p class="per">Middle Kingdom</p><h3>Moller Hieratic MK<small>version 0.7</small></h3><div class="ln"><span class="h" style="font-family:Fmk" lang="egy-Egyh">𓊹𓏤𓏥𓎟𓆷𓄿𓏛𓅱𓂝𓂋𓐰𓏏𓂾𓂻𓐰𓏥𓏏𓐰𓈖</span></div><div class="ln"><span class="h" style="font-family:Fmk" lang="egy-Egyh">𓎛𓊵𓐰𓏏𓐱𓊪𓎢𓂝𓐰𓎢𓅱𓀀𓂋𓄚𓐰𓈖𓏌𓏲𓉐</span></div><p class="cap"><i>The Story of Sinuhe</i>, B 156–157 (P. Berlin 3022): “Whichever god decreed this flight, be gracious and bring me back to the residence!”</p><p>Centred on the hand of <i>The Story of Sinuhe</i> (P. Berlin 3022), with P. Prisse, the Illahun papyri and P. Boulaq 18. 714 signs with their own form, 121 ligatures.</p><p class="bt"><a class="dl" href="download/MollerHieraticMK.zip" download>Download (zip, 3.7 MB)</a><a href="mk/">All signs</a></p></section><section class="fcard" id="ramesside"><p class="per">New Kingdom, Ramesside Period</p><h3>Moller Hieratic Ramesside<small>version 0.3</small></h3><div class="ln"><span class="h" style="font-family:Framesside" lang="egy-Egyh">𓇋𓂋𓅓𓈖𓐰𓏏𓏲𓆑𓐍𓐰𓂋𓏏𓏲𓌢𓀀𓏻𓈖𓌡𓐰𓂝𓏤𓅐𓏏𓐰𓏏𓁐𓈖𓌡𓐰𓂝𓏤𓇋𓏏𓐰𓆑𓀀</span></div><div class="ln"><span class="h" style="font-family:Framesside" lang="egy-Egyh">𓇋𓈖𓐰𓊪𓏲𓅆𓂋𓐰𓈖𓀁𓅯𓄿𓉻𓐰𓏛𓇋𓏲𓅡𓏤𓏏𓐰𓏐𓐱𓏒𓐰𓏥𓅆𓂋𓐰𓈖𓀁𓅯𓄿𓈙𓐰𓂋𓇋𓏲𓅪</span></div><p class="cap"><i>The Tale of the Two Brothers</i>, opening (P. d’Orbiney 1,1): “Once upon a time, they say, there were two brothers, of the same mother and the same father. Anubis was the name of the elder, Bata that of the younger”</p><p>Centred on the scribe Ennene (P. d’Orbiney, <i>The Tale of the Two Brothers</i>, and others), with further Ramesside papyri. 716 signs with their own form, 126 ligatures.</p><p class="bt"><a class="dl" href="download/MollerHieraticRamesside.zip" download>Download (zip, 3.8 MB)</a><a href="ramesside/">All signs</a></p></section><section class="fcard" id="late"><p class="per">Late Period</p><h3>Moller Hieratic Late<small>version 0.3</small></h3><div class="ln"><span class="h" style="font-family:Flate" lang="egy-Egyh">𓆣𓂋𓐰𓏛𓎝𓎛𓐰𓏛𓉻𓉐𓉐𓋹𓍑𓋴𓂝𓐰𓈎𓏲𓏛𓐰𓏥</span></div><div class="ln"><span class="h" style="font-family:Flate" lang="egy-Egyh">𓂋𓅯𓄿𓇋𓇋𓆑𓏶𓅓𓀁𓈖𓋴𓆑𓇳𓏤</span></div><p class="cap">P. Vandier, recto 1,3: “(One night) it happened that Pharaoh, l.p.h., added food to his meal of yesterday”</p><p>Centred on the mummy bandages P. Berlin 3073 (30th Dynasty), with documents of the 26th to 30th Dynasties. 716 signs with their own form, 72 ligatures.</p><p class="bt"><a class="dl" href="download/MollerHieraticLate.zip" download>Download (zip, 3.5 MB)</a><a href="late/">All signs</a></p></section><section class="fcard" id="18"><p class="per">Early 18th Dynasty</p><h3>Moller Hieratic 18<small>version 0.9</small></h3><div class="ln"><span class="h" style="font-family:F18" lang="egy-Egyh">𓇋𓏲𓐰𓆑𓂋‍𓐍𓏛𓋭𓐰𓊃𓍢𓐰𓂡𓁶𓏤𓎛𓋴𓈎𓏴𓐰𓂡</span></div><p class="cap">Papyrus Westcar 7,4: “He knows how to rejoin a severed head”</p><p>Sign forms of Papyrus Westcar and Papyrus Ebers. 714 signs with their own form, 169 ligatures.</p><p class="bt"><a class="dl" href="download/MollerHieratic18.zip" download>Download (zip, 13.5 MB)</a><a href="18/">All signs</a></p></section><section class="fcard" id="sailor1115"><p class="per">One scribe of the Middle Kingdom</p><h3>Sailor Hieratic 1115<small>version 0.6</small></h3><div class="ln"><span class="h" style="font-family:Fsailor1115" lang="egy-Egyh">𓂋𓐰𓈙𓂉𓀁‍𓅱𓏭𓋴𓆓𓐳𓂧𓀁𓂧‍𓊪‍𓏏𓄓𓀁𓈖‍𓆑‍𓊃‍𓈖‍𓏕‍𓂻𓐍𓐰𓏏𓏛𓐰𓏥𓍋𓅓𓐰𓂋𓅪</span></div><p class="cap"><i>The Shipwrecked Sailor</i>, line 124: “How glad is he who can tell what he has tasted, when the painful things have passed!”</p><p>The hand of the scribe of <i>The Shipwrecked Sailor</i> (P. Hermitage 1115), with its ligatures and the joins of the vertical columns. 703 signs with their own form, 607 ligatures.</p><p class="bt"><a class="dl" href="download/SailorHieratic1115.zip" download>Download (zip, 6.0 MB)</a><a href="sailor1115/">All signs</a></p></section><section class="fcard" id="demotic"><p class="per">Demotic of the Ptolemaic Period</p><h3>Spiegelberg Demotic<small>version 1.24</small></h3><div class="ln"><span class="dm" lang="egy-Egyd">𓊪1𓐰𓄡𓃭𓀁‌𓇋𓇋𓏲‌𓏏𓐰𓄿‌𓊪1𓐰𓉐𓏤𓈗𓏤1𓈘𓐰𓈇𓅆‌𓅯𓄿‌𓇾𓐰𓏤@‌𓏏𓐰𓄿‌𓇽𓄿1𓉐𓏤𓏏𓀐‌𓈖𓐰𓄿‌𓏏𓐰°𓍯𓍯𓊌1𓏪‌𓈖𓐰𓄿‌𓇋𓇋𓏲𓅓𓏤1𓈘𓐰𓈇𓏪</span></div><p class="cap"><i>The First Tale of Setne</i> IV,1 (P. Cairo CG 30646): “I enchanted the sky, the earth, the underworld, the mountains and the seas”</p><p>A Demotic font traced mainly from the handwriting of W. Spiegelberg (1870–1930) and from other sources out of copyright, in the encoding of the Demotic Palaeographical Database Project (DPDP).</p><p class="bt"><a class="dl" href="download/SpiegelbergDemotic.zip" download>Download (zip, 1.9 MB)</a></p></section>
+  <h2>How to use</h2>
+  <ol class="st"><li>Open the zip and install the .ttf file.</li><li>Type the signs as Unicode Egyptian hieroglyphs. The controls from U+13430 on arrange them in groups (one above the other, side by side and so on).</li><li>For signs written in one stroke (ligatures), put a ZWJ (U+200D) between them.</li><li>To set text from right to left, as in the manuscripts, use the CSS below.</li></ol>
+  <pre>.hieratic {
+  font-family: "Moller Hieratic MK";
+  font-feature-settings: "ss02";
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.demotic {
+  font-family: "Spiegelberg Demotic";
+  font-feature-settings: "ss13" 1, "rlig" 1, "liga" 1;
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}</pre>
+  <p>The source of every sign, the lists of ligatures and the version history are in the README and the tables (TSV) of each zip (in Japanese).</p>
+  <h2>Licence and sources</h2>
+  <p>SIL Open Font License 1.1. Based on Egyptian Text (© Microsoft; OpenType by Andrew Glass). Hieratic shapes: G. Möller, <i>Hieratische Paläographie</i> I–III (1909–1912; digital images of the copies in the Asian Research Library, the University of Tokyo; positions from the Hieratische Paläographie DB, Apache-2.0), W. Golénischeff, <i>Les papyrus hiératiques nos 1115, 1116 A et 1116 B</i> (1913; positions from Isut, GPL-3.0) and others. Spelling of the Demotic sample: DPDP (CC0 1.0).</p>
+</main>
+<footer class="contactband" style="border-top:1px solid var(--rule);padding:18px max(5vw,16px) 28px;color:var(--ink)"><div style="max-width:1080px;margin:0 auto"><p class="contact">Contact: So Miyagawa, <a href="mailto:miyagawa.so.kb@u.tsukuba.ac.jp">miyagawa.so.kb@u.tsukuba.ac.jp</a></p></div></footer>
+<style id="legible-css">
+html body{--mute:var(--ink);--gray:var(--ink);--mut:var(--ink);--paper:var(--bg);--card:var(--panel);--line:var(--rule)}
+.cbar .cbk,.cbar .cbpn,.stage .hint{opacity:1!important}
+.pl{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}}
+:root[data-theme=dark] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:invert(.93)}
+:root[data-theme=light] :is(img.hstrip,img.hex1,img.hcut,img.hsign){filter:none}
+</style>
+</body>
+</html>
