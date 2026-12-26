@@ -1,4 +1,4 @@
-Moller Hieratic 18, version 0.4.1 (2026)
+Möller Hieratic 18, version 0.92 (2026)
 
 This font is a Modified Version of "Egyptian Text" (Egyptian Hieroglyphic OpenType Layout logic,
 copyright (c) Microsoft; OpenType by Andrew Glass; Egyptian outlines based on work by James P. Allen,
@@ -12,13 +12,16 @@ Copyright notice of the Original Version, as given in its name table:
   the STI Pub Companies [...]; portions copyright (c) 1998-2003 by MicroPress, Inc.; portions copyright
   (c) 1990 by Elsevier, Inc.
 
-Modifications in this version: hieratic outlines for 679 signs (43 of them Egyptian Hieroglyphs
-Extended-A characters not in the Original Version; 63 from Moller's numeral tables), 125 two-sign
+Modifications in this version: hieratic outlines for 714 signs (40 of them Egyptian Hieroglyphs
+Extended-A characters not in the Original Version; 66 from Moller's numeral tables), 124 two-sign
 ligatures and 45 groups of three or more signs or doubled signs, traced from G. Moller, Hieratische
 Palaographie, vols. I-III (1909-1912) -- chiefly the Dyn. 18 columns (pWestcar, pEbers; Louvre 3226,
 Leather Roll, Gurob), and the nearest periods where these are empty -- from the digital images of the
 copies held by the Asian Research Library, the University of Tokyo (東京大学アジア研究図書館所蔵);
-100 further signs shown through their components or the form of their base sign; ligature, mirror
+19 signs that Moller's tables do not have, from W. Golenischeff, Les papyrus hieratiques nos 1115, 1116 A et 1116 B (1913),
+R. Lepsius, Denkmaeler VI (1849-1859), G. Jequier, Le Papyrus Prisse (1911) and G. Moller, Hieratische Lesestuecke I (1909);
+royal rings in their hieratic form (Moller 531 and 532);
+95 further signs shown through their components or the form of their base sign; ligature, mirror
 (ss02), spacer and grey-fallback layout data added. Crop positions, sign concordance and sound values
 from the Hieratische Palaographie DB (hp-db), Apache License 2.0. Sign codes, component sequences and
 sign functions from Unikemet.txt of the Unicode Character Database (Unicode License v3).
