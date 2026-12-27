@@ -1,4 +1,4 @@
-Möller Hieratic 18, version 0.92 (2026)
+Möller Hieratic 18, version 0.94 (2026)
 
 This font is a Modified Version of "Egyptian Text" (Egyptian Hieroglyphic OpenType Layout logic,
 copyright (c) Microsoft; OpenType by Andrew Glass; Egyptian outlines based on work by James P. Allen,
