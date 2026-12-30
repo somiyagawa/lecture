@@ -409,6 +409,12 @@ footer .in{max-width:1080px;margin:0 auto}
   transform-origin:50% 42%;user-select:none;text-align:center}
 .opn .owl{display:flex;flex-direction:column;align-items:center}
 .opn .owh{font:66px/1.22 var(--eg);white-space:nowrap}
+.opn .ow{direction:ltr}
+.opn .or .owh{display:inline-block;transform:scaleX(-1)}
+.opn .ow.cols{flex-direction:row-reverse;gap:130px;padding:112px 60px 284px}
+.opn .ov .owh{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;font-size:min(104px,calc(420px / var(--n)))}
+.opn .ov .owh b{font-weight:400;display:block;transform:scaleX(-1)}
+.opn .ov .owt{margin-top:8px}
 .opn .owt{font:italic 25px/1.25 var(--lt);letter-spacing:.02em;white-space:nowrap}
 .opn .ow1{color:rgba(205,184,140,.16)}
 .opn .ow2{color:#f6e3ae;text-shadow:0 0 18px rgba(255,205,120,.55);
@@ -417,6 +423,7 @@ footer .in{max-width:1080px;margin:0 auto}
   -webkit-mask-position:-900px 0;mask-position:-900px 0;opacity:0}
 .opn .ocap{position:absolute;left:0;right:0;top:640px;padding:0 150px;text-align:center;opacity:0;pointer-events:none}
 .opn .ocj{margin:0;font:600 28px/1.48 var(--jp);color:#f3ead6;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.opn .ocj,.opn .ocs{unicode-bidi:plaintext}
 .opn .ocs{margin:6px 0 0;font:19px/1.4 var(--jp);color:#cdb98a}
 .opn .ocs small{display:block;font-size:15px;color:rgba(205,185,138,.7)}
 .opn .ovig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 62% at 50% 48%,transparent 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
@@ -1678,7 +1685,7 @@ body.hier .ah .hh{display:inline-block}.hrt .rtl{display:inline-block;max-width:
 }
 
 {
-  const OP_TEXTS = [{"l": [["𓎡𓄿𓅱𓈒𓐰𓏥𓇋𓅓", "kꜣw ı͗m"], ["𓇋𓅱𓈖𓐰𓏥𓅓𓇆𓅨𓐰𓂋𓐰𓈘", "ı͗w=n m wꜣḏ-wr"]], "ja": "「いちじくが、そこに」と「私たちは海に」。物語から、二つの文。", "src": "『難破した水夫の物語』（P. Hermitage 1115）第49・33行"}], OP_CREDIT = "サインの並びは写本の写真（Golénischeff 1913、パブリックドメイン）と照合したもの。翻字・和訳は本書独自のもの。";
+  const OP_TEXTS = [{"l": [[["𓎡", "𓄿", "𓅱", "𓈒𓐰𓏥", "𓇋", "𓅓"], "kꜣw ı͗m", "v"], [["𓇋", "𓅱", "𓈖𓐰𓏥", "𓅓", "𓇆", "𓅨𓐰𓂋𓐰𓈘"], "ı͗w=n m wꜣḏ-wr", "v"]], "ja": "「いちじくが、そこに」と「私たちは海に」。物語から、二つの文。", "src": "『難破した水夫の物語』（P. Hermitage 1115）第49・33行"}], OP_CREDIT = "サインの並びは写本の写真（Golénischeff 1913、パブリックドメイン）と照合したもの。翻字・和訳は本書独自のもの。";
 
   const deck = document.getElementById('deck'), op = document.getElementById('opn');
   if (deck && op) {
@@ -1697,9 +1704,11 @@ body.hier .ah .hh{display:inline-block}.hrt .rtl{display:inline-block;max-width:
       const ts = [...first.querySelectorAll('.tsigns span')].map(x => x.textContent.trim()).filter(Boolean).slice(0, 5);
       op.querySelector('.osg').innerHTML = ts.map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
       const P = OP_TEXTS[((m ? +m[1] : 1) - 1 + OP_TEXTS.length) % OP_TEXTS.length];
-      const cells = P.l.map(([h, t]) => `<div class="owl"><span class="owh">${h}</span><span class="owt">${t}</span></div>`).join('');
+      const cells = P.l.map(([h, t, o]) => `<div class="owl${o ? ' o' + o : ''}"><span class="owh"${o === 'v' ? ` style="--n:${h.length}"` : ''}>${o === 'v' ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
+      op.querySelectorAll('.ow').forEach(w => w.classList.toggle('cols', P.l.some(x => x[2] === 'v')));
       op.querySelector('.ow1').innerHTML = cells; op.querySelector('.ow2').innerHTML = cells;
-      op.querySelector('.ocj').textContent = '「' + P.ja + '」';
+      const Q = ({ en: '“”', ar: '«»', de: '„“' })[(document.documentElement.lang || 'ja').slice(0, 2)] || '「」';
+      op.querySelector('.ocj').textContent = P.ja;
       op.querySelector('.ocs').innerHTML = '— ' + P.src + '<small>' + OP_CREDIT + '</small>';
       let d = '';
       for (let i = 0; i < 46; i++) d += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(30 + rnd() * 70).toFixed(1)}%;--s:${(2 + rnd() * 4).toFixed(1)}px;--o:${(.25 + rnd() * .6).toFixed(2)};--x:${((rnd() - .5) * 120).toFixed(0)}px;--d:${(4 + rnd() * 4).toFixed(1)}s;--w:${(rnd() * 3).toFixed(2)}s"></i>`;

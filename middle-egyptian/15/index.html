@@ -410,6 +410,12 @@ footer .in{max-width:1080px;margin:0 auto}
   transform-origin:50% 42%;user-select:none;text-align:center}
 .opn .owl{display:flex;flex-direction:column;align-items:center}
 .opn .owh{font:66px/1.22 var(--eg);white-space:nowrap}
+.opn .ow{direction:ltr}
+.opn .or .owh{display:inline-block;transform:scaleX(-1)}
+.opn .ow.cols{flex-direction:row-reverse;gap:130px;padding:112px 60px 284px}
+.opn .ov .owh{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;font-size:min(104px,calc(420px / var(--n)))}
+.opn .ov .owh b{font-weight:400;display:block;transform:scaleX(-1)}
+.opn .ov .owt{margin-top:8px}
 .opn .owt{font:italic 25px/1.25 var(--lt);letter-spacing:.02em;white-space:nowrap}
 .opn .ow1{color:rgba(205,184,140,.16)}
 .opn .ow2{color:#f6e3ae;text-shadow:0 0 18px rgba(255,205,120,.55);
@@ -418,6 +424,7 @@ footer .in{max-width:1080px;margin:0 auto}
   -webkit-mask-position:-900px 0;mask-position:-900px 0;opacity:0}
 .opn .ocap{position:absolute;left:0;right:0;top:640px;padding:0 150px;text-align:center;opacity:0;pointer-events:none}
 .opn .ocj{margin:0;font:600 28px/1.48 var(--jp);color:#f3ead6;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.opn .ocj,.opn .ocs{unicode-bidi:plaintext}
 .opn .ocs{margin:6px 0 0;font:19px/1.4 var(--jp);color:#cdb98a}
 .opn .ocs small{display:block;font-size:15px;color:rgba(205,185,138,.7)}
 .opn .ovig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 62% at 50% 48%,transparent 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
@@ -1659,7 +1666,7 @@ form.addEventListener('submit',function(e){
 }
 
 {
-  const OP_TEXTS = [{"l": [["𓂞𓀀𓌸𓐰𓂋𓇋𓇋𓀁𓎡𓏞𓅱𓏛𓐰𓏥𓂋𓅐𓏏𓁐𓎡", "ḏı͗=ı͗ mrı͗.y=k zẖꜣ.w r mw.t=k"], ["𓂞𓀀𓅧𓈎𓐰𓂻𓄤𓏛𓐰𓏥𓋴𓅓𓁷𓐰𓏤𓎡", "ḏı͗=ı͗ ꜥq nfr.w=s m-ḥr=k"], ["𓅨𓐰𓂋𓇓𓐰𓅱𓎼𓐰𓂋𓐰𓏏𓂋𓇋𓄿𓅱𓐰𓏏𓊑𓏛𓐰𓏥𓎟𓐰𓏏", "wr sw gr.t r ı͗ꜣw.t nb.t"], ["𓂜𓐰𓈖𓃹𓐰𓈖𓏇𓐷𓏏𓐱𓏏𓐸𓐰𓏛𓋴𓅓𓇾𓐰𓐷𓏤𓐱𓈇𓐸𓊪𓐰𓈖", "nn wn mı͗.tt=s m tꜣ pn"]], "ja": "お前が母よりも書記の術を愛するようにしてやろう。その美しさをお前の目の前に示してやろう。それはどんな職よりも偉大で、この国にこれに並ぶものはない。", "src": "『ケティの教訓』（職業の風刺）パピルス・サリエ II　ORAEC 98, 14–17"}, {"l": [["𓅓𓂝𓐰𓎡𓂜𓐰𓈖𓇋𓄿𓅱𓐰𓏏𓊑𓏛𓐰𓏥𓆄𓅱𓏴𓅪𓅓𓐍𓐰𓂋𓊪𓐰𓅱𓌂𓏛𓐰𓂡𓀀", "m=k nn ı͗ꜣw.t šw.t m ḫrp.w"], ["𓄋𓊪𓐰𓅱𓏴𓀁𓏞𓀀", "wpw zẖꜣ.w"], ["𓈖𓐰𓏏𓆑𓐍𓐰𓂋𓊪𓐰𓅱𓌂𓏛𓐰𓂡𓀀", "ntf ḫrp.w"]], "ja": "見よ、監督者のいない職などない――書記をのぞいては。書記こそが監督者なのだ。", "src": "『ケティの教訓』（職業の風刺）パピルス・サリエ II　ORAEC 98, 115–116"}, {"l": [["𓂜𓏎𓐰𓈖𓏏𓐰𓅱𓇥𓐰𓂋𓅱𓈐𓍍𓐷𓏏𓐱𓏤𓐸𓐰𓏛", "n ı͗n.tw ḏr.w ḥmw.t"], ["𓂜𓐰𓈖𓍍𓅱𓅱𓀀𓂝𓐰𓐷𓊪𓐱𓂋𓐸𓐢𓐰𓏛𓅜𓐍𓅱𓏛𓐰𓏥𓆑", "nn ḥmww ꜥpr ꜣḫ.w=f"], ["𓂧𓐰𓎼𓄿𓀄𓌃𓂧𓐰𓏏𓀁𓄤𓆑𓐰𓐷𓂋𓐱𓏏𓐸𓂋𓇅𓆓𓐳𓊌", "dgꜣ md.t nfr.t r wꜣḏ"], ["𓇋𓅱𓅠𓅓𓏏𓋴𓅓𓂝𓍛𓏏𓐰𓏤𓁐𓏥𓁷𓐰𓏤𓃀𓈖𓐰𓏌𓅱𓏏𓐰𓊌𓏥", "ı͗w gm.tw=s m-ꜥ ḥm.wt ḥr bnw.t"]], "ja": "技の極みには到達できず、技量を極めた職人はいない。良き言葉は緑石よりも深く秘められている。だがそれは、石臼のそばの女召使いたちのもとにも見いだされるのだ。", "src": "『プタハヘテプの教訓』パピルス・プリス 5,8–10　ORAEC 36, 35–38"}], OP_CREDIT = "テキスト：TLA/AES（ORAEC, CC BY-SA 4.0）による。ヒエログリフは正規化して方形配置（quadrat）に組み直したもの。";
+  const OP_TEXTS = [{"l": [["𓂞𓀀𓌸𓐰𓂋𓇋𓇋𓀁𓎡𓏞𓅱𓏛𓐰𓏥𓂋𓅐𓏏𓁐𓎡", "ḏı͗=ı͗ mrı͗.y=k zẖꜣ.w r mw.t=k", "r"], ["𓂞𓀀𓅧𓈎𓐰𓂻𓄤𓏛𓐰𓏥𓋴𓅓𓁷𓐰𓏤𓎡", "ḏı͗=ı͗ ꜥq nfr.w=s m-ḥr=k", "r"], ["𓅨𓐰𓂋𓇓𓐰𓅱𓎼𓐰𓂋𓐰𓏏𓂋𓇋𓄿𓅱𓐰𓏏𓊑𓏛𓐰𓏥𓎟𓐰𓏏", "wr sw gr.t r ı͗ꜣw.t nb.t", "r"], ["𓂜𓐰𓈖𓃹𓐰𓈖𓏇𓐷𓏏𓐱𓏏𓐸𓐰𓏛𓋴𓅓𓇾𓐰𓐷𓏤𓐱𓈇𓐸𓊪𓐰𓈖", "nn wn mı͗.tt=s m tꜣ pn", "r"]], "ja": "お前が母よりも書記の術を愛するようにしてやろう。その美しさをお前の目の前に示してやろう。それはどんな職よりも偉大で、この国にこれに並ぶものはない。", "src": "『ケティの教訓』（職業の風刺）パピルス・サリエ II　ORAEC 98, 14–17"}, {"l": [["𓅓𓂝𓐰𓎡𓂜𓐰𓈖𓇋𓄿𓅱𓐰𓏏𓊑𓏛𓐰𓏥𓆄𓅱𓏴𓅪𓅓𓐍𓐰𓂋𓊪𓐰𓅱𓌂𓏛𓐰𓂡𓀀", "m=k nn ı͗ꜣw.t šw.t m ḫrp.w", "r"], ["𓄋𓊪𓐰𓅱𓏴𓀁𓏞𓀀", "wpw zẖꜣ.w", "r"], ["𓈖𓐰𓏏𓆑𓐍𓐰𓂋𓊪𓐰𓅱𓌂𓏛𓐰𓂡𓀀", "ntf ḫrp.w", "r"]], "ja": "見よ、監督者のいない職などない――書記をのぞいては。書記こそが監督者なのだ。", "src": "『ケティの教訓』（職業の風刺）パピルス・サリエ II　ORAEC 98, 115–116"}, {"l": [["𓂜𓏎𓐰𓈖𓏏𓐰𓅱𓇥𓐰𓂋𓅱𓈐𓍍𓐷𓏏𓐱𓏤𓐸𓐰𓏛", "n ı͗n.tw ḏr.w ḥmw.t", "r"], ["𓂜𓐰𓈖𓍍𓅱𓅱𓀀𓂝𓐰𓐷𓊪𓐱𓂋𓐸𓐢𓐰𓏛𓅜𓐍𓅱𓏛𓐰𓏥𓆑", "nn ḥmww ꜥpr ꜣḫ.w=f", "r"], ["𓂧𓐰𓎼𓄿𓀄𓌃𓂧𓐰𓏏𓀁𓄤𓆑𓐰𓐷𓂋𓐱𓏏𓐸𓂋𓇅𓆓𓐳𓊌", "dgꜣ md.t nfr.t r wꜣḏ", "r"], ["𓇋𓅱𓅠𓅓𓏏𓋴𓅓𓂝𓍛𓏏𓐰𓏤𓁐𓏥𓁷𓐰𓏤𓃀𓈖𓐰𓏌𓅱𓏏𓐰𓊌𓏥", "ı͗w gm.tw=s m-ꜥ ḥm.wt ḥr bnw.t", "r"]], "ja": "技の極みには到達できず、技量を極めた職人はいない。良き言葉は緑石よりも深く秘められている。だがそれは、石臼のそばの女召使いたちのもとにも見いだされるのだ。", "src": "『プタハヘテプの教訓』パピルス・プリス 5,8–10　ORAEC 36, 35–38"}], OP_CREDIT = "テキスト：TLA/AES（ORAEC, CC BY-SA 4.0）による。ヒエログリフは正規化して方形配置（quadrat）に組み直したもの。";
 
   const deck = document.getElementById('deck'), op = document.getElementById('opn');
   if (deck && op) {
@@ -1678,9 +1685,11 @@ form.addEventListener('submit',function(e){
       const ts = [...first.querySelectorAll('.tsigns span')].map(x => x.textContent.trim()).filter(Boolean).slice(0, 5);
       op.querySelector('.osg').innerHTML = ts.map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
       const P = OP_TEXTS[((m ? +m[1] : 1) - 1 + OP_TEXTS.length) % OP_TEXTS.length];
-      const cells = P.l.map(([h, t]) => `<div class="owl"><span class="owh">${h}</span><span class="owt">${t}</span></div>`).join('');
+      const cells = P.l.map(([h, t, o]) => `<div class="owl${o ? ' o' + o : ''}"><span class="owh"${o === 'v' ? ` style="--n:${h.length}"` : ''}>${o === 'v' ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
+      op.querySelectorAll('.ow').forEach(w => w.classList.toggle('cols', P.l.some(x => x[2] === 'v')));
       op.querySelector('.ow1').innerHTML = cells; op.querySelector('.ow2').innerHTML = cells;
-      op.querySelector('.ocj').textContent = '「' + P.ja + '」';
+      const Q = ({ en: '“”', ar: '«»', de: '„“' })[(document.documentElement.lang || 'ja').slice(0, 2)] || '「」';
+      op.querySelector('.ocj').textContent = Q[0] + P.ja + Q[1];
       op.querySelector('.ocs').innerHTML = '— ' + P.src + '<small>' + OP_CREDIT + '</small>';
       let d = '';
       for (let i = 0; i < 46; i++) d += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(30 + rnd() * 70).toFixed(1)}%;--s:${(2 + rnd() * 4).toFixed(1)}px;--o:${(.25 + rnd() * .6).toFixed(2)};--x:${((rnd() - .5) * 120).toFixed(0)}px;--d:${(4 + rnd() * 4).toFixed(1)}s;--w:${(rnd() * 3).toFixed(2)}s"></i>`;

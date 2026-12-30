@@ -406,6 +406,12 @@ footer .in{max-width:1080px;margin:0 auto}
   transform-origin:50% 42%;user-select:none;text-align:center}
 .opn .owl{display:flex;flex-direction:column;align-items:center}
 .opn .owh{font:66px/1.22 var(--eg);white-space:nowrap}
+.opn .ow{direction:ltr}
+.opn .or .owh{display:inline-block;transform:scaleX(-1)}
+.opn .ow.cols{flex-direction:row-reverse;gap:130px;padding:112px 60px 284px}
+.opn .ov .owh{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;font-size:min(104px,calc(420px / var(--n)))}
+.opn .ov .owh b{font-weight:400;display:block;transform:scaleX(-1)}
+.opn .ov .owt{margin-top:8px}
 .opn .owt{font:italic 25px/1.25 var(--lt);letter-spacing:.02em;white-space:nowrap}
 .opn .ow1{color:rgba(205,184,140,.16)}
 .opn .ow2{color:#f6e3ae;text-shadow:0 0 18px rgba(255,205,120,.55);
@@ -414,6 +420,7 @@ footer .in{max-width:1080px;margin:0 auto}
   -webkit-mask-position:-900px 0;mask-position:-900px 0;opacity:0}
 .opn .ocap{position:absolute;left:0;right:0;top:640px;padding:0 150px;text-align:center;opacity:0;pointer-events:none}
 .opn .ocj{margin:0;font:600 28px/1.48 var(--jp);color:#f3ead6;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.opn .ocj,.opn .ocs{unicode-bidi:plaintext}
 .opn .ocs{margin:6px 0 0;font:19px/1.4 var(--jp);color:#cdb98a}
 .opn .ocs small{display:block;font-size:15px;color:rgba(205,185,138,.7)}
 .opn .ovig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 62% at 50% 48%,transparent 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
@@ -1069,6 +1076,7 @@ body.easy #dSyn{display:none}
 .stage .ekl.vc{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center;column-gap:90px;align-items:start}.stage .ekl.vc .epi{display:block}.stage .ekl.vc .ekw{margin-top:0;gap:14px;direction:ltr;align-items:stretch;justify-content:flex-start}.stage .ekl.vc .ekw li{flex:0 1 auto;min-width:118px;justify-content:flex-start;padding:44px 14px 12px}.stage .ekl.vc .ekw .eg{height:auto;align-items:flex-start}.stage .ekl.vc .ekw .stk{gap:6px}.stage .ekl.vc .ekw .en{right:auto;left:50%;transform:translateX(-50%);top:4px}
 .stage .tvg{display:flex;flex-direction:row-reverse;direction:ltr;justify-content:center;align-items:flex-start;gap:20px 40px}.stage .tvc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.stage .tvc .ton{font-size:30px;align-self:center}.stage .tvc .tot{margin:6px 0 0}.stage .tvc .tot i{font-size:36px;line-height:1.3}.stage .tvc .toj{margin:0;font:600 28px/1.45 var(--jp);unicode-bidi:plaintext;text-wrap:balance}
 .stage .ekw .eg{height:150px}.stage .ekw .en{font-size:26px;right:14px}.stage .eph.hz .epg{min-height:170px}.stage .eph.hz .epi svg{height:auto}.stage .eph.hz .epg svg{width:auto;height:130px;max-width:100%}.stage .ekw .es i{font-size:42px}.stage .ekw b{font-size:24px;white-space:nowrap}
+.stage .swd.vsc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:center;column-gap:36px;padding:22px 34px}.stage .swd.vsc .ewb{height:auto;min-height:520px;margin:0;display:flex;align-items:center}.stage .swd.vsc .stk.vs{gap:8px}.stage .swd.vsc .ewl{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .stage .e3.pha li{min-height:380px;justify-content:center}.stage .e3.pha .e3b i{font-size:64px}
 
 .stage .esg .es i{font-size:66px}.stage .esl{grid-template-columns:repeat(3,430px);justify-content:center;gap:40px}.stage .esl.two{grid-template-columns:repeat(2,460px);gap:60px}.stage .esl.one{grid-template-columns:560px}
@@ -1665,7 +1673,7 @@ html:is([lang=de],[lang=fr]) :is(h1,h2,h3,.eo,.ewj,.em,.eh,.eol,.eon b,.eoe b,td
 }
 
 {
-  const OP_TEXTS = [{"l": [["𓏎𓏌𓐰𓏥𓊪𓐰𓈖𓏎𓐰𓈖𓈖𓐰𓀀", "ı͗nw pn ı͗n.n=ı͗"], ["𓏇𓇋𓆓𓐳𓂧𓏏𓐰𓈖𓐰𓆑𓎟𓐰𓏏", "mı͗ ḏd.t.n=f nb.t"]], "ja": "“내가 가져온 이 선물.” 도성으로 돌아온 선원은 섬의 보물을 군주에게 바친다. 모든 것이 큰 뱀이 말한 대로 되었다.", "src": "《난파당한 선원 이야기》 (P. Hermitage 1115) 174·175행"}], OP_CREDIT = "글자의 배열은 필사본 사진(Golénischeff 1913, 퍼블릭 도메인)과 대조했습니다. 음역과 번역은 이 강좌의 것입니다.";
+  const OP_TEXTS = [{"l": [["𓏎𓏌𓐰𓏥𓊪𓐰𓈖𓏎𓐰𓈖𓈖𓐰𓀀", "ı͗nw pn ı͗n.n=ı͗", "r"], ["𓏇𓇋𓆓𓐳𓂧𓏏𓐰𓈖𓐰𓆑𓎟𓐰𓏏", "mı͗ ḏd.t.n=f nb.t", "r"]], "ja": "“내가 가져온 이 선물.” 도성으로 돌아온 선원은 섬의 보물을 군주에게 바친다. 모든 것이 큰 뱀이 말한 대로 되었다.", "src": "《난파당한 선원 이야기》 (P. Hermitage 1115) 174·175행"}], OP_CREDIT = "글자의 배열은 필사본 사진(Golénischeff 1913, 퍼블릭 도메인)과 대조했습니다. 음역과 번역은 이 강좌의 것입니다.";
 
   const deck = document.getElementById('deck'), op = document.getElementById('opn');
   if (deck && op) {
@@ -1684,9 +1692,11 @@ html:is([lang=de],[lang=fr]) :is(h1,h2,h3,.eo,.ewj,.em,.eh,.eol,.eon b,.eoe b,td
       const ts = [...first.querySelectorAll('.tsigns span')].map(x => x.textContent.trim()).filter(Boolean).slice(0, 5);
       op.querySelector('.osg').innerHTML = ts.map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
       const P = OP_TEXTS[((m ? +m[1] : 1) - 1 + OP_TEXTS.length) % OP_TEXTS.length];
-      const cells = P.l.map(([h, t]) => `<div class="owl"><span class="owh">${h}</span><span class="owt">${t}</span></div>`).join('');
+      const cells = P.l.map(([h, t, o]) => `<div class="owl${o ? ' o' + o : ''}"><span class="owh"${o === 'v' ? ` style="--n:${h.length}"` : ''}>${o === 'v' ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
+      op.querySelectorAll('.ow').forEach(w => w.classList.toggle('cols', P.l.some(x => x[2] === 'v')));
       op.querySelector('.ow1').innerHTML = cells; op.querySelector('.ow2').innerHTML = cells;
-      op.querySelector('.ocj').textContent = '「' + P.ja + '」';
+      const Q = ({ en: '“”', ar: '«»', de: '„“' })[(document.documentElement.lang || 'ja').slice(0, 2)] || '「」';
+      op.querySelector('.ocj').textContent = P.ja;
       op.querySelector('.ocs').innerHTML = '— ' + P.src + '<small>' + OP_CREDIT + '</small>';
       let d = '';
       for (let i = 0; i < 46; i++) d += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(30 + rnd() * 70).toFixed(1)}%;--s:${(2 + rnd() * 4).toFixed(1)}px;--o:${(.25 + rnd() * .6).toFixed(2)};--x:${((rnd() - .5) * 120).toFixed(0)}px;--d:${(4 + rnd() * 4).toFixed(1)}s;--w:${(rnd() * 3).toFixed(2)}s"></i>`;

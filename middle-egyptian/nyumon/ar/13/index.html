@@ -406,6 +406,12 @@ footer .in{max-width:1080px;margin:0 auto}
   transform-origin:50% 42%;user-select:none;text-align:center}
 .opn .owl{display:flex;flex-direction:column;align-items:center}
 .opn .owh{font:66px/1.22 var(--eg);white-space:nowrap}
+.opn .ow{direction:ltr}
+.opn .or .owh{display:inline-block;transform:scaleX(-1)}
+.opn .ow.cols{flex-direction:row-reverse;gap:130px;padding:112px 60px 284px}
+.opn .ov .owh{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;font-size:min(104px,calc(420px / var(--n)))}
+.opn .ov .owh b{font-weight:400;display:block;transform:scaleX(-1)}
+.opn .ov .owt{margin-top:8px}
 .opn .owt{font:italic 25px/1.25 var(--lt);letter-spacing:.02em;white-space:nowrap}
 .opn .ow1{color:rgba(205,184,140,.16)}
 .opn .ow2{color:#f6e3ae;text-shadow:0 0 18px rgba(255,205,120,.55);
@@ -414,6 +420,7 @@ footer .in{max-width:1080px;margin:0 auto}
   -webkit-mask-position:-900px 0;mask-position:-900px 0;opacity:0}
 .opn .ocap{position:absolute;left:0;right:0;top:640px;padding:0 150px;text-align:center;opacity:0;pointer-events:none}
 .opn .ocj{margin:0;font:600 28px/1.48 var(--jp);color:#f3ead6;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.opn .ocj,.opn .ocs{unicode-bidi:plaintext}
 .opn .ocs{margin:6px 0 0;font:19px/1.4 var(--jp);color:#cdb98a}
 .opn .ocs small{display:block;font-size:15px;color:rgba(205,185,138,.7)}
 .opn .ovig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 62% at 50% 48%,transparent 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
@@ -1711,7 +1718,7 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
 }
 
 {
-  const OP_TEXTS = [{"l": [["𓁹𓐰𓈖𓀀𓉔𓐰𓂋𓅱𓇳𓏺𓐱𓏺𓐱𓏺𓌡𓐰𓂝𓐰𓏤𓅪𓐰𓎡𓏲𓀀", "ı͗r.n=ı͗ hrw 3 wꜥ.kw"], ["𓄣𓐰𓏤𓀀𓅓𓌢𓈖𓐰𓏌𓅱𓀀𓏤𓏤𓀀", "ı͗b=ı͗ m sn.nw=ı͗"]], "ja": "«قضيتُ ثلاثة أيام وحدي، وكان قلبي رفيقي». ثلاثة أيام قضاها الملاح الغريق في الجزيرة.", "src": "«الملاح الغريق» (P. Hermitage 1115)، السطران 41–42"}], OP_CREDIT = "قورن ترتيب العلامات بصور المخطوط (Golénischeff 1913، ملكية عامة). والنقل الحرفي والترجمة من عملنا.";
+  const OP_TEXTS = [{"l": [[["𓁹𓐰𓈖", "𓀀", "𓉔𓐰𓂋", "𓅱", "𓇳", "𓏺𓐱𓏺𓐱𓏺", "𓌡𓐰𓂝𓐰𓏤", "𓅪𓐰𓎡", "𓏲", "𓀀"], "ı͗r.n=ı͗ hrw 3 wꜥ.kw", "v"], [["𓄣𓐰𓏤", "𓀀", "𓅓", "𓌢", "𓈖𓐰𓏌", "𓅱", "𓀀", "𓏤", "𓏤", "𓀀"], "ı͗b=ı͗ m sn.nw=ı͗", "v"]], "ja": "«قضيتُ ثلاثة أيام وحدي، وكان قلبي رفيقي». ثلاثة أيام قضاها الملاح الغريق في الجزيرة.", "src": "«الملاح الغريق» (P. Hermitage 1115)، السطران 41–42"}], OP_CREDIT = "قورن ترتيب العلامات بصور المخطوط (Golénischeff 1913، ملكية عامة). والنقل الحرفي والترجمة من عملنا.";
 
   const deck = document.getElementById('deck'), op = document.getElementById('opn');
   if (deck && op) {
@@ -1730,9 +1737,11 @@ ol[dir=rtl]:not([class]){padding-left:0;padding-right:1.8em}
       const ts = [...first.querySelectorAll('.tsigns span')].map(x => x.textContent.trim()).filter(Boolean).slice(0, 5);
       op.querySelector('.osg').innerHTML = ts.map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
       const P = OP_TEXTS[((m ? +m[1] : 1) - 1 + OP_TEXTS.length) % OP_TEXTS.length];
-      const cells = P.l.map(([h, t]) => `<div class="owl"><span class="owh">${h}</span><span class="owt">${t}</span></div>`).join('');
+      const cells = P.l.map(([h, t, o]) => `<div class="owl${o ? ' o' + o : ''}"><span class="owh"${o === 'v' ? ` style="--n:${h.length}"` : ''}>${o === 'v' ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
+      op.querySelectorAll('.ow').forEach(w => w.classList.toggle('cols', P.l.some(x => x[2] === 'v')));
       op.querySelector('.ow1').innerHTML = cells; op.querySelector('.ow2').innerHTML = cells;
-      op.querySelector('.ocj').textContent = '「' + P.ja + '」';
+      const Q = ({ en: '“”', ar: '«»', de: '„“' })[(document.documentElement.lang || 'ja').slice(0, 2)] || '「」';
+      op.querySelector('.ocj').textContent = P.ja;
       op.querySelector('.ocs').innerHTML = '— ' + P.src + '<small>' + OP_CREDIT + '</small>';
       let d = '';
       for (let i = 0; i < 46; i++) d += `<i style="left:${(rnd() * 100).toFixed(1)}%;top:${(30 + rnd() * 70).toFixed(1)}%;--s:${(2 + rnd() * 4).toFixed(1)}px;--o:${(.25 + rnd() * .6).toFixed(2)};--x:${((rnd() - .5) * 120).toFixed(0)}px;--d:${(4 + rnd() * 4).toFixed(1)}s;--w:${(rnd() * 3).toFixed(2)}s"></i>`;
