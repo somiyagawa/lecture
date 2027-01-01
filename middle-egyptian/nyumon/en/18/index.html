@@ -411,6 +411,8 @@ footer .in{max-width:1080px;margin:0 auto}
 .opn .ow.cols{flex-direction:row-reverse;gap:130px;padding:112px 60px 284px}
 .opn .ov .owh{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;font-size:min(104px,calc(420px / var(--n)))}
 .opn .ov .owh b{font-weight:400;display:block;transform:scaleX(-1)}
+.opn .ov.onf .owh b{transform:none}
+.opn .ow.cols.lr{flex-direction:row}
 .opn .ov .owt{margin-top:8px}
 .opn .owt{font:italic 25px/1.25 var(--lt);letter-spacing:.02em;white-space:nowrap}
 .opn .ow1{color:rgba(205,184,140,.16)}
@@ -465,6 +467,10 @@ footer .in{max-width:1080px;margin:0 auto}
 .opn.run .oswp{animation:opSweep 1.5s 9.5s cubic-bezier(.4,0,.3,1) forwards}
 .opn.run .ork{animation:opRule .9s 7.25s cubic-bezier(.6,0,.2,1) forwards,opGone .5s 10.65s ease forwards}
 .opn.run .ork.b{animation-delay:7.5s,10.65s}
+.opn .osg.sgr{flex-direction:row-reverse}
+.opn .osg.sgv,.opn .osg.sgw{flex-direction:column;align-items:center;top:96px;font-size:108px;gap:14px}
+.opn .osg.sgr span,.opn .osg.sgv span{transform:scaleX(-1)}
+.opn.run .osg.sgv,.opn.run .osg.sgw{animation:opGone .6s 6.85s ease forwards}
 .opn.run .ok{animation:opTrack 1.3s 7.4s cubic-bezier(.2,.7,.2,1) forwards}
 .opn.run .ono{animation:opNo 1.1s 7.75s cubic-bezier(.2,.8,.2,1) forwards}
 .opn.run .oh{animation:opWipe 1.1s 8.4s cubic-bezier(.65,0,.3,1) forwards}
@@ -1696,10 +1702,12 @@ html:is([lang=de],[lang=fr]) :is(h1,h2,h3,.eo,.ewj,.em,.eh,.eol,.eon b,.eoe b,td
       op.querySelector('.ono').innerHTML = 'Lesson <em>18</em>';
       if (h1) op.querySelector('.oh').innerHTML = h1.innerHTML.replace(/<br\s*\/?>/g, ' ');
       const ts = [...first.querySelectorAll('.tsigns span')].map(x => x.textContent.trim()).filter(Boolean).slice(0, 5);
+      const tw = (first.querySelector('.tsigns') || { dataset: {} }).dataset.o || '';
+      op.querySelector('.osg').className = 'osg' + (tw ? ' sg' + tw : '');
       op.querySelector('.osg').innerHTML = ts.map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
       const P = OP_TEXTS[((m ? +m[1] : 1) - 1 + OP_TEXTS.length) % OP_TEXTS.length];
-      const cells = P.l.map(([h, t, o]) => `<div class="owl${o ? ' o' + o : ''}"><span class="owh"${o === 'v' ? ` style="--n:${h.length}"` : ''}>${o === 'v' ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
-      op.querySelectorAll('.ow').forEach(w => w.classList.toggle('cols', P.l.some(x => x[2] === 'v')));
+      const cells = P.l.map(([h, t, o]) => `<div class="owl${o === 'w' ? ' ov onf' : o ? ' o' + o : ''}"><span class="owh"${Array.isArray(h) ? ` style="--n:${h.length}"` : ''}>${Array.isArray(h) ? h.map(q => `<b>${q}</b>`).join('') : h}</span><span class="owt">${t}</span></div>`).join('');
+      op.querySelectorAll('.ow').forEach(w => { w.classList.toggle('cols', P.l.some(x => Array.isArray(x[0]))); w.classList.toggle('lr', P.d === 'lr'); });
       op.querySelector('.ow1').innerHTML = cells; op.querySelector('.ow2').innerHTML = cells;
       const Q = ({ en: '“”', ar: '«»', de: '„“' })[(document.documentElement.lang || 'ja').slice(0, 2)] || '「」';
       op.querySelector('.ocj').textContent = P.ja;
