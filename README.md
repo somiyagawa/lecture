@@ -11,4 +11,4 @@
 - `late-egyptian/` — 実践新エジプト語入門（全20課の予定。二人の兄弟の物語を、写本で読む）。
 - `gengogaku-ehon/` — げんごがくの えほん。わかばマークの入門編と、言語学の理論を1冊に1つずつ、子どもにもわかる動く絵本にしたもの（65冊）。
 
-フォントは SIL Open Font License 1.1（`middle-egyptian/fonts/` にライセンス文）。
+フォントは SIL Open Font License 1.1（`middle-egyptian/fonts/` にライセンス文）。コプト文字の Antinoou（© 2007–2012 Michael Everson・国際コプト学会）は独自のライセンスで、コプト文字のあるページに、元のまま埋め込んでいる（改変・変換は不可。入手は https://evertype.com/fonts/coptic/ ）。
