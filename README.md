@@ -7,6 +7,8 @@
 - `middle-egyptian/practice/` — 実践編。碑文と写本を続けて読む。
 - `middle-egyptian/game/` — 記憶ゲーム「ミウの書記修行」。
 - `middle-egyptian/hieratic-fonts/` — ヒエラティックとデモティックのフォント（見本とダウンロード）。
+- `old-egyptian/` — 実践古エジプト語入門（全16課の予定。ハルクフの旅と、少年王の手紙）。
+- `late-egyptian/` — 実践新エジプト語入門（全20課の予定。二人の兄弟の物語を、写本で読む）。
 - `gengogaku-ehon/` — げんごがくの えほん。わかばマークの入門編と、言語学の理論を1冊に1つずつ、子どもにもわかる動く絵本にしたもの（65冊）。
 
 フォントは SIL Open Font License 1.1（`middle-egyptian/fonts/` にライセンス文）。
